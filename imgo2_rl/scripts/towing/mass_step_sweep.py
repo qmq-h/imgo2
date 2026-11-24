@@ -38,7 +38,7 @@ def main() -> int:
     parser.add_argument("--upper-checkpoint", type=Path,
                         default=ROOT / "logs/towing_rl_lab/towing_upper/2026-11-13_15-23-45_v6_50hz_roll10_fall500_70col_20261113/model_2000.pt")
     parser.add_argument("--policy-checkpoint", type=Path,
-                        default=ROOT / "imgo2_deploy/policy/imgo2/ppo/policy.pt")
+                        default=ROOT / "imgo2_deploy/ros2_ws/policy/imgo2/ppo/policy.pt")
     parser.add_argument("--output-root", type=Path, default=None)
     parser.add_argument("--num-envs", type=int, default=160,
                         help="flat 0-7 / 8-15 各 8 列 ×20 行 = 160；默认每连接 160")

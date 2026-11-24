@@ -4,15 +4,9 @@
 #   base_ang_vel 3, projected_gravity 3, velocity_commands 3,
 #   joint_pos_rel 12, joint_vel_rel 12, last_action 12
 #
-# 权重来源：参考项目 ~/RL/sim2sim/Imgo2_deploy/policy/imgo2/base_move/policy_flat.pt
-#   （sha256 53a57f909b61d2a7…，文件时间 06-30 12:45），配置数值取自同目录 config.yaml。
-#   2026-09-17 用 Gazebo 侧四项指标（位姿/速度跟随/抖动/周期性）评过 5 个候选后换成它
-#   （评测脚本 imgo2_deploy/ros2_ws/scripts/eval_gazebo_policy.py，数字见
-#   docs/deployment/gazebo_ros2_bringup_2026-09-17.md 第 9 节）：vx=0.5 时 z 0.288 m、roll 2.5°、
-#   yaw 漂 -0.5°/s、抖动(大腿|Δdq|均值) 45 rad/s²、周期强度 0.95、FL-FR 相位 175°（trot），
-#   实测 0.428 m/s（比命令低 14%）；同项目 policy.pt 跟速更准（0.522 m/s）但抖动与姿态更差
-#   （79 rad/s²、roll 5.0°、周期强度 0.74），可作备选。
-#   注意该 run 用 0/0.87/-1.82 默认姿态与 25/0.5 增益（与其它 PPO 候选不同）。
+# 权重来自 xiaoji/imgo2_real 的 81fa54a。
+# SHA256: 84a46cd0949f4a23dbd20a4027c45fd82f0f46a493d8e83c4f91d92b90f7088d
+# 训练 run 与 checkpoint 对账及动态验证见 docs/towing/towing_real_ppo_alignment_2026-11-24.md。
 imgo2/ppo:
   model_name: "policy.pt"
   num_observations: 45

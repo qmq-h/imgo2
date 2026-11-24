@@ -7,9 +7,8 @@
 本模块**只用标准库**：它声明契约并提供派生量（观测布局、缩放向量、动作→关节目标），
 供离线校验与运行端共用。真正的张量组装与 torch 推理在 `low_level_policy.py`。
 
-契约的权威来源是部署侧配置 `imgo2_deploy/policy/imgo2/<name>/config.yaml` ——
-那份配置已经过 Gazebo 三条契约验证（导出件/checkpoint actor、libtorch 加载、接口维数），
-`tests/test_towing_policy_contract.py` 会逐项与本文件交叉核对，防止两处漂移。
+契约的权威来源是部署侧配置 `imgo2_deploy/ros2_ws/policy/imgo2/<name>/config.yaml` ——
+`tests/test_towing_policy_contract.py` 逐项核对部署配置。单个权重的来源和运行验证见对应维护记录。
 """
 
 from __future__ import annotations
@@ -178,12 +177,12 @@ _IMGO2_JOINT_NAMES = (
 )
 
 # --------------------------------------------------------------------- AMP
-# 部署契约：imgo2_deploy/policy/imgo2/amp/config.yaml（45 维 actor）。
+# 部署契约：imgo2_deploy/ros2_ws/policy/imgo2/amp/config.yaml（45 维 actor）。
 # 观测顺序取自训练侧 velocity_env_cfg.py 的 PolicyCfg，去掉 base_lin_vel（AMP-05）。
 AMP_POLICY = LowLevelPolicyCfg(
     name="amp",
     model_name="policy.pt",
-    policy_dir=repo_root() / "imgo2_deploy" / "policy" / "imgo2" / "amp",
+    policy_dir=repo_root() / "imgo2_deploy" / "ros2_ws" / "policy" / "imgo2" / "amp",
     num_observations=45,
     observation_terms=("base_ang_vel", "projected_gravity", "velocity_commands",
                        "joint_pos_rel", "joint_vel_rel", "last_action"),
@@ -211,19 +210,17 @@ AMP_POLICY = LowLevelPolicyCfg(
 )
 
 # --------------------------------------------------------------------- PPO
-# 2026-10-16 用户要求「用 PPO 替换底层策略」：契约取
-# `imgo2_deploy/policy/imgo2/ppo/config.yaml`（同样是 **45 维**、同一组观测项与缩放），
-# 并逐个字段与 `logs/rsl_rl/base_move_rough/<run>/params/env.yaml` 核对过：
+# PPO 的观测/动作契约取
+# `imgo2_deploy/ros2_ws/policy/imgo2/ppo/config.yaml`（同样是 **45 维**、同一组观测项与缩放），
+# 站姿、增益和控制周期也与当前训练资产一致：
 #   decimation 4 × dt 0.005 = 0.02 s（= control_dt）、actuator stiffness 25 / damping 0.5
 #   （= `assets/imgo2.py` 的 IMGO2_CFG，**与 AMP 相同**）、action scale (0.125, 0.25, 0.25)、
-#   clip ±3、默认姿态 (0, 0.87, -1.82)、joint 逐腿顺序、命令范围 lin_vel_x (−1.5, 3.0)
-#   ⊃ 拖曳任务速度 0.5–1.0 m/s、lin_vel_y ±1.5 ⊃ PD 的 ±1.0、ang_vel_z ±1.5。
-# 也就是说：**接口与 AMP 逐项相同，只有权重不同**；PPO 训练用的是 base_lin_vel/height_scan
-# 置空后的 45 维 actor（rsl_rl ActorCritic，无 recurrent），所以同样可以直接当冻结策略。
+#   clip ±3、默认姿态 (0, 0.87, -1.82)、joint 逐腿顺序。
+# PPO 与 AMP 共用观测和动作布局。PPO actor 去掉 base_lin_vel/height_scan，输入 45 维。
 PPO_POLICY = LowLevelPolicyCfg(
     name="ppo",
     model_name="policy.pt",
-    policy_dir=repo_root() / "imgo2_deploy" / "policy" / "imgo2" / "ppo",
+    policy_dir=repo_root() / "imgo2_deploy" / "ros2_ws" / "policy" / "imgo2" / "ppo",
     num_observations=45,
     observation_terms=("base_ang_vel", "projected_gravity", "velocity_commands",
                        "joint_pos_rel", "joint_vel_rel", "last_action"),
@@ -241,8 +238,7 @@ PPO_POLICY = LowLevelPolicyCfg(
     joint_mapping=tuple(range(12)),
     control_dt=0.02,
     reset_settle_s=1.0,
-    # PPO 的 `base_move_rough` run 是 `lin_vel_x (−1.5, 3.0)`，**比 AMP 宽**；旧代码把它写成
-    # AMP 的 (−1.0, 1.5)，于是拖曳侧一接 PPO 就只能到 1.5（2.0 被静默裁成 1.5）。
+    # 保留历史 PPO 覆盖权重的接口包络。当前 towing 的脚本包络为 ±1.0 m/s。
     vx_envelope_mps=(-1.5, 3.0),
 )
 
@@ -253,7 +249,7 @@ def with_model_path(cfg: LowLevelPolicyCfg, path) -> LowLevelPolicyCfg:
     """把**权重文件**换成 `path` 的契约副本（其余字段完全不变）。
 
     用途：试某个新 run 的 `exported/policy.pt` 而不动部署目录里的产物
-    （`imgo2_deploy/policy/imgo2/<name>/policy.pt` 是已验收的部署件，不应被实验覆盖）。
+    （`imgo2_deploy/ros2_ws/policy/imgo2/<name>/policy.pt` 是已验收的部署件，不应被实验覆盖）。
     """
     model = Path(path).expanduser()
     if not model.is_file():

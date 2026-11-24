@@ -138,7 +138,7 @@ class PPOContractTests(unittest.TestCase):
 
     要点：PPO 与 AMP 的**接口逐项相同**（45 维观测、12 维动作、同一 joint 顺序/缩放/裁剪/
     默认姿态/控制周期），只有权重不同 ⇒ `--policy amp|ppo` 可以互换，喂错也不会静默错位。
-    这里把两件事钉住：① 与 `imgo2_deploy/policy/imgo2/ppo/config.yaml` 一致；
+    这里把两件事钉住：① 与 `imgo2_deploy/ros2_ws/policy/imgo2/ppo/config.yaml` 一致；
     ② 与 AMP 契约逐字段相等（任何一项漂移都必须显式失败）。
     """
 

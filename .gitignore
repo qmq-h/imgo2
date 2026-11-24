@@ -68,10 +68,9 @@ MUJOCO_LOG.TXT
 /imgo2_deploy/ros2_ws/.catkin_tools/
 # 部署根下由 scripts/download_inference_runtime.sh / download_mujoco.sh 下载的
 # 推理与仿真依赖；也可以是软链到既有安装，因此整目录忽略（含软链本身）。
-# 注意只匹配部署根，不影响 imgo2_deploy/src/imgo2_deploy/ros2_ws/library/
-/imgo2_deploy/real/library/ 源码。
-/imgo2_deploy/ros2_ws/library/
-/imgo2_deploy/real/library/
+# 只匹配部署根的下载目录或软链，源码在 ros2_ws/src/imgo2_deploy/library/。
+/imgo2_deploy/ros2_ws/library
+/imgo2_deploy/real/library
 # 部署包的 package.xml 由构建生成（源文件是 package.ros1.xml / package.ros2.xml）
 /imgo2_deploy/**/package.xml
 /imgo2_deploy/rust_build/

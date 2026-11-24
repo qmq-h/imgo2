@@ -1,0 +1,31 @@
+# 真机模型与新版 PPO 的 towing 对齐
+
+## 分支与移植范围
+
+2026-11-24 在 GitHub 查到来源分支为 `xiaoji/imgo2_real`，分支头是 `81fa54a`。本地 `main` 的 v6 文档提交已重放到远端 `795333c` 之上，得到 `6f1534b`。随后以该版本 rebase `imgo2_real` 并保留合并历史。旧分支头 `37e475b` 留在 `codex/imgo2-real-pre-rebase-2026-11-24`，开工前的未提交修改已恢复，原 stash 仍保留。历史 README 冲突以 main 的维护记录为基础，原分支叙述可从备份分支查阅。
+
+- 移植 `81fa54a` 中 ROS2 仿真 PPO 的 TorchScript 文件，SHA256 为 `84a46cd0949f4a23dbd20a4027c45fd82f0f46a493d8e83c4f91d92b90f7088d`。真机入口 `imgo2_deploy/real/policy/ppo/` 仍使用原策略。来源提交给出了导出件，未能确认对应的训练 run、源 checkpoint 或运行时 Hydra 覆盖。仓库中的 Rough 配方和 5300 续训脚本分别有各自的用途，不能据此给这份权重认定训练谱系。
+- 同步真机 Xacro、两份 real URDF 和 MuJoCo MJCF。四髋和四大腿关节原点调整，髋和右侧足端碰撞位置及两个后髋的视觉偏移随来源同步。关节轴、限位和惯量与移植前 real URDF 相同。Isaac Lab 的 PPO 和 towing 统一经 `IMGO2_CFG` 读 `imgo2_real.urdf`。该文件 SHA256 为 `0d19ce0efcf37c65b17f984f53c10a74a473d4319f445a77b4999da3ce28aabf`。Gazebo 继续使用来源中 IMU 为 200 Hz 的生成物，Xacro 的 100 Hz 差异仍在。
+- 迁入 Rough PPO 奖励、命令和课程配置及依赖，连同 PPO 训练和导出入口。默认执行器使用 DCMotor、Kp 25、Kd 0.5。源分支的左前腿附加阻力模型只在显式构造实验资产时启用。towing 继续用 main 的增益随机化、5 ms 物理周期和 50 Hz 上下层控制，动作契约仍为 v6 的 12 维关节残差。任务前进速度仍是 0.5–1.0 m/s。新版权重在这个范围的覆盖需实测，通用 PPO 契约中的历史速度包络不能作为依据。
+- rebase 后冻结策略仍指向 main 的旧部署路径，重定位到了现有的 `imgo2_deploy/ros2_ws/policy/imgo2/`。训练、回放测试台及质量突变扫描能取到同一路径。仅在显式选 PPO 时使用新版权重，现有 AMP 默认入口保留。
+
+## 上层策略与部署
+
+`imgo2_deploy/ros2_ws/policy/imgo2/towing/model_1300.pt` 是旧 v5 上层训练 checkpoint，仅作归档。原策略目录 README 归入本记录。此前工作区的 towing v6 FSM、YAML 和 decoder CSV 改动已按原状态恢复，本地部署记录保存在 `docs/deployment/towing_v6_model2000_port_plan_2026-11-16.md`。新的训练应新建 run。导出 v6 上层产物继续用 towing 的 `play.py --export --checkpoint <新 run 的 checkpoint>`，产物是 57 维帧到 12 维残差，当前 PPO 是下层 45 到 12 的独立产物。
+
+从仓库根执行，以下是留待训练机运行的新 run 入口。本轮没有执行训练命令。
+
+```bash
+bash imgo2_rl/scripts/run_isaaclab.sh imgo2_rl/scripts/rl_lab/towing/train.py \
+  --task Imgo2-towing-upper-rl-lab --headless --policy ppo \
+  --policy-checkpoint imgo2_deploy/ros2_ws/policy/imgo2/ppo/policy.pt \
+  --run_name real_geometry_xiaoji_ppo
+```
+
+完整上层回放用 towing 的 `play.py`，给同一 checkpoint 同时传 Hydra 覆盖 `env.actions.high_level_velocity.policy_name=ppo` 和 `env.actions.high_level_velocity.policy_checkpoint=<新版 PPO 绝对路径>`，使回放底层与训练一致。测试台则用 `--policy ppo --policy-checkpoint <新版 PPO 路径>`。
+
+## 验证与待确认
+
+- Windows Python 3.11.9：资产引用通过（17 个网格引用无缺失）、XML 对照核对 8 处关节原点变化、MuJoCo/Gazebo 静态对照通过（12 活动关节、17 连接、33 碰撞几何）、Python 编译及 Bash 语法检查通过。冻结策略专项测试 22 项中 18 通过、4 项因缺 PyTorch 跳过。测试台 PPO dry-run 通过。TorchScript 压缩包完整，工作区权重与来源提交的 Git blob 一致。
+- towing 全部 unittest 共 639 项，554 通过、81 跳过，4 项因本机缺 NumPy/PyTorch 报错。全仓模型门禁仍报告历史网格指纹和 4 份 real/real_wrong URDF 未登记。部署布局检查仅剩 Windows checkout 的 `core.symlinks=false` 使 ROS 模型链接落成普通文件，Git 索引依然保存为软链。
+- 未运行 PPO、towing 训练、Gazebo、MuJoCo 动态仿真或真机。需从训练端拿到对应 run 的 `params/env.yaml` 和原 checkpoint，核对确定性输出与部署 LibTorch 加载，再做同载荷的 Isaac Lab 短测。实机俯仰模式生成运动学表也需独立核对。

@@ -29,11 +29,9 @@ parser.add_argument("--save_interval", type=int, default=None)
 # 默认的详细模式每轮约 25 行，2000 轮会产出约 5 万行。
 parser.add_argument("--compact-log", action="store_true", default=False,
                     help="Print one summary line per iteration instead of the full block.")
-# 冻结低层：默认取 env cfg 的 amp（行为与之前逐位一致）。要用 PPO@2500 时传
-# `--policy ppo --policy_checkpoint <play.py 导出的 policy.pt>`；只传 policy 会退回
-# 部署目录里的 ppo 参考策略，不是 2500 那一份。
+# 新训练可用 --policy ppo 选择当前 ROS2 部署件，也可显式指定导出路径复现实验。
 parser.add_argument("--policy", choices=("amp", "ppo"), default=None,
-                    help="冻结低层策略名（默认取 env cfg 的 amp）；ppo 需配合 --policy_checkpoint。")
+                    help="冻结低层策略名（默认取 env cfg 的 amp）；ppo 使用当前部署权重。")
 parser.add_argument("--policy_checkpoint", "--policy-checkpoint", dest="policy_checkpoint",
                     type=str, default=None,
                     help="覆盖冻结低层权重（play.py 导出的 TorchScript policy.pt）；"
@@ -93,9 +91,7 @@ def main(env_cfg: ManagerBasedRLEnvCfg, agent_cfg: TowingOnPolicyRunnerCfg):
     env_cfg.sim.device = args_cli.device if args_cli.device is not None else env_cfg.sim.device
     agent_cfg.device = env_cfg.sim.device
 
-    # 冻结低层选择：默认 amp（不传参数时与旧命令逐位一致）；PPO@2500 用
-    # `--policy ppo --policy_checkpoint <导出的 policy.pt>`。这里先校验权重可读，
-    # 免得跑完 AppLauncher/建场景才在 action term 里报错。
+    # 解析冻结策略及可选的显式权重路径，提前校验文件存在。
     action_cfg = env_cfg.actions.high_level_velocity
     if args_cli.policy is not None:
         action_cfg.policy_name = args_cli.policy
@@ -104,11 +100,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg, agent_cfg: TowingOnPolicyRunnerCfg):
     frozen = get_policy(action_cfg.policy_name)
     if action_cfg.policy_checkpoint:
         frozen = with_model_path(frozen, action_cfg.policy_checkpoint)
-    elif action_cfg.policy_name == "ppo":
-        print("[towing] INFO: --policy ppo 未给 --policy_checkpoint，使用部署目录 "
-              "ppo/policy.pt（2026-11-09 已恢复为旧参考权重，sha256 53a57f90…；"
-              "PPO@2500 在 logs/towing_rl_lab/policies/ppo_2500/policy.pt）",
-              flush=True)
+    if not frozen.model_path.is_file():
+        raise FileNotFoundError(f"Frozen low-level policy missing: {frozen.model_path}")
     print(f"[towing] frozen low-level: {frozen.name} -> {frozen.model_path}", flush=True)
 
     log_root = os.path.abspath(os.path.join("logs", "towing_rl_lab", agent_cfg.experiment_name))

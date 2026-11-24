@@ -115,7 +115,7 @@ PhysX 接受、多 case 质量扫描的读数）与 §2 的全部标定都待训
 | 3 | 出生间距 **0.3366/0.4515 m**、func **0.063/0.0065**、每步 **−0.0315/−0.0033**、`min_clearance` 表阈值 **0.3166**（0.10 m ⇒ −0.054、0 ⇒ −0.079）；同日同步 `towing_reward_retune_2026-10-10.md` §2.4/§2.5 的新几何数字 | [奖励权重记录](towing_reward_weights_2026-10-17.md)、[阈值推导记录](towing_reward_retune_2026-10-10.md) |
 | 4 | 速度域 0.5–1.5 → **0.5–1.0**（docstring/常量/`--velocities` 说明 3 处）；`tow_drag` 的旧 `b=0.016` 与滑行示例改为新小车（默认 0.0045、20 kg 约 0.50 m、出生间隙约 0.60 m） | `play_towing_test.py`、`tow_drag.py` |
 | 5 | `upper_env_cfg.py` 模块 docstring 按 **v5/CE Net** 补回（58/5/16/79/73/13 + 42 维重建掩码；双头架构/防作弊红线保留） | `upper_env_cfg.py` |
-| 6 | 部署目录新增 [README](../../imgo2_deploy/policy/imgo2/towing/README.md)：`policy.pt` 是旧契约训练态 checkpoint、v5 拒载、towing `play.py` 尚无导出分支、不要接线；**二进制保留**（历史权重） | `imgo2_deploy/policy/imgo2/towing/` |
+| 6 | 部署目录新增 [策略归档记录](towing_real_ppo_alignment_2026-11-24.md#上层策略与部署)：`policy.pt` 是旧契约训练态 checkpoint、v5 拒载、towing `play.py` 尚无导出分支、不要接线；**二进制保留**（历史权重） | `imgo2_deploy/policy/imgo2/towing/` |
 
 **同时纠正一条旧结论**：§3 原文与 `upper_mdp` 都写「停车段天然生效」。按新几何重算后：
 
