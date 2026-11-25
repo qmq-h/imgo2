@@ -4,8 +4,8 @@
 #   base_ang_vel 3, projected_gravity 3, velocity_commands 3,
 #   joint_pos_rel 12, joint_vel_rel 12, last_action 12
 #
-# 权重来自 xiaoji/imgo2_real 的 81fa54a。
-# SHA256: 84a46cd0949f4a23dbd20a4027c45fd82f0f46a493d8e83c4f91d92b90f7088d
+# 权重来自 xiaoji/imgo2_real 的 a03f02b。
+# SHA256: 329e993a955a2d8235ab1841b20347523ddd4d6fe1b12a50c8d61a0d7a2c4173
 # 训练 run 与 checkpoint 对账及动态验证见 docs/towing/towing_real_ppo_alignment_2026-11-24.md。
 imgo2/ppo:
   model_name: "policy.pt"
