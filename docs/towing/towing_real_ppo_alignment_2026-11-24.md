@@ -19,6 +19,23 @@ GitHub 的 `xiaoji/imgo2_real` 于 11 月 24 日 22:34（北京时间）更新�
 - 迁入 Rough PPO 奖励、命令和课程配置及依赖，连同 PPO 训练和导出入口。默认执行器使用 DCMotor、Kp 25、Kd 0.5。源分支的左前腿附加阻力模型只在显式构造实验资产时启用。towing 继续用 main 的增益随机化、5 ms 物理周期和 50 Hz 上下层控制，动作契约仍为 v6 的 12 维关节残差。任务前进速度仍是 0.5–1.0 m/s。新版权重在这个范围的覆盖需实测，通用 PPO 契约中的历史速度包络不能作为依据。
 - rebase 后冻结策略仍指向 main 的旧部署路径，重定位到了现有的 `imgo2_deploy/ros2_ws/policy/imgo2/`。训练、回放测试台及质量突变扫描能取到同一路径。仅在显式选 PPO 时使用新版权重，现有 AMP 默认入口保留。
 
+## Sim2real 对照操作
+
+2026-11-25 复核 GitHub 分支头仍是 `a03f02b`。当前 ROS2 仿真和 towing 选用的 PPO 与该提交逐字节一致（Git blob `450abca55b5c7cae4001f11e9da244408c546685`）。独立真机策略也与源分支各自的真机文件一致（blob `f61351e`）。
+
+- **执行器对照。** 从下方的同一训练命令开始，基线使用默认 DCMotor。摩擦组只在命令前加 `IMGO2_NATIVE_JOINT_FRICTION=1`，另取 run 名，例如 `real_geometry_xiaoji_ppo_friction`。训练和回放用同一摩擦开关。源分支的 25/0.8、额外反馈延迟 0 ms 是 PPO 跨引擎采集条件。对照时记录实际 PD 和反馈延迟；当前 towing 的名义 25/0.5 和 reset 增益随机化仍按训练配置。
+- **机身惯量对照。** 移植了源分支的 [惯量工具](../../imgo2_rl/scripts/tools/scale_base_inertia.py)。源分支在 URDF 注释里的候选惯量可由下方 X 向收缩命令复现。候选只用于通过 `IMGO2_URDF_PATH` 显式选择的 Isaac Lab 对照。每组使用同一 PPO、地形、速度和工况，惯量组沿用与各自基线相同的摩擦和增益。
+
+```bash
+python imgo2_rl/scripts/tools/scale_base_inertia.py \
+  --input imgo2_description/urdf/imgo2_real.urdf --axis x --shrink-percent 45 \
+  --output logs/sim2real/imgo2_base_x45.urdf
+IMGO2_URDF_PATH=logs/sim2real/imgo2_base_x45.urdf \
+  python imgo2_rl/scripts/tools/check_asset_paths.py
+```
+
+候选沿 X 轴保留尺度，垂直于 X 的两个坐标尺度缩至 55%。Windows Python 3.11.9 临时目录验证通过，`Ixx` 为 0.0116972515 kg·m²，质量、质心、关节与碰撞几何一致，网格可解析，已有候选不会被覆盖。已检查 PPO towing dry-run 和冻结策略契约（18 通过、4 项缺 PyTorch 跳过）。训练、候选惯量的带载响应和真机复测仍待确认。
+
 ## 上层策略与部署
 
 `imgo2_deploy/ros2_ws/policy/imgo2/towing/model_1300.pt` 是旧 v5 上层训练 checkpoint，仅作归档。原策略目录 README 归入本记录。此前工作区的 towing v6 FSM、YAML 和 decoder CSV 改动已按原状态恢复，本地部署记录保存在 `docs/deployment/towing_v6_model2000_port_plan_2026-11-16.md`。新的训练应新建 run。导出 v6 上层产物继续用 towing 的 `play.py --export --checkpoint <新 run 的 checkpoint>`，产物是 57 维帧到 12 维残差，当前 PPO 是下层 45 到 12 的独立产物。
