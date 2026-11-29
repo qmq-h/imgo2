@@ -855,6 +855,7 @@ checkpoint / 日志 / 视频 / 导出目录：
 
 | 日期 | 变更 | 验证与限制 |
 |---|---|---|
+| 2026-11-29 | 归档 towing `model_3000` 训练 checkpoint 到部署目录 | 10.2 MB，sha256 `42d704bf…`，与训练 run 内文件一致；部署用 TorchScript 仍需 `towing/play.py --export`。见 [记录](docs/towing/towing_xiaoji_ppo_m3000_2026-11-29.md)。 |
 | 2026-11-29 | 用新 PPO + `model_3000` 跑 towing 全网格（1200 env、5/10/15/25/30 kg、`--dump-latent`） | 逐工况跟速、跌倒、latent 三阶段已归档；latent 结论与 11-15 一致；30 kg 跌倒 23.8%、减速带 11.2%、10° 13.9% 待定位；JNT 仍未标定。见 [记录](docs/towing/towing_xiaoji_ppo_m3000_2026-11-29.md)。 |
 | 2026-11-29 | 新增 `export_play_test_archive.py` / `plot_play_test_archive.py` 归档工具 | 纯标准库导出 case/summary/latent_eta，matplotlib 画跟速与 PCA；在本次 run 上生成并核对 1200 case / 3600 latent 行。 |
 | 2026-11-25 | 确认用户新下载的 PPO 已在 ROS2/towing 槽位 | 文件 SHA256 和 TorchScript 归档结构核对通过，原 checkpoint 对账和运行时加载待验证。见 [权重核对](docs/towing/towing_real_ppo_alignment_2026-11-24.md#2026-11-25-下载权重确认)。 |

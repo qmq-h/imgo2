@@ -16,6 +16,8 @@
   sha256 `329e993a955a2d8235ab1841b20347523ddd4d6fe1b12a50c8d61a0d7a2c4173`
   （`xiaoji/imgo2_real@a03f02b`），45→12 TorchScript。
 - 上层：`logs/towing_rl_lab/towing_upper/2026-11-29_13-05-21_xiaoji_ppo_base_20261129/model_3000.pt`
+  （已归档到 `imgo2_deploy/ros2_ws/policy/imgo2/towing/model_3000.pt`，10.2 MB，
+  sha256 `42d704bfa44464a298face5c5434dc2e306e3fad93de051ddc9b43af7328672b`）
   （3000 轮，v6 契约：帧 57 / 动作 12 / explicit 5 / latent 16）。
 - 测试台：`play_towing_test.py --dump-latent`，训练场景 60 列 × 20 行 = **1200 env**；
   速度 0.5/1.0 m/s × 质量 **5/10/15/25/30 kg**（`slot % 5` 轮转）；无小车锚点 12.5%；

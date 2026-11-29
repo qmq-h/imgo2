@@ -154,3 +154,5 @@ Thumbs.db
 !imgo2_deploy/policy/imgo2/**/policy.pt
 !imgo2_deploy/policy/imgo2/himloco/himloco.pt
 !imgo2_deploy/ros2_ws/policy/imgo2/towing/model_1300.pt
+# 2026-11-29：新 PPO + 60 列 towing 的 model_3000 训练 checkpoint，按用户要求归档入库
+!imgo2_deploy/ros2_ws/policy/imgo2/towing/model_3000.pt
