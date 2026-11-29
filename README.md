@@ -1,6 +1,6 @@
 # Imgo2 项目说明与维护记录
 
-> 2026-11-25 核对：已复核 towing 使用 xiaoji 最新 PPO，并补齐四腿原生摩擦与机身惯量的对照入口。待训练参数对账及带载验证。见 [Sim2real 对照](docs/towing/towing_real_ppo_alignment_2026-11-24.md#sim2real-对照操作)。
+> 2026-11-25 核对：当前 PPO、机器人惯量及各入口 Kp/Kd 已对齐 `xiaoji/imgo2_real@a03f02b`。训练和带载表现待验证。见 [配置对账](docs/towing/towing_real_ppo_alignment_2026-11-24.md#2026-11-25-以-xiaoji-分支为配置基准)。
 > 2026-11-24 核对：`imgo2_real` 已 rebase 到 `main`，已对齐 xiaoji 新版 PPO 权重与关节几何。新 towing 训练入口已就绪，等待训练机加载及带载验证（TOW-REAL-01）。见 [对齐记录](docs/towing/towing_real_ppo_alignment_2026-11-24.md)。
 
 
@@ -853,6 +853,8 @@ checkpoint / 日志 / 视频 / 导出目录：
 
 | 日期 | 变更 | 验证与限制 |
 |---|---|---|
+| 2026-11-25 | 确认用户新下载的 PPO 已在 ROS2/towing 槽位 | 文件 SHA256 和 TorchScript 归档结构核对通过，原 checkpoint 对账和运行时加载待验证。见 [权重核对](docs/towing/towing_real_ppo_alignment_2026-11-24.md#2026-11-25-下载权重确认)。 |
+| 2026-11-25 | 以 xiaoji 分支的生效惯量和各入口 Kp/Kd 为基准 | XML、12 轴增益、资产路径和 MuJoCo/Gazebo 静态对照通过，训练与带载验证仍待确认。见 [配置对账](docs/towing/towing_real_ppo_alignment_2026-11-24.md#2026-11-25-以-xiaoji-分支为配置基准)。 |
 | 2026-11-25 | 复核最新 PPO 已替换，补齐 sim2real 机身惯量工具和摩擦对照入口 | X45 惯量生成、URDF 覆盖、网格路径和 towing dry-run 已验证；带载响应待确认。见 [Sim2real 对照](docs/towing/towing_real_ppo_alignment_2026-11-24.md#sim2real-对照操作)。 |
 | 2026-11-25 | 补同步 `a03f02b` 的 PPO 权重、原生摩擦开关和启动器 | 8 个权重张量存储条目均有变化；源 run 对账、摩擦实际启用状态和带载效果待确认。见 [对齐记录](docs/towing/towing_real_ppo_alignment_2026-11-24.md)。 |
 | 2026-11-24 | `imgo2_real` rebase 到 `main`，移植 xiaoji PPO、关节几何及训练配置，修正 towing 权重路径，归档部署目录说明 | 资产路径、MuJoCo/Gazebo 静态几何与 PPO towing dry-run 通过。训练机运行、权重对账及全仓历史模型门禁仍待确认。见 [对齐记录](docs/towing/towing_real_ppo_alignment_2026-11-24.md)。 |
