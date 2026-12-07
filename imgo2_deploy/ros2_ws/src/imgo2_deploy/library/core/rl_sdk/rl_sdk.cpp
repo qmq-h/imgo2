@@ -4,6 +4,160 @@
  */
 
 #include "rl_sdk.hpp"
+#include <chrono>
+#include <cmath>
+#include <filesystem>
+#include <iomanip>
+#include <stdexcept>
+
+class TowingPolicy
+{
+public:
+    explicit TowingPolicy(const std::string& config_dir)
+    {
+#ifdef USE_TORCH
+        const auto config = YAML::LoadFile(config_dir + "/config.yaml")["imgo2/towing"];
+        const auto model_path = config_dir + "/" + config["model_name"].as<std::string>();
+        model = torch::jit::load(model_path, torch::kCPU);
+        model.eval();
+        torch::NoGradGuard no_grad;
+        model.get_method("reset")({});
+        auto probe = torch::zeros({1, 57});
+        probe[0][20].fill_(-1.0f);
+        RunUpper(probe);
+        if (config["collect_decoder_csv"].as<bool>(false))
+        {
+            sample_every = config["decoder_csv_every_n_steps"].as<unsigned>(10);
+            if (sample_every == 0)
+            {
+                throw std::runtime_error("decoder_csv_every_n_steps must be positive");
+            }
+            DecoderValues();
+            const auto timestamp = std::chrono::duration_cast<std::chrono::microseconds>(
+                std::chrono::system_clock::now().time_since_epoch()).count();
+            const auto path = std::filesystem::absolute("towing_decoder_" + std::to_string(timestamp) + ".csv");
+            csv.open(path);
+            if (!csv)
+            {
+                throw std::runtime_error("Cannot open decoder CSV: " + path.string());
+            }
+            csv << "step,time_s,cmd_vx,cmd_vy,cmd_wz,est_vx_mps,est_vy_mps,"
+                   "est_force_x_n,est_force_y_n,est_force_z_n";
+            for (int i = 0; i < 16; ++i)
+                csv << ",latent_" << i;
+            csv << ",snapshot_sim_s,motor_sim_s,imu_sim_s";
+            for (int i = 0; i < 57; ++i) csv << ",towing_frame_" << std::setw(2) << std::setfill('0') << i;
+            for (int i = 0; i < 12; ++i) csv << ",towing_action_" << std::setw(2) << std::setfill('0') << i;
+            csv << '\n' << std::setprecision(10);
+            std::cout << LOGGER::INFO << "Towing decoder CSV: " << path.string() << std::endl;
+        }
+        model.get_method("reset")({});
+#else
+        (void)config_dir;
+        throw std::runtime_error("Towing requires LibTorch support");
+#endif
+    }
+
+    std::vector<float> Step(const Observations<float>& obs, const YamlParams& params,
+                            const std::string& ang_vel_axis, const std::array<double,3>* sample_times)
+    {
+#ifdef USE_TORCH
+        if (obs.commands.size() != 3 || obs.dof_pos.size() != 12 ||
+            obs.dof_vel.size() != 12 || obs.actions.size() != 12)
+            throw std::runtime_error("Invalid Towing observation dimensions");
+        // The upper observation sees the command actually sent to PPO on the prior tick.
+        const auto& commands = previous_command;
+        const auto gyro = ang_vel_axis == "world"
+            ? QuatRotateInverse(obs.base_quat, obs.ang_vel) : obs.ang_vel;
+        const auto gravity = QuatRotateInverse(obs.base_quat, obs.gravity_vec);
+        const auto position = obs.dof_pos - params.Get<std::vector<float>>("default_dof_pos");
+        const auto velocity = obs.dof_vel * 0.05f;
+        const auto scaled_gyro = gyro * 0.25f;
+        std::vector<float> frame;
+        frame.reserve(57);
+        const std::vector<float>* parts[] = {&commands, &previous_action, &scaled_gyro,
+                                             &gravity, &obs.actions, &position, &velocity};
+        for (const auto* part : parts)
+            frame.insert(frame.end(), part->begin(), part->end());
+        if (frame.size() != 57 ||
+            !std::all_of(frame.begin(), frame.end(), [](float value) { return std::isfinite(value); }))
+            throw std::runtime_error("Invalid Towing policy frame");
+
+        torch::NoGradGuard no_grad;
+        const auto action = RunUpper(torch::from_blob(frame.data(), {1, 57}, torch::kFloat32));
+        if (csv.is_open() && step % sample_every == 0)
+        {
+            csv << step << ',' << step * 0.02;
+            for (float value : commands)
+                csv << ',' << value;
+            for (float value : DecoderValues())
+                csv << ',' << value;
+            if (sample_times)
+                for (double value : *sample_times) csv << ',' << value;
+            else
+                csv << ",,,";
+            for (float value : frame) csv << ',' << value;
+            const auto* data = action.data_ptr<float>();
+            for (int i = 0; i < 12; ++i) csv << ',' << data[i];
+            csv << '\n';
+            if (!csv)
+            {
+                std::cerr << LOGGER::ERROR << "Writing the Towing decoder CSV failed" << std::endl;
+                csv.close();
+            }
+        }
+        ++step;
+        const auto* values = action.data_ptr<float>();
+        for (size_t i = 0; i < previous_action.size(); ++i)
+            previous_action[i] = std::clamp(values[i], -1.0f, 1.0f);
+        previous_command = obs.commands;
+        return previous_action * params.Get<std::vector<float>>("action_scale");
+#else
+        (void)obs;
+        (void)params;
+        (void)ang_vel_axis;
+        (void)sample_times;
+        throw std::runtime_error("Towing requires LibTorch support");
+#endif
+    }
+
+private:
+#ifdef USE_TORCH
+    torch::Tensor RunUpper(const torch::Tensor& frame)
+    {
+        auto action = model.forward({frame}).toTensor().contiguous();
+        if (action.dim() != 2 || action.size(0) != 1 || action.size(1) != 12 ||
+            action.scalar_type() != torch::kFloat32 || !torch::isfinite(action).all().item<bool>())
+            throw std::runtime_error("Towing policy must return 12 finite float32 actions");
+        return action;
+    }
+
+    std::vector<float> DecoderValues()
+    {
+        // For the v6 single-layer GRU, the new hidden state is the output of this frame.
+        const auto features = model.attr("decoder_hidden").toTensor().select(0, 0);
+        std::vector<float> result;
+        for (const auto& head : {std::make_pair("velocity_head", 2),
+                                 std::make_pair("force_head", 3), std::make_pair("fc_mu", 16)})
+        {
+            const auto values = model.attr(head.first).toModule().forward({features}).toTensor().contiguous();
+            if (values.dim() != 2 || values.size(0) != 1 || values.size(1) != head.second ||
+                values.scalar_type() != torch::kFloat32 || !torch::isfinite(values).all().item<bool>())
+                throw std::runtime_error(std::string("Invalid Towing decoder output: ") + head.first);
+            const auto* data = values.data_ptr<float>();
+            result.insert(result.end(), data, data + head.second);
+        }
+        return result;
+    }
+
+    torch::jit::script::Module model;
+    std::vector<float> previous_command = std::vector<float>(3, 0.0f);
+    std::vector<float> previous_action = std::vector<float>(12, 0.0f);
+    std::ofstream csv;
+    unsigned sample_every = 10;
+    unsigned long long step = 0;
+#endif
+};
 
 void RL::StateController(const RobotState<float>* state, RobotCommand<float>* command)
 {
@@ -250,6 +404,70 @@ void RL::InitRL(std::string robot_config_path)
     if (!this->model)
     {
         throw std::runtime_error("Failed to load model from: " + model_path);
+    }
+}
+
+void RL::ClearPolicyOutputs()
+{
+    std::vector<float> discarded;
+    while (output_dof_pos_queue.try_pop(discarded)) {}
+    while (output_dof_vel_queue.try_pop(discarded)) {}
+    while (output_dof_tau_queue.try_pop(discarded)) {}
+}
+
+void RL::InitTowing()
+{
+    if (std::abs(params.Get<float>("dt") * params.Get<int>("decimation") - 0.02f) > 1e-6f)
+        throw std::runtime_error("Towing requires a 50 Hz policy loop");
+    const auto directory = std::string(POLICY_DIR) + "/" + robot_name;
+    auto upper = std::make_shared<TowingPolicy>(directory + "/towing");
+    InitRL(robot_name + "/ppo");
+    std::lock_guard<std::mutex> lock(model_mutex);
+    ClearPolicyOutputs();
+    towing_policy = std::move(upper);
+    config_name = "towing";
+    episode_length_buf = 0;
+    rl_init_done = true;
+}
+
+void RL::StopTowing()
+{
+    std::lock_guard<std::mutex> lock(model_mutex);
+    rl_init_done = false;
+    towing_policy.reset();
+    ClearPolicyOutputs();
+}
+
+bool RL::RunPolicyStep(const std::array<double,3>* sample_times)
+{
+    if (!towing_policy)
+    {
+        obs.actions = Forward();
+        ComputeOutput(obs.actions, output_dof_pos, output_dof_vel, output_dof_tau);
+        return true;
+    }
+    try
+    {
+        obs.commands.at(0) = std::clamp(obs.commands.at(0), -1.0f, 1.0f);
+        const auto residual = towing_policy->Step(obs, params, ang_vel_axis, sample_times);
+        obs.actions = Forward();
+        if (obs.actions.size() != 12 ||
+            !std::all_of(obs.actions.begin(), obs.actions.end(), [](float value) { return std::isfinite(value); }))
+            throw std::runtime_error("Invalid frozen PPO output");
+        ComputeOutput(obs.actions, output_dof_pos, output_dof_vel, output_dof_tau);
+        output_dof_pos = output_dof_pos + residual;
+        output_dof_tau = params.Get<std::vector<float>>("rl_kp") * (output_dof_pos - obs.dof_pos)
+            - params.Get<std::vector<float>>("rl_kd") * obs.dof_vel;
+        const auto limits = params.Get<std::vector<float>>("torque_limits");
+        output_dof_tau = clamp(output_dof_tau, -limits, limits);
+        return true;
+    }
+    catch (const std::exception& e)
+    {
+        std::cerr << LOGGER::ERROR << "Towing inference failed: " << e.what() << std::endl;
+        rl_init_done = false;
+        ClearPolicyOutputs();
+        return false;
     }
 }
 

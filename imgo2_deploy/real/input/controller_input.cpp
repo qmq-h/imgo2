@@ -193,6 +193,7 @@ ControllerPoll ControllerInput::poll(GamepadCommand& command) {
                             if (event.code == BTN_SOUTH) command.stand = true;
                             else if (event.code == BTN_EAST) command.lie_down = true;
                             else if (event.code == BTN_WEST) command.enter_ppo = true;
+                            else if (event.code == BTN_NORTH) command.enter_towing = true;
                         }
                     } else if (event.type == EV_ABS && event.code <= ABS_MAX) {
                         impl_->axis[event.code] = event.value;

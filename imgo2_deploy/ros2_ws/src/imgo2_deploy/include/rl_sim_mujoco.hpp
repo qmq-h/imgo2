@@ -92,6 +92,7 @@ private:
     std::vector<int> pd_mapping;
     std::atomic<bool> feedback_ready{false};
     std::mutex state_mutex;
+    std::array<double,3> feedback_sample_times{}; // snapshot, motor and IMU sim times
     double motor_feedback_delay_ms = 0, imu_feedback_delay_ms = 0;
     void ConfigureMotorInterfaces();
     static void SampleFeedback(const mjModel*, const mjData*);

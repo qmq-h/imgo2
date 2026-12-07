@@ -26,7 +26,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from isaaclab.app import AppLauncher
+export_requested = "--export" in sys.argv[1:]
+if not export_requested:
+    from isaaclab.app import AppLauncher
 
 import cli_args  # isort: skip
 
@@ -75,7 +77,8 @@ parser.add_argument("--export", action="store_true", default=False,
 parser.add_argument("--export-dir", type=str, default=None,
                     help="--export 的输出目录（默认 <checkpoint 同级>/exported）。")
 cli_args.add_towing_args(parser)
-AppLauncher.add_app_launcher_args(parser)
+if not export_requested:
+    AppLauncher.add_app_launcher_args(parser)
 args_cli, hydra_args = parser.parse_known_args()
 
 if args_cli.video:
@@ -84,10 +87,10 @@ if args_cli.video:
 # 导出分支必须在 import isaaclab.envs / 启动 AppLauncher **之前** 处理：
 # 它只需要 CPU torch + checkpoint，不能因为没 GPU 就卡在 SimulationApp。
 if args_cli.export:
-    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "towing"))
-    from upper_policy_runtime import export_towing_policy
     if not args_cli.checkpoint:
         parser.error("--export 需要显式 --checkpoint（不自动猜最新 run）")
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "towing"))
+    from upper_policy_runtime import export_towing_policy
     checkpoint = Path(args_cli.checkpoint).expanduser().resolve()
     if args_cli.export_dir:
         export_path = Path(args_cli.export_dir).expanduser().resolve() / "policy.pt"

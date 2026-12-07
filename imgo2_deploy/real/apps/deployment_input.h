@@ -26,7 +26,7 @@ public:
         if(c=='\r') c='\n';
         if(c=='\n') {
             int digit=-1;
-            if(!overflow_ && line_.size()==1 && (line_[0]=='0' || line_[0]=='1' || line_[0]=='2' || line_[0]=='9')) digit=line_[0]-'0';
+            if(!overflow_ && line_.size()==1 && (line_[0]=='0' || line_[0]=='1' || line_[0]=='2' || line_[0]=='5' || line_[0]=='9')) digit=line_[0]-'0';
             line_.clear();overflow_=false;
             return digit<0?KeyEvent{}:KeyEvent{KeyEvent::Kind::State,digit,0};
         }

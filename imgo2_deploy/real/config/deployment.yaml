@@ -2,7 +2,8 @@ deployment:
   # 输入源：1 = 键盘；2 = 手柄。
   # 手柄设备名/死区在 config/real_config.h 的 ControllerConfig（默认 /dev/imgo2_joystick）。
   # 手柄映射：左摇杆前后/左右 = vx/vy（上/左为正），右摇杆水平 = wz（右为正），
-  #           A = 站起，B = 趴下，Y = 进入 PPO；整个摇杆行程映射到下面的 velocity_limits。
+  #           A = 站起，B = 趴下，Y = 进入 PPO，BTN_NORTH = Towing（需 --enable-towing）。
+  #           整个摇杆行程映射到下面的 velocity_limits。
   input_source: 2
   # 控制环周期(ms)：FSM + 安全限幅 + 下发指令的主循环节拍。5 = 200Hz。
   control_ms: 5

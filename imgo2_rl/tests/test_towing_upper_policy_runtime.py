@@ -16,6 +16,7 @@ import ast
 import importlib.util
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -578,11 +579,19 @@ class TowingPolicyExportTests(unittest.TestCase):
         self.assertTrue(bool(torch.isfinite(first).all()))
         self.assertTrue(bool(torch.isfinite(second).all()))
 
-    def test_play_exposes_export_entry_point(self):
-        source = (RL / "scripts/rl_lab/towing/play.py").read_text(encoding="utf-8")
-        self.assertIn('"--export"', source)
-        self.assertIn("export_towing_policy", source)
-        self.assertIn("exported", source)
+    def test_play_exports_checkpoint_on_cpu(self):
+        result = subprocess.run(
+            [sys.executable, "-X", "utf8", str(RL / "scripts/rl_lab/towing/play.py"),
+             "--headless", "--export", "--checkpoint", str(self.checkpoint)],
+            capture_output=True, text=True, encoding="utf-8", timeout=60,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        output = Path(self.checkpoint).parent / "exported" / "policy.pt"
+        model = torch.jit.load(str(output), map_location="cpu")
+        model.reset()
+        with torch.no_grad():
+            self.assertEqual(tuple(model(torch.zeros(1, runtime.FRAME_DIM)).shape),
+                             (1, runtime.ACTION_DIM))
 
 
 class OfflineImportTests(unittest.TestCase):

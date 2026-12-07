@@ -102,6 +102,10 @@ public:
         }
         if (percent_getup >= 1.0f)
         {
+            if (rl.towing_supported && rl.control.current_keyboard == Input::Keyboard::Num5)
+            {
+                return "RLFSMStateTowing";
+            }
             // 策略按键统一：1 = PPO，2 = himloco，3 = amp
             // （与各 locomotion 状态的 CheckChange 保持一致）
             if (rl.control.current_keyboard == Input::Keyboard::Num1 || rl.control.current_gamepad == Input::Gamepad::RB_DPadUp)
@@ -205,6 +209,10 @@ public:
 
     std::string CheckChange() override
     {
+        if (rl.towing_supported && rl.control.current_keyboard == Input::Keyboard::Num5)
+        {
+            return "RLFSMStateTowing";
+        }
         if (rl.control.current_keyboard == Input::Keyboard::P || rl.control.current_gamepad == Input::Gamepad::LB_X)
         {
             return "RLFSMStatePassive";
@@ -229,6 +237,49 @@ public:
         {
             return "RLFSMStateAMPLocomotion";
         }
+        return state_name_;
+    }
+};
+
+class RLFSMStateTowing : public RLFSMState
+{
+public:
+    RLFSMStateTowing(RL *rl) : RLFSMState(*rl, "RLFSMStateTowing") {}
+
+    void Enter() override
+    {
+        try
+        {
+            rl.InitTowing();
+        }
+        catch (const std::exception& e)
+        {
+            std::cerr << LOGGER::ERROR << "Towing initialization failed: " << e.what() << std::endl;
+            rl.fsm.RequestStateChange("RLFSMStatePassive");
+        }
+    }
+
+    void Run() override
+    {
+        if (rl.rl_init_done)
+        {
+            RLControl();
+        }
+    }
+
+    void Exit() override { rl.StopTowing(); }
+
+    std::string CheckChange() override
+    {
+        if (!rl.rl_init_done || rl.control.current_keyboard == Input::Keyboard::P ||
+            rl.control.current_gamepad == Input::Gamepad::LB_X)
+            return "RLFSMStatePassive";
+        if (rl.control.current_keyboard == Input::Keyboard::Num9 || rl.control.current_gamepad == Input::Gamepad::B)
+            return "RLFSMStateGetDown";
+        if (rl.control.current_keyboard == Input::Keyboard::Num0 || rl.control.current_gamepad == Input::Gamepad::A)
+            return "RLFSMStateGetUp";
+        if (rl.control.current_keyboard == Input::Keyboard::Num1 || rl.control.current_gamepad == Input::Gamepad::RB_DPadUp)
+            return "RLFSMStatePPOLocomotion";
         return state_name_;
     }
 };
@@ -399,6 +450,8 @@ public:
             return std::make_shared<imgo2_fsm::RLFSMStateRLLocomotion>(rl);
         else if (state_name == "RLFSMStatePPOLocomotion")
             return std::make_shared<imgo2_fsm::RLFSMStatePPOLocomotion>(rl);
+        else if (state_name == "RLFSMStateTowing")
+            return std::make_shared<imgo2_fsm::RLFSMStateTowing>(rl);
         else if (state_name == "RLFSMStateAMPLocomotion")
             return std::make_shared<imgo2_fsm::RLFSMStateAMPLocomotion>(rl);
         return nullptr;
@@ -412,6 +465,7 @@ public:
             "RLFSMStateGetDown",
             "RLFSMStateRLLocomotion",
             "RLFSMStatePPOLocomotion",
+            "RLFSMStateTowing",
             "RLFSMStateAMPLocomotion"
         };
     }

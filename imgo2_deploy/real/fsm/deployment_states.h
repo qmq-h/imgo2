@@ -8,10 +8,10 @@
 namespace go_fsm {
 class RobotFSM {
 public:
-    enum class Mode {InitialHold,Standing,StandHold,PPO,Crouching,Passive,Fault};
+    enum class Mode {InitialHold,Standing,StandHold,PPO,Crouching,Passive,Fault,Towing};
     RobotFSM(const imgo2_sdk::PolicyConfig&,const imgo2_sdk::DeploymentConfig&,
              const go::MotorConfig&,const imgo2_sdk::RobotAdapter&,const std::vector<float>& initial,
-             Clock::time_point now);
+             Clock::time_point now, bool towing_available = false);
     std::string request(int digit,const real_hardware::HardwareState&,Clock::time_point now);
     const go::Targets& update(const real_hardware::HardwareState&,const PolicyResult&,Clock::time_point now);
     void fault(const std::string&,Clock::time_point now);
@@ -22,7 +22,7 @@ public:
                         const real_hardware::HardwareState& h,Clock::time_point now);
     Mode mode() const {return mode_;}
     const char* name() const {return machine_.name();}
-    bool policyActive() const {return mode_==Mode::PPO;}
+    bool policyActive() const {return mode_==Mode::PPO || mode_==Mode::Towing;}
     uint64_t generation() const {return c_.generation;}
     const imgo2_sdk::Velocity& velocityCommand() const {return velocity_;}
     const std::string& error() const {return error_;}
@@ -41,6 +41,7 @@ private:
     imgo2_sdk::Velocity velocity_{{0,0,0}};
     Clock::time_point settled_{};
     bool settling_=false;
+    bool towing_available_=false;
     std::string error_;
 };
 }

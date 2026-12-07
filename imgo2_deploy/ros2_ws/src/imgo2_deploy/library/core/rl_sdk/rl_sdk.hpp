@@ -11,11 +11,13 @@
 #include <exception>
 #include <unistd.h>
 #include <algorithm>
+#include <array>
 #include <tbb/concurrent_queue.h>
 #include <vector>
 #include <memory>
 #include <fstream>
 #include <mutex>
+#include <atomic>
 
 #include <yaml-cpp/yaml.h>
 #include "fsm.hpp"
@@ -182,6 +184,8 @@ struct Observations
     std::vector<T> actions;
 };
 
+class TowingPolicy;
+
 class RL
 {
 public:
@@ -201,13 +205,17 @@ public:
     FSM fsm;
     RobotState<float> start_state;
     RobotState<float> now_state;
-    bool rl_init_done = false;
+    std::atomic<bool> rl_init_done{false};
+    bool towing_supported = false;
 
     // init
     void InitObservations();
     void InitOutputs();
     void InitControl();
     void InitRL(std::string robot_config_path);
+    void InitTowing();
+    void StopTowing();
+    bool RunPolicyStep(const std::array<double,3>* sample_times = nullptr);
     void InitJointNum(size_t num_joints);
 
     // rl functions
@@ -259,6 +267,10 @@ public:
 
     // thread safety
     std::mutex model_mutex;
+
+private:
+    void ClearPolicyOutputs();
+    std::shared_ptr<TowingPolicy> towing_policy;
 };
 
 class RLFSMState : public FSMState

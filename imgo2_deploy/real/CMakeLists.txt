@@ -278,6 +278,22 @@ if(GO_IMU_BUILD_RL)
     DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/policy/ppo/config.yaml
             ${CMAKE_CURRENT_SOURCE_DIR}/policy/ppo/policy.pt
     COMMENT "同步 policy/ppo 到 build/policy/ppo/")
+  # The towing policy and its matched PPO are shared with ROS2/MuJoCo.
+  set(towing_policy_root "${CMAKE_CURRENT_SOURCE_DIR}/../ros2_ws/policy/imgo2")
+  if(EXISTS "${towing_policy_root}/towing/policy.pt")
+    add_custom_target(sync_towing_policy ALL
+      COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/policy/towing/ppo"
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different
+              "${towing_policy_root}/towing/policy.pt" "${CMAKE_CURRENT_BINARY_DIR}/policy/towing/policy.pt"
+      COMMAND ${CMAKE_COMMAND} -E copy_if_different
+              "${towing_policy_root}/ppo/config.yaml" "${towing_policy_root}/ppo/policy.pt"
+              "${CMAKE_CURRENT_BINARY_DIR}/policy/towing/ppo"
+      VERBATIM)
+    add_dependencies(sync_policy sync_towing_policy)
+    install(FILES "${towing_policy_root}/towing/policy.pt" DESTINATION bin/policy/towing)
+    install(FILES "${towing_policy_root}/ppo/config.yaml" "${towing_policy_root}/ppo/policy.pt"
+            DESTINATION bin/policy/towing/ppo)
+  endif()
   foreach(app rl_real_imgo2 fsm_check)
   add_custom_command(TARGET ${app} POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory ${CMAKE_CURRENT_SOURCE_DIR}/policy $<TARGET_FILE_DIR:${app}>/policy
@@ -302,6 +318,9 @@ if(GO_IMU_BUILD_RL AND BUILD_TESTING)
   add_executable(policy_inference_check tests/policy_inference_check.cpp)
   target_link_libraries(policy_inference_check PRIVATE go_policy_runner)
   add_test(NAME policy_preflight COMMAND rl_real_imgo2 --check-policy)
+  if(TARGET sync_towing_policy)
+    add_test(NAME towing_policy_preflight COMMAND rl_real_imgo2 --check-policy --enable-towing)
+  endif()
   add_executable(rl_real_imgo2_pty rl_real_imgo2.cpp apps/log_writer.cpp)
   target_compile_definitions(rl_real_imgo2_pty PRIVATE GO_RL_PTY_TEST)
   target_include_directories(rl_real_imgo2_pty PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/tests)

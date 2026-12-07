@@ -9,7 +9,7 @@ namespace go_app {
 namespace {
 
 constexpr int kRobotColumns = 153;
-constexpr int kPolicyColumns = 67;
+constexpr int kPolicyColumns = 186;
 
 // 快速数字格式化（只在写线程里用）。
 void num(std::string& out, float v, int precision = 5) {
@@ -77,7 +77,14 @@ void writePolicyHeader(std::FILE* f) {
     std::string h = "t_mono_ms,t_wall_ms,tick,gen,mode,cmd_vx,cmd_vy,cmd_wz";
     headerGroup(h, "obs", 45);
     headerGroup(h, "act", 12);
-    h += ",result_age_ms,obs_age_ms\n";
+    h += ",result_age_ms,obs_age_ms,sequence,observed_mono_ms,generated_mono_ms,imu_receive_ns,has_towing";
+    headerGroup(h, "joint_receive_ns", 12);
+    headerGroup(h, "target", 12);
+    headerGroup(h, "towing_frame", 57);
+    headerGroup(h, "towing_action", 12);
+    h += ",est_vx_mps,est_vy_mps,est_force_x_n,est_force_y_n,est_force_z_n";
+    headerGroup(h, "latent", 16);
+    h += '\n';
     if (f) { std::fwrite(h.data(), 1, h.size(), f); std::fflush(f); }
 }
 } // namespace
@@ -120,7 +127,7 @@ bool RunLogger::open(const std::string& dir, const LogMeta& meta, int max_mb, st
         std::fprintf(m,
                      "  \"orders\": {\"robot\": \"硬件顺序（总线顺序 x 电机顺序）\","
                      " \"policy\": \"策略顺序（policy_to_hardware 的逆）\","
-                     " \"policy_csv\": \"obs 为策略顺序、act 为策略顺序\"},\n");
+                     " \"policy_csv\": \"obs/act 为同一次实际推理；towing_frame/decoder 仅在 has_towing=1 时有值\"},\n");
         std::fprintf(m, "  \"obs_layout\": {\"0-2\": \"gyro*ang_vel_scale\", \"3-5\": \"projected_gravity\","
                         " \"6-8\": \"cmd*commands_scale\", \"9-20\": \"(q-default)*dof_pos_scale\","
                         " \"21-32\": \"dq*dof_vel_scale\", \"33-44\": \"上一版动作\","
@@ -206,10 +213,21 @@ void RunLogger::prow(const PolicySample& s, std::string& o) {
     inum(o, static_cast<long long>(s.generation)); o += ',';
     inum(o, s.mode); o += ',';
     for (int i = 0; i < 3; ++i) { num(o, s.cmd[i], 4); o += ','; }
-    for (int i = 0; i < 45; ++i) { num(o, s.obs[i], 6); o += ','; }
-    for (int i = 0; i < 12; ++i) { num(o, s.act[i], 5); o += ','; }
+    for (int i = 0; i < 45; ++i) { num(o, s.obs[i], 9); o += ','; }
+    for (int i = 0; i < 12; ++i) { num(o, s.act[i], 9); o += ','; }
     num(o, s.result_age_ms, 2); o += ',';
-    num(o, s.obs_age_ms, 2); o += '\n';
+    num(o, s.obs_age_ms, 2); o += ',';
+    o += std::to_string(s.sequence); o += ',';
+    num(o, s.observed_mono_ms, 3); o += ',';
+    num(o, s.generated_mono_ms, 3); o += ',';
+    o += std::to_string(s.imu_receive_ns); o += ',';
+    inum(o, s.has_towing);
+    for (auto value:s.joint_receive_ns) {o+=',';o+=std::to_string(value);}
+    for (float value:s.target) {o+=',';num(o,value,9);}
+    for (float value:s.towing_frame) {o+=',';if(s.has_towing) num(o,value,9);}
+    for (float value:s.towing_action) {o+=',';if(s.has_towing) num(o,value,9);}
+    for (float value:s.decoder) {o+=',';if(s.has_towing) num(o,value,9);}
+    o += '\n';
 }
 
 void RunLogger::rotateIfNeeded() {

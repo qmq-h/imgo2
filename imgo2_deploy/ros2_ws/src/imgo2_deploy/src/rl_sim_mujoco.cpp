@@ -10,6 +10,9 @@ namespace { volatile std::sig_atomic_t exit_requested = 0; }
 
 RL_Sim::RL_Sim(int argc, char **argv)
 {
+#if defined(USE_TORCH)
+    this->towing_supported = true;
+#endif
     // Set static instance pointer early for signal handler
     instance = this;
     try
@@ -263,6 +266,7 @@ void RL_Sim::GetState(RobotState<float> *state)
     MujocoFeedback::State sample;
     feedback_ready = feedback.Read(mj_data->time, sample);
     if (!feedback_ready) return; // never leak fresh data during delay warmup
+    feedback_sample_times = {mj_data->time, sample.motor_time, sample.imu_time};
     for (int i=0;i<12;++i)
     {
         state->motor_state.q[i] = sample.motors.q[i];
@@ -444,12 +448,16 @@ void RL_Sim::GetSysJoystick()
 
 void RL_Sim::RunModel()
 {
-    if (this->rl_init_done && simulation_running && feedback_ready)
+    std::unique_lock<std::mutex> model_lock(this->model_mutex, std::try_to_lock);
+    if (model_lock.owns_lock() && this->rl_init_done && simulation_running && feedback_ready)
     {
         RobotState<float> policy_state;
+        std::array<double,3> sample_times;
         {
             std::lock_guard<std::mutex> lock(state_mutex);
+            if (!feedback_ready) return;
             policy_state = robot_state;
+            sample_times = feedback_sample_times;
         }
         this->episode_length_buf += 1;
         this->obs.ang_vel = policy_state.imu.gyroscope;
@@ -463,8 +471,7 @@ void RL_Sim::RunModel()
         this->obs.dof_pos = policy_state.motor_state.q;
         this->obs.dof_vel = policy_state.motor_state.dq;
 
-        this->obs.actions = this->Forward();
-        this->ComputeOutput(this->obs.actions, this->output_dof_pos, this->output_dof_vel, this->output_dof_tau);
+        if (!this->RunPolicyStep(&sample_times)) return;
 
         if (!this->output_dof_pos.empty())
         {
@@ -495,15 +502,6 @@ void RL_Sim::RunModel()
 
 std::vector<float> RL_Sim::Forward()
 {
-    std::unique_lock<std::mutex> lock(this->model_mutex, std::try_to_lock);
-
-    // If model is being reinitialized, return previous actions to avoid blocking
-    if (!lock.owns_lock())
-    {
-        std::cout << LOGGER::WARNING << "Model is being reinitialized, using previous actions" << std::endl;
-        return this->obs.actions;
-    }
-
     std::vector<float> clamped_obs = this->ComputeObservation();
 
     std::vector<float> actions;

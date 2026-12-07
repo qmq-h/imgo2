@@ -138,6 +138,31 @@ int main(int argc,char** argv) {
         auto waiting=repeat.update(h,fresh,clock);
         CHECK(repeat.mode()==Mode::PPO && waiting.q==repeat_settings.stand_pose && waiting.kp[0]==60);
     }
+    {
+        auto towing_settings=loaded;
+        towing_settings.mapping_confirmed=true;
+        auto standing=hardware(towing_settings.stand_pose);
+        go_fsm::RobotFSM towing(p,towing_settings,motor,adapter,initial,t,true);
+        towing.request(5,hardware(initial),t);
+        CHECK(towing.mode()==Mode::InitialHold);
+        towing.request(0,hardware(initial),t);
+        const auto upright=t+std::chrono::seconds(8);
+        towing.update(standing,{},upright);
+        towing.update(standing,{},upright+std::chrono::milliseconds(1));
+        const auto enter_towing=upright+std::chrono::seconds(1);
+        towing.request(5,standing,enter_towing);
+        CHECK(towing.mode()==Mode::Towing && towing.policyActive());
+        PolicyResult sample;
+        sample.generation=towing.generation();
+        sample.generated=sample.observed=enter_towing;
+        sample.sequence=1;
+        sample.command=convertAction(std::vector<float>(12,0.f),p);
+        towing.update(standing,sample,enter_towing);
+        towing.request(1,standing,enter_towing+std::chrono::milliseconds(20));
+        CHECK(towing.mode()==Mode::PPO && towing.generation()!=sample.generation);
+        towing.update(standing,sample,enter_towing+std::chrono::milliseconds(21));
+        CHECK(towing.mode()==Mode::PPO);
+    }
     // 手柄：A/B/Y 与摇杆映射（摇杆只在 PPO 下生效，断线清零）。
     {
         go_fsm::RobotFSM pad(p,d,motor,adapter,initial,t);

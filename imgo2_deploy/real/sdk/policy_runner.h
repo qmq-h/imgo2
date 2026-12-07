@@ -4,7 +4,7 @@
 namespace imgo2_sdk {
 class PolicyRunner {
 public:
-    explicit PolicyRunner(PolicyConfig config);
+    explicit PolicyRunner(PolicyConfig config, std::filesystem::path towing_model = {});
     ~PolicyRunner();
     PolicyRunner(const PolicyRunner&)=delete;
     PolicyRunner& operator=(const PolicyRunner&)=delete;
@@ -19,6 +19,9 @@ private:
     std::unique_ptr<Impl> impl_;
     PolicyConfig config_;
     std::vector<float> previous_;
+    std::filesystem::path towing_model_;
+    std::vector<float> previous_towing_=std::vector<float>(12,0.f);
+    Velocity previous_command_{};
     uint64_t sequence_=0;
 };
 }

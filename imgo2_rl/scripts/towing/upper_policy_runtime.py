@@ -317,7 +317,7 @@ class TowingPolicyExport(torch.nn.Module):
     """部署用 TorchScript 外壳：**57 维 frame → 12 维归一化关节残差**。
 
     为什么不是直接导出 actor：部署侧只送 `policy_frame`（57 维），而 actor 需要
-    `frame + decoder 的 5 维 estimate + 16 维 latent`（79 维）。这里把 decoder 与 actor
+    `frame + decoder 的 5 维 estimate + 16 维 latent`（78 维）。这里把 decoder 与 actor
     的 GRU 隐状态作为**模块内部 buffer** 持有，`forward` 每次推进一拍：
     decoder GRU → (velocity, force, mu) → actor GRU → 12 维关节残差。
     `reset()` 清空两套 hidden；导出后 TorchScript 仍可调用它，但 C++ `Model::forward`

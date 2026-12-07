@@ -18,6 +18,9 @@
 
 RL_Sim::RL_Sim(int argc, char **argv)
 {
+#if defined(USE_TORCH)
+    this->towing_supported = true;
+#endif
 #if defined(USE_ROS1)
     this->ang_vel_axis = "world";
     ros::NodeHandle nh;
@@ -779,7 +782,8 @@ void RL_Sim::RobotStateCallback(const robot_msgs::msg::RobotState::SharedPtr msg
 
 void RL_Sim::RunModel()
 {
-    if (this->rl_init_done && simulation_running)
+    std::unique_lock<std::mutex> model_lock(this->model_mutex, std::try_to_lock);
+    if (model_lock.owns_lock() && this->rl_init_done && simulation_running)
     {
         RobotState<float> policy_state;
 #if defined(USE_ROS2)
@@ -801,8 +805,7 @@ void RL_Sim::RunModel()
         this->obs.dof_pos = policy_state.motor_state.q;
         this->obs.dof_vel = policy_state.motor_state.dq;
 
-        this->obs.actions = this->Forward();
-        this->ComputeOutput(this->obs.actions, this->output_dof_pos, this->output_dof_vel, this->output_dof_tau);
+        if (!this->RunPolicyStep()) return;
 
         // Isaac AMP clips processed targets while retaining raw last_action.
         const bool target_clip = UseAmpJointTargetClip(this->config_name,
@@ -862,15 +865,6 @@ void RL_Sim::RunModel()
 std::vector<float> RL_Sim::Forward()
 {
     this->policy_trace_fresh = false;
-    std::unique_lock<std::mutex> lock(this->model_mutex, std::try_to_lock);
-
-    // If model is being reinitialized, return previous actions to avoid blocking
-    if (!lock.owns_lock())
-    {
-        std::cout << LOGGER::WARNING << "Model is being reinitialized, using previous actions" << std::endl;
-        return this->obs.actions;
-    }
-
     std::vector<float> clamped_obs = this->ComputeObservation();
 
     std::vector<float> actions;

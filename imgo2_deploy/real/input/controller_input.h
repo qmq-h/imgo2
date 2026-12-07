@@ -17,6 +17,7 @@ struct GamepadCommand {
     bool stand = false;      // A
     bool lie_down = false;   // B
     bool enter_ppo = false;  // Y
+    bool enter_towing = false; // BTN_NORTH
     float vx = 0.f;
     float vy = 0.f;
     float wz = 0.f;

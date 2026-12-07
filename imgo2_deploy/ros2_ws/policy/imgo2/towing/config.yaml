@@ -1,0 +1,5 @@
+imgo2/towing:
+  # v6 TorchScript exported from model_3000.pt by towing/play.py.
+  model_name: "policy.pt"
+  collect_decoder_csv: false
+  decoder_csv_every_n_steps: 10  # 5 Hz at the 50 Hz policy rate

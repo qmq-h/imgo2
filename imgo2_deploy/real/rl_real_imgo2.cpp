@@ -8,6 +8,7 @@
  *   --policy-dir <dir>  策略目录，下含 ppo/config.yaml（默认 policy）
  *   --controller-device <path>  覆盖 real_config 里的手柄设备名（仅 gamepad 模式）
  *   --check-policy      只校验策略/配置，不打开硬件
+ *   --enable-towing     加载成对的 Towing 和 PPO 策略，开放状态 5
  *   --log               写日志：robot.csv(200Hz) / policy.csv(50Hz) / events.log / meta.json / trace
  *   --log-dir <dir>     日志根目录（默认 ./log）
  *   --log-every <N>     每 N 个控制拍写一行（默认 1=200Hz，2=100Hz）
@@ -32,6 +33,7 @@
 #include <chrono>
 #include <ctime>
 #include <filesystem>
+#include <memory>
 #include <cstdio>
 #include <string>
 #include <thread>
@@ -193,7 +195,7 @@ int main(int argc,char** argv) try {
     auto deployment_file=go_app::executableDirectory()/"config/deployment.yaml";
     bool check_only=false;
     bool bus_stats=false;
-    bool log_on=false;
+    bool log_on=false, enable_towing=false;
     std::string trace_file;
     std::string controller_device;
     std::string log_dir="log";
@@ -205,8 +207,8 @@ int main(int argc,char** argv) try {
                       "             [--controller-device path]\n"
                       "             [--bus-stats] [--trace prefix] [--log] [--log-dir dir]\n"
                       "             [--log-every N] [--log-max-mb N]\n"
-                      "0/1/2/9 + Enter: stand/PPO/AMP placeholder/crouch. WASDQE immediate; Space zero; Ctrl+C exits.\n"
-                      "gamepad (input_source: 2): left stick = vx/vy (up/left +), right stick = wz (right +), A/B/Y = stand/crouch/PPO.\n"
+                      "0/1/5/9 + Enter: stand/PPO/Towing/crouch. Towing requires --enable-towing. WASDQE immediate; Space zero; Ctrl+C exits.\n"
+                      "gamepad (input_source: 2): left stick = vx/vy (up/left +), right stick = wz (right +), A/B/Y = stand/crouch/PPO; BTN_NORTH = Towing.\n"
                       "--bus-stats: 每秒打印每条总线的轮询耗时(last/max)、线程最坏值(gap/body)与 IMU age。\n"
                       "--trace P: 逐事务时间线，故障时写 P.fault.csv、退出时写 P.exit.csv（含判读摘要）。\n"
                       "--log: 写 log/<时间>_<pid>/{robot.csv,policy.csv,events.log,meta.json,trace.*.csv}；\n"
@@ -219,6 +221,7 @@ int main(int argc,char** argv) try {
         }
         if(arg=="--check-policy") check_only=true;
         else if(arg=="--bus-stats") bus_stats=true;
+        else if(arg=="--enable-towing") enable_towing=true;
         else if(arg=="--log") log_on=true;
         else if(arg=="--log-dir" && i+1<argc) {log_dir=argv[++i];log_on=true;}
         else if(arg=="--log-every" && i+1<argc) log_every=go_app::integer(argv[++i],1,100,"--log-every");
@@ -233,11 +236,22 @@ int main(int argc,char** argv) try {
     const auto policy=imgo2_sdk::PolicyConfig::load(policy_root/"ppo");
     imgo2_sdk::PolicyRunner runner(policy);
     runner.load(deployment.torch_threads);runner.warmup();
+    std::unique_ptr<imgo2_sdk::PolicyRunner> towing_runner;
+    if(enable_towing) {
+        if(deployment.control_ms!=5 || deployment.policy_ms!=20)
+            throw std::invalid_argument("Towing requires 5 ms control and 20 ms policy periods");
+        const auto towing_root=policy_root/"towing";
+        towing_runner=std::make_unique<imgo2_sdk::PolicyRunner>(
+            imgo2_sdk::PolicyConfig::load(towing_root/"ppo"),towing_root/"policy.pt");
+        towing_runner->load(deployment.torch_threads);
+        towing_runner->warmup();
+    }
     // Guard all fixed poses/gains BEFORE opening any device.
     const go::MotorConfig motors;
     imgo2_sdk::RobotAdapter adapter(deployment.policy_to_hardware);
     go_fsm::RobotFSM preflight(policy,deployment,motors,adapter,startupPose(motors),imgo2_sdk::Clock::now());
     if(check_only) {
+        if(towing_runner) std::puts("Towing verified: 57 observations -> 12 residuals; paired PPO loaded.");
         std::puts("PPO model/config verified: 45 observations -> 12 actions. No hardware opened.");return 0;
     }
     auto hardware_config=real_config::makeHardwareConfig();
@@ -262,7 +276,7 @@ int main(int argc,char** argv) try {
     real_hardware::RealHardware hardware(hardware_config);
     std::string error;
     if(!hardware.start(error)) {std::fprintf(stderr,"start failed: %s\n",error.c_str());return 1;}
-    go_fsm::RobotFSM fsm(policy,deployment,hardware_config.motors,adapter,measured(hardware.readState()),imgo2_sdk::Clock::now());
+    go_fsm::RobotFSM fsm(policy,deployment,hardware_config.motors,adapter,measured(hardware.readState()),imgo2_sdk::Clock::now(),enable_towing);
     imgo2_sdk::InferenceWorker worker(
         [&](const auto& s,const auto& v,uint64_t g) {
 #ifdef GO_RL_PTY_TEST
@@ -271,6 +285,15 @@ int main(int argc,char** argv) try {
             return runner.infer(s,v,g);
         },
         [&]{runner.reset();},deployment.policy_ms,deployment.result_timeout_ms);
+    std::unique_ptr<imgo2_sdk::InferenceWorker> towing_worker;
+    if(towing_runner) {
+        towing_worker=std::make_unique<imgo2_sdk::InferenceWorker>(
+            [&](const auto& state,const auto& velocity,uint64_t generation) {
+                return towing_runner->infer(state,velocity,generation);
+            },
+            [&]{towing_runner->reset();},deployment.policy_ms,deployment.result_timeout_ms);
+        towing_worker->start();
+    }
     worker.start();
     StopOnExit cleanup{hardware}; // Constructed last; on any unwind unloads before worker destructor.
     const bool gamepad=deployment.input_source==imgo2_sdk::InputSource::Gamepad;
@@ -293,6 +316,12 @@ int main(int argc,char** argv) try {
         meta.every=log_every;meta.control_ms=deployment.control_ms;meta.policy_ms=deployment.policy_ms;
         meta.joints_json=jointsJson(hardware_config.motors);
         meta.config_json=configJson(policy,deployment,hardware_config.motors,hardware_config);
+        if(towing_runner) {
+            const auto& paired=towing_runner->config();
+            const auto field=",\"towing\":{\"frame_dim\":57,\"residual_dim\":12,\"kp\":"+
+                vecJson(paired.kp)+",\"kd\":"+vecJson(paired.kd)+"}";
+            meta.config_json.insert(meta.config_json.rfind('}'),field);
+        }
         const std::string dir=log_dir+"/"+formatTime("%Y-%m-%d_%H-%M-%S")+"_"+std::to_string(getpid());
         std::string log_error;
         if(logger.open(dir,meta,log_max_mb,log_error)) {
@@ -311,9 +340,8 @@ int main(int argc,char** argv) try {
         logger.event(buf);
     }
     std::uint64_t tick=0;
-    std::vector<float> prev_actions(12,0.0f);
     imgo2_sdk::Clock::time_point last_policy_time{};
-    std::puts("初始保持：0+回车站起，1+回车PPO，2占位，9+回车趴下；WASDQE即时，空格清零。");
+    std::puts("初始保持：0+回车站起，1+回车PPO，5+回车Towing（需启用），9+回车趴下；WASDQE即时，空格清零。");
     if(!deployment.mapping_confirmed) std::puts("PPO入口锁定：关节映射尚未确认。");
     std::fflush(stdout);
     auto next=imgo2_sdk::Clock::now();
@@ -331,6 +359,7 @@ int main(int argc,char** argv) try {
             ctrl_late_max_us=std::max(ctrl_late_max_us,
                 static_cast<long long>(std::chrono::duration_cast<std::chrono::microseconds>(now-next).count()));
         const auto raw=hardware.readState();
+        const auto snapshot_at=imgo2_sdk::Clock::now();
         if(gamepad) {
             imgo2_input::GamepadCommand command;
             const auto controller_status=controller.poll(command);
@@ -390,7 +419,8 @@ int main(int argc,char** argv) try {
             }
         }
         if(signals.requested()) break;
-        const auto latest=worker.latest();
+        const bool towing=fsm.mode()==go_fsm::RobotFSM::Mode::Towing;
+        const auto latest=towing ? towing_worker->latest() : worker.latest();
         const auto& target=fsm.update(raw,latest,imgo2_sdk::Clock::now());
         if(fsm.mode()==go_fsm::RobotFSM::Mode::Fault) {
             hardware.requestStop(fsm.error());
@@ -405,12 +435,14 @@ int main(int argc,char** argv) try {
                 }
             }
             worker.submit({},{{0,0,0}},fsm.generation(),false);
+            if(towing_worker) towing_worker->submit({},{{0,0,0}},fsm.generation(),false);
         } else {
             if(!hardware.sendCommand(target)) {
                 fsm.fault(hardware.readState().error,now);hardware.requestStop(fsm.error());continue;
             }
-            auto observation=adapter.toPolicy(raw);observation.captured_at=now;
-            worker.submit(observation,fsm.velocityCommand(),fsm.generation(),fsm.policyActive());
+            auto observation=adapter.toPolicy(raw);observation.captured_at=snapshot_at;
+            worker.submit(observation,fsm.velocityCommand(),fsm.generation(),fsm.policyActive()&&!towing);
+            if(towing_worker) towing_worker->submit(observation,fsm.velocityCommand(),fsm.generation(),towing);
             if(logger.enabled()) {
                 if(tick%static_cast<std::uint64_t>(log_every)==0) {
                     go_app::LogSample s;
@@ -451,28 +483,34 @@ int main(int argc,char** argv) try {
                     }
                     logger.push(s);
                 }
-                // 策略样本：只在"消费到新结果"的那一刻写（约 50 Hz）；generated 每次推理都会变
-                if(fsm.policyActive()&&latest.generated!=last_policy_time) {
+                if(fsm.policyActive() && latest.generation==fsm.generation() &&
+                   latest.sequence>0 && latest.error.empty() && latest.generated!=last_policy_time &&
+                   latest.observation.size()==45 && latest.actions.size()==12 && latest.command.q.size()==12) {
                     last_policy_time=latest.generated;
-                    if(latest.actions.size()==12&&observation.valid) {
-                        try {
-                            const auto obs=imgo2_sdk::buildObservation(
-                                observation,fsm.velocityCommand(),prev_actions,policy);
-                            go_app::PolicySample ps;
-                            ps.t_mono_ms=msSince(log_start);ps.t_wall_ms=wallMs();
-                            ps.tick=tick;ps.generation=fsm.generation();
-                            ps.mode=static_cast<std::uint8_t>(fsm.mode());
-                            for(int i=0;i<3;++i) ps.cmd[i]=fsm.velocityCommand()[i];
-                            for(int i=0;i<45;++i) ps.obs[i]=obs[i];
-                            for(int i=0;i<12;++i) ps.act[i]=latest.actions[i];
-                            ps.result_age_ms=static_cast<float>(
-                                std::chrono::duration<double,std::milli>(now-latest.generated).count());
-                            ps.obs_age_ms=static_cast<float>(
-                                std::chrono::duration<double,std::milli>(now-observation.captured_at).count());
-                            logger.pushPolicy(ps);
-                            for(int i=0;i<12;++i) prev_actions[i]=latest.actions[i];
-                        } catch(const std::exception&) {} // 日志绝不影响控制
+                    go_app::PolicySample ps;
+                    ps.t_mono_ms=msSince(log_start);ps.t_wall_ms=wallMs();
+                    ps.tick=tick;ps.generation=latest.generation;ps.sequence=latest.sequence;
+                    ps.mode=static_cast<std::uint8_t>(fsm.mode());
+                    std::copy_n(latest.command_velocity.begin(),3,ps.cmd);
+                    std::copy_n(latest.observation.begin(),45,ps.obs);
+                    std::copy_n(latest.actions.begin(),12,ps.act);
+                    ps.result_age_ms=static_cast<float>(
+                        std::chrono::duration<double,std::milli>(imgo2_sdk::Clock::now()-latest.generated).count());
+                    ps.obs_age_ms=static_cast<float>(
+                        std::chrono::duration<double,std::milli>(imgo2_sdk::Clock::now()-latest.observed).count());
+                    ps.observed_mono_ms=std::chrono::duration<double,std::milli>(latest.observed-log_start).count();
+                    ps.generated_mono_ms=std::chrono::duration<double,std::milli>(latest.generated-log_start).count();
+                    ps.joint_receive_ns=latest.joint_receive_ns;
+                    ps.imu_receive_ns=latest.imu_receive_ns;
+                    std::copy_n(latest.command.q.begin(),12,ps.target);
+                    ps.has_towing=latest.towing_frame.size()==57 && latest.towing_action.size()==12 &&
+                                   latest.decoder.size()==21;
+                    if(ps.has_towing) {
+                        std::copy_n(latest.towing_frame.begin(),57,ps.towing_frame);
+                        std::copy_n(latest.towing_action.begin(),12,ps.towing_action);
+                        std::copy_n(latest.decoder.begin(),21,ps.decoder);
                     }
+                    logger.pushPolicy(ps);
                 }
             }
         }
@@ -537,7 +575,9 @@ int main(int argc,char** argv) try {
             std::fprintf(stderr,"log: 有 %llu 个样本因队列满被丢弃\n",
                          static_cast<unsigned long long>(logger.dropped()));
     }
-    worker.stop();hardware.stop();return result;
+    worker.stop();
+    if(towing_worker) towing_worker->stop();
+    hardware.stop();return result;
 } catch(const std::exception& e) {
     std::fprintf(stderr,"deployment error: %s\n",e.what());return 1;
 }

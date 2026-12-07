@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
@@ -33,9 +34,7 @@ struct LogSample {
     std::uint32_t bus_total_us[4]{}, bus_flush_us[4]{}, bus_write_us[4]{}, bus_reply_us[4]{};
 };
 
-// 策略样本：只在 PPO 期间、每次消费到新结果时写一条（约 50 Hz）。
-// 约定：obs 是供**下一次**推理使用的输入（其中 obs[33..44] 就是 act 的上一版）；
-//       act 是本次刚消费到的网络输出；result_age_ms 说明它有多旧。
+// One consumed inference result. Observations, actions and source timestamps share the same inference tick.
 struct PolicySample {
     double t_mono_ms = 0;
     std::int64_t t_wall_ms = 0;
@@ -45,6 +44,11 @@ struct PolicySample {
     float obs[45]{};
     float act[12]{};
     float result_age_ms = 0, obs_age_ms = 0;
+    double observed_mono_ms = 0, generated_mono_ms = 0;
+    std::uint64_t sequence = 0, imu_receive_ns = 0;
+    std::array<std::uint64_t,12> joint_receive_ns{};
+    bool has_towing = false;
+    float target[12]{}, towing_frame[57]{}, towing_action[12]{}, decoder[21]{};
 };
 
 // 打开时一次写入 meta.json 的自描述内容（由调用方拼好片段，写线程不依赖工程类型）。

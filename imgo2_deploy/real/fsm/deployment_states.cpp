@@ -19,8 +19,8 @@ std::vector<float> measured(const real_hardware::HardwareState& h) {
 }
 RobotFSM::RobotFSM(const imgo2_sdk::PolicyConfig& policy,const imgo2_sdk::DeploymentConfig& settings,
                    const go::MotorConfig& motors,const imgo2_sdk::RobotAdapter& adapter,
-                   const std::vector<float>& initial,Clock::time_point now)
-    :motors_(motors),adapter_(adapter) {
+                   const std::vector<float>& initial,Clock::time_point now,bool towing_available)
+    :motors_(motors),adapter_(adapter),towing_available_(towing_available) {
     settings.validate();c_.settings=settings;c_.stand_duration_s=settings.stand_s;
     c_.fixed.q=initial;c_.fixed.dq.assign(12,0);c_.fixed.tau.assign(12,0);
     c_.fixed.kp=adapter_.positionsToHardware(policy.fixed_kp);c_.fixed.kd=adapter_.positionsToHardware(policy.fixed_kd);
@@ -35,6 +35,7 @@ RobotFSM::RobotFSM(const imgo2_sdk::PolicyConfig& policy,const imgo2_sdk::Deploy
     auto stand=std::unique_ptr<states::StandState>(new states::StandState(c_));stand_=stand.get();machine_.addState(std::move(stand));
     machine_.addState(std::unique_ptr<State>(new states::HoldState(c_,"StandHold")));
     machine_.addState(std::unique_ptr<State>(new states::PPOState(c_)));
+    if(towing_available_) machine_.addState(std::make_unique<states::PPOState>(c_,"Towing"));
     auto down=std::unique_ptr<states::PassiveState>(new states::PassiveState(c_));crouch_=down.get();machine_.addState(std::move(down));
     machine_.addState(std::unique_ptr<State>(new states::FaultState(c_)));
     machine_.start(now);
@@ -67,22 +68,23 @@ std::string RobotFSM::request(int digit,const real_hardware::HardwareState& h,Cl
     // 不要静默：Fault 下按 1 以前什么都不打印，看起来像"按键没反应"。
     if(mode_==Mode::Fault)
         return "故障中（" + error_ + "）：1 不会进入 PPO；排除故障后重启程序，或按 0/9 走安全流程";
+    if(digit==5 && !towing_available_) return "Towing 未启用（启动时使用 --enable-towing）";
     if(digit==2) return "AMP未开放，保持当前状态";
     std::string error;
-    if(digit==0 && (mode_==Mode::InitialHold || mode_==Mode::Passive || mode_==Mode::PPO)) {
-        const bool returning=mode_==Mode::PPO;
+    if(digit==0 && (mode_==Mode::InitialHold || mode_==Mode::Passive || policyActive())) {
+        const bool returning=policyActive();
         const double duration=returning?c_.settings.return_stand_s:c_.settings.stand_s;
         if(beginMotion(Mode::Standing,"Stand",stand_goal_,duration,h,now,error))
             return returning?"开始回到站立姿态":"开始站起";
         return "轨迹拒绝: "+error;
     }
-    if(digit==9 && (mode_==Mode::StandHold || mode_==Mode::PPO)) {
+    if(digit==9 && (mode_==Mode::StandHold || policyActive())) {
         if(beginMotion(Mode::Crouching,"LieDown",c_.settings.crouch_pose,c_.settings.crouch_s,h,now,error)) return "开始趴下";
         return "轨迹拒绝: "+error;
     }
-    if(digit==1 && mode_==Mode::Standing)
+    if((digit==1 || digit==5) && mode_==Mode::Standing)
         return "尚未就绪：站立轨迹未完成，完成并稳定后请重新输入1+回车";
-    if(digit==1 && mode_==Mode::StandHold) {
+    if((digit==1 || digit==5) && mode_==Mode::StandHold) {
         if(!c_.settings.mapping_confirmed) return "PPO锁定：关节映射尚未确认（config/deployment.yaml 的 mapping_confirmed）";
         if(!ready(h,now)) {
             // 把"差在哪"打出来：最差关节的位置/速度误差，方便判断是不是没站稳/被吊着。
@@ -99,7 +101,14 @@ std::string RobotFSM::request(int digit,const real_hardware::HardwareState& h,Cl
                 worst_i,worst_q,worst_dq,c_.settings.position_tolerance,c_.settings.velocity_tolerance);
             return buf;
         }
+        if(digit==5) {
+            change(Mode::Towing,"Towing",now);
+            return "进入 Towing，等待有效推理结果";
+        }
         change(Mode::PPO,"PPO",now);return "进入PPO，等待有效推理结果";
+    }
+    if(digit==1 && mode_==Mode::Towing) {
+        change(Mode::PPO,"PPO",now);return "切回 PPO，等待有效推理结果";
     }
     if(digit==1) return std::string("当前状态 ") + name() + " 不能进 PPO（先按 0 站起，等进入 StandHold 后再按 1）";
     return std::string("当前状态 ") + name() + " 不接受指令 " + std::to_string(digit);
@@ -134,7 +143,7 @@ const go::Targets& RobotFSM::update(const real_hardware::HardwareState& h,const 
         }
     }
     if(mode_==Mode::StandHold) ready(h,now);
-    if(mode_==Mode::PPO) {
+    if(policyActive()) {
         if(result.generation==c_.generation && !result.error.empty()) fault("inference: "+result.error,now);
         else if(result.generation==c_.generation && result.sequence>0) {
             const auto age=std::chrono::duration_cast<std::chrono::milliseconds>(now-result.generated).count();
@@ -170,7 +179,7 @@ const go::Targets& RobotFSM::update(const real_hardware::HardwareState& h,const 
 std::string RobotFSM::gamepad(const imgo2_input::GamepadCommand& command,
                               const real_hardware::HardwareState& h,Clock::time_point now) {
     if(!command.connected) {
-        if(mode_==Mode::PPO) velocity_={{0,0,0}}; // 断线/未连接时不允许残留速度
+        if(policyActive()) velocity_={{0,0,0}}; // 断线/未连接时不允许残留速度
         return {};
     }
     std::string message;
@@ -178,7 +187,8 @@ std::string RobotFSM::gamepad(const imgo2_input::GamepadCommand& command,
     if(command.stand) message=request(0,h,now);
     else if(command.lie_down) message=request(9,h,now);
     else if(command.enter_ppo) message=request(1,h,now);
-    if(mode_==Mode::PPO) {
+    else if(command.enter_towing) message=request(5,h,now);
+    if(policyActive()) {
         const auto& limits=c_.settings.velocity_limits;
         const auto scale=[&](float value,float limit) {
             return std::isfinite(value)?my_myth::clamp(value*limit,-limit,limit):0.f;
@@ -190,7 +200,7 @@ std::string RobotFSM::gamepad(const imgo2_input::GamepadCommand& command,
 }
 
 void RobotFSM::velocity(char key) {
-    if(mode_!=Mode::PPO) return;
+    if(!policyActive()) return;
     if(key==' ') {velocity_={{0,0,0}};return;}
     int axis=-1;float step=0;
     switch(key) {
