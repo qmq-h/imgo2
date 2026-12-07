@@ -1,0 +1,66 @@
+{
+  "scope": "Standard-library geometry, source syntax and declared registration only; no Isaac or PhysX",
+  "cells_checked": 100,
+  "boxes_checked": 640,
+  "flat_columns": 4,
+  "stair_columns": 6,
+  "levels": [
+    [
+      2,
+      0.04
+    ],
+    [
+      4,
+      0.04
+    ],
+    [
+      6,
+      0.04
+    ],
+    [
+      8,
+      0.04
+    ],
+    [
+      10,
+      0.04
+    ],
+    [
+      12,
+      0.04
+    ],
+    [
+      12,
+      0.08
+    ],
+    [
+      12,
+      0.12
+    ],
+    [
+      12,
+      0.15
+    ],
+    [
+      12,
+      0.18
+    ]
+  ],
+  "max_total_rise_m": 2.16,
+  "python_files_checked": 13,
+  "sha256": {
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/__init__.py": "1a0a91d563cb11503e1b203c8b0750c52df2234c3910434fd368b988e32a786e",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/agents/__init__.py": "fbc56ad8b629eb97679c4be866c723f3816a65a2ab817bdf7b2310b78f97acb0",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/agents/rsl_rl_ppo_cfg.py": "0c07e2dd5f52b20496619b41ef6d83a1841041a8a7c252ac3aa998fa880dd68d",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/geometry.py": "aa4aa831b8c0b7b4beae1cbd2965b56843aeab53d964e4b11c1e9943d5dc2988",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/mdp/__init__.py": "faed0ca5a65dc4d917a9f19db8306598e23ad856d37d000530753363c319ffa6",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/mdp/commands.py": "0eb6c76cfc96602e71750a5de8a20aafe82a112ce405049bfbf43cab1085a951",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/mdp/curriculums.py": "eeb35068d876276674c84650daf2a81920408cfd18796ad5ad3d74d87ed8fe30",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/mdp/events.py": "73f71eb4aa29b7df4a1aeec2e868c3ddaeed61ff5848d50d765a9755c3fab8f6",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/mdp/rewards.py": "df1f8bdd10fe632db085f43abbc5cdb51c32af4ce1a647fd5d047ee17234edd9",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/mdp/state.py": "4132570bd58c9782b1e273a9e79801a76d07437b309d914689a8ec2ff3ea0931",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/mdp/terminations.py": "6e23d863dc1ffcd66baebaff7777ebe1647f22e045add7535d18ad07642a14f2",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/stairs_env_cfg.py": "92d4adadcf256c47f9dfab572849d325df15743f374476985762da1043741ced",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/stairs/terrain.py": "7da3e0ea171bd937b569611a7418a8358f1e5b6b2017f87cff886b608ef90d43"
+  }
+}

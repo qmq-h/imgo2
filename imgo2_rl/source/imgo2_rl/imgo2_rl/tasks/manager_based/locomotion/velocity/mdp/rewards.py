@@ -272,6 +272,83 @@ class GaitReward(ManagerTermBase):
         return torch.exp(-(se_act_0 + se_act_1) / self.std)
 
 
+class DiagonalFootfallReward(ManagerTermBase):
+    """Reward sustained, synchronized diagonal landings with half-cycle spacing."""
+
+    def __init__(self, cfg: RewTerm, env: ManagerBasedRLEnv):
+        super().__init__(cfg, env)
+        # 两组分别是 FL/RR 和 FR/RL，-1 表示本回合没有待配对记录。
+        self.foot_steps = torch.full((env.num_envs, 2, 2), -1, dtype=torch.long, device=env.device)
+        self.pair_steps = torch.full((env.num_envs, 2), -1, dtype=torch.long, device=env.device)
+        self.pair_quality = torch.zeros((env.num_envs, 2), device=env.device)
+        self.score = torch.zeros(env.num_envs, device=env.device)
+        self.score_until = torch.full((env.num_envs,), -1, dtype=torch.long, device=env.device)
+
+    def reset(self, env_ids=None):
+        selection = slice(None) if env_ids is None else env_ids
+        self.foot_steps[selection] = -1
+        self.pair_steps[selection] = -1
+        self.pair_quality[selection] = 0.0
+        self.score[selection] = 0.0
+        self.score_until[selection] = -1
+
+    def __call__(self, env: ManagerBasedRLEnv, command_name: str, sensor_cfg: SceneEntityCfg) -> torch.Tensor:
+        command = env.command_manager.get_command(command_name)
+        speed = torch.linalg.vector_norm(command[:, :2], dim=1)
+        # 直线行走也可以沿斜向指令，按水平速度大小判断，并过滤停走和明显转弯。
+        walking = (
+            (speed >= 0.15) & (speed <= 0.60) & (command[:, 2].abs() <= 0.25)
+            & ~env.termination_manager.terminated
+        )
+        self.foot_steps.masked_fill_(~walking[:, None, None], -1)
+        self.pair_steps.masked_fill_(~walking[:, None], -1)
+        self.score_until.masked_fill_(~walking, -1)
+
+        sensor = env.scene.sensors[sensor_cfg.name]
+        # 短暂离地再碰撞可能是接触抖动。只记录完成至少 60 ms 腾空的落脚。
+        touchdown = sensor.compute_first_contact(env.step_dt)[:, sensor_cfg.body_ids]
+        touchdown = touchdown & (sensor.data.last_air_time[:, sensor_cfg.body_ids] >= 0.06 - 1e-6)
+        step = env.common_step_counter
+        window = 0.12
+        expired = (self.foot_steps >= 0) & ((step - self.foot_steps) * env.step_dt > window + 1e-6)
+        self.foot_steps.masked_fill_(expired, -1)
+        self.foot_steps[:] = torch.where(touchdown.reshape(-1, 2, 2) & walking[:, None, None], step, self.foot_steps)
+
+        paired = (self.foot_steps >= 0).all(dim=-1)
+        foot_delay = (self.foot_steps[:, :, 0] - self.foot_steps[:, :, 1]).abs() * env.step_dt
+        sync_quality = 1.0 - (foot_delay / window).clamp_max(1.0).square()
+
+        # 两脚步号相加等于落脚中点的两倍，保留半步精度。完整 A-B-A 或 B-A-B 才比较相位。
+        pair_step = self.foot_steps.sum(dim=-1)
+        other_step = self.pair_steps.flip(dims=(1,))
+        cycle_steps = pair_step - self.pair_steps
+        cycle_seconds = cycle_steps * (env.step_dt / 2)
+        missed_pair = expired.any(dim=(1, 2))
+        valid_cycle = (
+            paired & (paired.sum(dim=1, keepdim=True) == 1) & ~missed_pair[:, None]
+            & (self.pair_steps >= 0) & (self.pair_steps < other_step) & (other_step < pair_step)
+            & (cycle_seconds >= 0.20 - 1e-6) & (cycle_seconds <= 1.20 + 1e-6)
+        )
+        phase = (other_step - self.pair_steps) / cycle_steps.clamp_min(1)
+        phase_quality = (1.0 - (2.0 * phase - 1.0).square()).clamp_min(0.0)
+
+        # 每步使用最近一个有效周期的质量。一周期内没有续上会过期，避免靠少落脚逃避扣分。
+        # 同组重复、同时落地和配对超时会清除当前分数，也会打断历史序列。
+        new_result = paired.any(dim=1) | missed_pair
+        cycle_sync_quality = torch.minimum(sync_quality, self.pair_quality) * self.pair_quality.flip(dims=(1,))
+        score = (cycle_sync_quality * phase_quality * valid_cycle).sum(dim=1)
+        duration = torch.where(valid_cycle, cycle_steps // 2, 0).sum(dim=1)
+        self.score[:] = torch.where(new_result, score, self.score)
+        self.score_until[:] = torch.where(new_result, step + duration - 1, self.score_until)
+        repeated_pair = (paired & (self.pair_steps >= 0) & (self.pair_steps >= other_step)).any(dim=1)
+        self.pair_steps[:] = torch.where(paired, pair_step, self.pair_steps)
+        self.pair_quality[:] = torch.where(paired, sync_quality, self.pair_quality)
+        disrupted = missed_pair | paired.all(dim=1)
+        self.pair_steps.masked_fill_(disrupted[:, None] | (repeated_pair[:, None] & ~paired), -1)
+        self.foot_steps.masked_fill_(paired[:, :, None], -1)
+        return self.score * (step <= self.score_until)
+
+
 def joint_mirror(env: ManagerBasedRLEnv, asset_cfg: SceneEntityCfg, mirror_joints: list[list[str]]) -> torch.Tensor:
     # extract the used quantities (to enable type-hinting)
     asset: Articulation = env.scene[asset_cfg.name]

@@ -1,0 +1,52 @@
+Loading user config located at: '/home/tommy0929/miniconda3/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json'
+[Info] [carb] Logging to file: /home/tommy0929/miniconda3/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/logs/Kit/Isaac-Sim/5.1/kit_20261130_172953.log
+2026-11-30T09:29:54Z [717ms] [Error] [omni.datastore] Failed to acquire exclusive lock to data store (256>=256)
+2026-11-30T09:29:54Z [717ms] [Error] [omni.datastore] Failed to create local file data store at '/home/tommy0929/miniconda3/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/cache/DerivedDataCache'
+2026-11-30T09:29:54Z [908ms] [Warning] [omni.usd_config.extension] Enable omni.materialx.libs extension to use MaterialX
+2026-11-30T09:29:55Z [1,555ms] [Warning] [omni.platforminfo.plugin] failed to open the default display.  Can't verify X Server version.
+2026-11-30T09:29:55Z [1,921ms] [Warning] [carb] Acquiring non optional plugin interface which is not listed as dependency: [omni::physx::IPhysxBenchmarks v1.0] (plugin: <default plugin>), by client: omni.physics.physx.plugin. Add it to CARB_PLUGIN_IMPL_DEPS() macro of a client.
+2026-11-30T09:29:55Z [1,937ms] [Warning] [omni.isaac.dynamic_control] omni.isaac.dynamic_control is deprecated as of Isaac Sim 4.5. No action is needed from end-users.
+2026-11-30T09:29:55Z [2,107ms] [Error] [omni.physx.tensors.plugin] CUDA error: no CUDA-capable device is detected: ../../../extensions/runtime/source/omni.physx.tensors/plugins/gpu/CudaCommon.h: 111
+2026-11-30T09:29:55Z [2,107ms] [Error] [omni.physx.tensors.plugin] Failed to create primary CUDA context
+Warp CUDA error 100: no CUDA-capable device is detected (in function init_cuda_driver, /builds/omniverse/warp/warp/native/cuda_util.cpp:266)
+Warp CUDA error 3: initialization error (in function cuda_device_get_count, /builds/omniverse/warp/warp/native/warp.cu:1769)
+2026-11-30T09:29:58Z [4,758ms] [Warning] [matplotlib] /home/tommy0929/.config/matplotlib is not a writable directory
+2026-11-30T09:29:58Z [4,758ms] [Warning] [matplotlib] Matplotlib created a temporary cache directory at /tmp/matplotlib-d96q95b5 because there was an issue with the default path (/home/tommy0929/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+2026-11-30T09:29:58Z [4,857ms] [Error] [omni.kit.app.plugin] failed to open file '/home/tommy0929/miniconda3/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json' - unable to save the dictionary
+2026-11-30T09:29:58Z [4,913ms] [Error] [omni.gpucompute-cuda.plugin] CUDA error in createContext: no CUDA-capable device is detected: ../../../source/plugins/omni.gpucompute-cuda/GpuCompute-Cuda.cpp: 179 (device -96397296)
+2026-11-30T09:29:58Z [4,934ms] [Error] [carb.cudainterop.plugin] Could not initialize NVML: return code 9 (NVML_ERROR_DRIVER_NOT_LOADED: NVIDIA driver is not loaded.)
+2026-11-30T09:29:58Z [4,940ms] [Error] [carb.cudainterop.plugin] Could not initialize NVML: return code 9 (NVML_ERROR_DRIVER_NOT_LOADED: NVIDIA driver is not loaded.)
+
+|---------------------------------------------------------------------------------------------|
+| Driver Version: 0             | Graphics API: Vulkan
+|=============================================================================================|
+| GPU | Name                             | Active | LDA | GPU Memory | Vendor-ID | LUID       |
+|     |                                  |        |     |            | Device-ID | UUID       |
+|     |                                  |        |     |            | Bus-ID    |            |
+|=============================================================================================|
+| OS: 22.04.5 LTS (Jammy Jellyfish) ubuntu, Version: 22.04.5, Kernel: 6.8.0-149-generic
+| Processor: 13th Gen Intel(R) Core(TM) i9-13900HX
+| Bare Metal Cores: 24 | Bare Metal Logical Cores: 48
+| Available Cores:  32 
+|---------------------------------------------------------------------------------------------|
+| Total Memory (MB): 15679 | Free Memory: 6734
+| Total Page/Swap (MB): 8191 | Free Page/Swap: 8190
+|---------------------------------------------------------------------------------------------|
+2026-11-30T09:29:59Z [5,506ms] [Error] [gpu.foundation.plugin] No device could be created. Some known system issues:
+- The driver is not installed properly and requires a clean re-install.
+- Your GPUs do not support RayTracing: DXR or Vulkan ray_tracing, or hardware is excluded due to performance.
+- The driver cannot enumerate any GPU: driver, display, TCC mode or a docker issue. For Vulkan, test it with Vulkaninfo tool from Vulkan SDK, instead of nvidia-smi.
+- For Ubuntu, it requires server-xorg-core 1.20.7+ and a display to work without --no-window.
+- For Linux dockers, the setup is not complete. Install the latest driver, xServer and NVIDIA container runtime.
+
+2026-11-30T09:29:59Z [5,508ms] [Error] [gpu.foundation.plugin] Invalid getDeviceInfo parameters.
+2026-11-30T09:29:59Z [5,508ms] [Warning] [omni.physx.foundation.plugin] PhysXFoundation: Couldn't get driver version, failed to getDeviceInfo
+2026-11-30T09:29:59Z [5,508ms] [Warning] [omni.physx.foundation.plugin] PhysXFoundation: Unable to get IGpuFoundation, GpuDevices or Graphics!
+2026-11-30T09:29:59Z [5,510ms] [Error] [carb.cudainterop.plugin] CUDA error 100: cudaErrorNoDevice - no CUDA-capable device is detected)
+2026-11-30T09:29:59Z [5,510ms] [Error] [carb.cudainterop.plugin] Failed to get the CUDA device.
+2026-11-30T09:29:59Z [5,510ms] [Error] [carb.cudainterop.plugin] CUDA error 100: cudaErrorNoDevice - no CUDA-capable device is detected)
+2026-11-30T09:29:59Z [5,510ms] [Error] [carb.cudainterop.plugin] Failed to set the CUDA device: 0
+2026-11-30T09:29:59Z [5,510ms] [Error] [omni.physx.plugin] No CUDA devices found
+2026-11-30T09:29:59Z [5,510ms] [Error] [omni.physx.plugin] Unable to create PxCudaContextManager!
+2026-11-30T09:29:59Z [5,513ms] [Warning] [omni.kvdb.plugin] Disabling key-value database because another kit process is locking it
+2026-11-30T09:29:59Z [5,535ms] [Error] [omni.kit.app.plugin] failed to open file '/home/tommy0929/miniconda3/envs/env_isaaclab/lib/python3.11/site-packages/isaacsim/kit/data/Kit/Isaac-Sim/5.1/user.config.json' - unable to save the dictionary

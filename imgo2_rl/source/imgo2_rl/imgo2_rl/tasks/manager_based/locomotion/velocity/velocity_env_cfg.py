@@ -548,6 +548,18 @@ class RewardsCfg:
         params={"sensor_cfg": SceneEntityCfg("contact_forces", body_names="")},
     )
 
+    diagonal_footfall = RewTerm(
+        func=mdp.DiagonalFootfallReward,
+        weight=0.0,
+        params={
+            "command_name": "base_velocity",
+            # 顺序与配对一致。每组两脚相邻，不能按仿真刚体索引重排。
+            "sensor_cfg": SceneEntityCfg(
+                "contact_forces", body_names=["FL_FOOT", "RR_FOOT", "FR_FOOT", "RL_FOOT"], preserve_order=True
+            ),
+        },
+    )
+
     feet_gait = RewTerm(
         func=mdp.GaitReward,
         weight=0.0,
@@ -736,10 +748,10 @@ class LocomotionVelocityRoughEnvCfg(ManagerBasedRLEnvCfg):
             if self.scene.terrain.terrain_generator is not None:
                 self.scene.terrain.terrain_generator.curriculum = False
 
-    def disable_zero_weight_rewards(self):
-        """If the weight of rewards is 0, set rewards to None"""
+    def disable_zero_weight_rewards(self, keep=()):
+        """Remove zero-weight terms except those retained for launch overrides."""
         for attr in dir(self.rewards):
-            if not attr.startswith("__"):
+            if not attr.startswith("__") and attr not in keep:
                 reward_attr = getattr(self.rewards, attr)
                 if reward_attr is not None and not callable(reward_attr) and getattr(reward_attr, "weight", None) == 0:
                     setattr(self.rewards, attr, None)

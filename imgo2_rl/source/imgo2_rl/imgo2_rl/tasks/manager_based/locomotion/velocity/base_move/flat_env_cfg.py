@@ -23,4 +23,4 @@ class Imgo2FlatEnvCfg(Imgo2RoughEnvCfg):
 
         # If the weight of rewards is 0, set rewards to None
         if self.__class__.__name__ == "Imgo2FlatEnvCfg":
-            self.disable_zero_weight_rewards()
+            self.disable_zero_weight_rewards(keep=("diagonal_footfall",))

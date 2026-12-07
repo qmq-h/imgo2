@@ -9,7 +9,7 @@ from isaaclab_rl.rsl_rl import(
 @configclass
 class Imgo2RoughPPORunnerCfg(RslRlOnPolicyRunnerCfg):
     num_steps_per_env = 24 # 每个env中采样多少步
-    max_iterations = 2000  # 训练最大周期；一般10000可以收敛，超过了就说明有问题
+    max_iterations = 10000
     save_interval = 100 # 多少个周期保存节点
     experiment_name = "base_move_rough"
     empirical_normalization = False

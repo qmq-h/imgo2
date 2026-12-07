@@ -58,6 +58,9 @@ bash scripts/run_isaaclab.sh scripts/rl_lab/amp/play.py \
   --task=Imgo2-basemove-flat-amp-height-play \
   --checkpoint=/home/tommy0929/Documents/imgo2/imgo2_rl/logs/amp_rsl_rl/base_move_amp_height/2026-10-14_00-20-45_motion_new_model_new/model_25000.pt \
   --num_envs=1 --device=cuda:0 --headless
+
+
+bash scripts/run_isaaclab.sh scripts/rl_lab/ppo/play.py   --task=Imgo2-stairs-ppo-play   --checkpoint=/home/tommy0929/Documents/imgo2/imgo2_rl/logs/rsl_rl/base_move_rough/base_move_stairs_swing/2026-12-01_02-09-50_stairs_from8000_Er8v6e_swing/model_12999.pt   --num_envs=1 --device=cuda:0 --headless
 ```
 
 使用本机已验证的Isaac环境解释器，以及当前项目两份源码。这是回放/导出，不是训练。生成：
@@ -125,6 +128,7 @@ export IMGO2_GAZEBO_URDF=/home/tommy0929/Documents/imgo2/imgo2_description/urdf/
 ros2 launch imgo2_deploy gazebo.launch.py gui:=true
 #  开启地形课程
 ros2 launch imgo2_deploy gazebo.launch.py wname:=terrain_course 
+ros2 launch imgo2_deploy gazebo.launch.py wname:=stair 
 ```
 
 先等待机器人生成。gui:=false为无界面；本机历史GLX问题未确认解决，有界面失败时需按显示环境排查，不把策略导出成功当作GUI成功。unset仅清掉当前终端给ROS Python带来的路径覆盖，不删除文件；它只在结束Isaac回放后用于ROS终端。

@@ -1,0 +1,672 @@
+{
+  "scope": "Declared source settings only; no Isaac, saved-run configuration or walking validation",
+  "reward_comparison": {
+    "action_mirror": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "action_rate_l2": {
+      "ppo": -0.01,
+      "him": -0.01
+    },
+    "action_sync": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "ang_vel_xy_l2": {
+      "ppo": -0.05,
+      "him": -0.05
+    },
+    "applied_torque_limits": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "base_height_l2": {
+      "ppo": -16.0,
+      "him": -10.0
+    },
+    "body_lin_acc_l2": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "contact_forces": {
+      "ppo": -0.025,
+      "him": -0.02
+    },
+    "feet_air_time": {
+      "ppo": 1.6,
+      "him": 1.0
+    },
+    "feet_air_time_variance": {
+      "ppo": -5.0,
+      "him": -8.0
+    },
+    "feet_contact": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "feet_contact_without_cmd": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "feet_distance_y_exp": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "feet_gait": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "feet_height": {
+      "ppo": 0,
+      "him": -0.0
+    },
+    "feet_height_body": {
+      "ppo": -4.0,
+      "him": -5.0
+    },
+    "feet_slide": {
+      "ppo": -0.05,
+      "him": -0.05
+    },
+    "feet_stumble": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "flat_orientation_l2": {
+      "ppo": -5.0,
+      "him": -5.0
+    },
+    "is_terminated": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "joint_acc_l2": {
+      "ppo": -5e-09,
+      "him": -5e-09
+    },
+    "joint_deviation_l1": {
+      "ppo": -1.0,
+      "him": 0.0
+    },
+    "joint_mirror": {
+      "ppo": -1.0,
+      "him": -1.0
+    },
+    "joint_pos_limits": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "joint_pos_penalty": {
+      "ppo": -0.1,
+      "him": -0.1
+    },
+    "joint_power": {
+      "ppo": -2e-05,
+      "him": -2e-05
+    },
+    "joint_torques_l2": {
+      "ppo": -2.5e-06,
+      "him": -2.5e-06
+    },
+    "joint_vel_l2": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "joint_vel_limits": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "lin_vel_z_l2": {
+      "ppo": -5.0,
+      "him": -2.0
+    },
+    "stand_still": {
+      "ppo": -0.1,
+      "him": -0.1
+    },
+    "track_ang_vel_z_exp": {
+      "ppo": 2.0,
+      "him": 0.6
+    },
+    "track_lin_vel_xy_exp": {
+      "ppo": 1.5,
+      "him": 1.5
+    },
+    "undesired_contacts": {
+      "ppo": -0.5,
+      "him": -0.5
+    },
+    "upward": {
+      "ppo": 0.0,
+      "him": 0.0
+    },
+    "wheel_vel_penalty": {
+      "ppo": 0.0,
+      "him": 0.0
+    }
+  },
+  "environment_overrides": {
+    "ppo": {
+      "base_link_name": "base",
+      "foot_link_name": ".*_FOOT",
+      "joint_names": [
+        "FL_hip_joint",
+        "FL_thigh_joint",
+        "FL_shank_joint",
+        "FR_hip_joint",
+        "FR_thigh_joint",
+        "FR_shank_joint",
+        "RL_hip_joint",
+        "RL_thigh_joint",
+        "RL_shank_joint",
+        "RR_hip_joint",
+        "RR_thigh_joint",
+        "RR_shank_joint"
+      ],
+      "self.scene.robot": {
+        "source_expression": "IMGO2_CFG.replace(prim_path='{ENV_REGEX_NS}/Robot')"
+      },
+      "self.scene.height_scanner.prim_path": {
+        "source_expression": "'{ENV_REGEX_NS}/Robot/' + self.base_link_name"
+      },
+      "self.scene.height_scanner_base.prim_path": {
+        "source_expression": "'{ENV_REGEX_NS}/Robot/' + self.base_link_name"
+      },
+      "self.scene.terrain.terrain_generator.sub_terrains['boxes'].grid_height_range": [
+        0.025,
+        0.1
+      ],
+      "self.scene.terrain.terrain_generator.sub_terrains['random_rough'].noise_range": [
+        0.01,
+        0.06
+      ],
+      "self.scene.terrain.terrain_generator.sub_terrains['random_rough'].noise_step": 0.01,
+      "self.scene.terrain.terrain_generator.sub_terrains['pyramid_stairs'].step_height_range": [
+        0.025,
+        0.08
+      ],
+      "self.scene.terrain.terrain_generator.sub_terrains['pyramid_stairs_inv'].step_height_range": [
+        0.025,
+        0.08
+      ],
+      "self.observations.policy.base_ang_vel.scale": 0.25,
+      "self.observations.policy.joint_pos.scale": 1.0,
+      "self.observations.policy.joint_vel.scale": 0.05,
+      "self.observations.policy.base_lin_vel": null,
+      "self.observations.policy.height_scan": null,
+      "self.observations.policy.joint_pos.params['asset_cfg'].joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.observations.policy.joint_vel.params['asset_cfg'].joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.actions.joint_pos.scale": {
+        ".*_hip_joint": 0.125,
+        "^(?!.*_hip_joint).*": 0.25
+      },
+      "self.actions.joint_pos.clip": {
+        ".*": [
+          -3.0,
+          3.0
+        ]
+      },
+      "self.actions.joint_pos.joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.events.randomize_reset_base.params": {
+        "pose_range": {
+          "x": [
+            -1.0,
+            1.0
+          ],
+          "y": [
+            -1.0,
+            1.0
+          ],
+          "z": [
+            0.0,
+            0.0
+          ],
+          "roll": [
+            -0.3,
+            0.3
+          ],
+          "pitch": [
+            -0.3,
+            0.3
+          ],
+          "yaw": [
+            -3.14,
+            3.14
+          ]
+        },
+        "velocity_range": {
+          "x": [
+            -0.2,
+            0.2
+          ],
+          "y": [
+            -0.2,
+            0.2
+          ],
+          "z": [
+            -0.2,
+            0.2
+          ],
+          "roll": [
+            -0.05,
+            0.05
+          ],
+          "pitch": [
+            -0.05,
+            0.05
+          ],
+          "yaw": [
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "self.events.randomize_rigid_body_mass_base.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.events.randomize_rigid_body_mass_others.params['asset_cfg'].body_names": {
+        "source_expression": "[f'^(?!.*{self.base_link_name}).*']"
+      },
+      "self.events.randomize_com_positions.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.events.randomize_apply_external_force_torque.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.events.randomize_apply_external_force_torque": null,
+      "self.events.randomize_push_robot": null,
+      "self.rewards.action_rate_l2.weight": -0.01,
+      "self.rewards.base_height_l2.weight": -16.0,
+      "self.rewards.base_height_l2.params['target_height']": 0.3,
+      "self.rewards.base_height_l2.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.rewards.feet_air_time.weight": 1.6,
+      "self.rewards.feet_air_time.params['threshold']": 0.5,
+      "self.rewards.feet_air_time.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_air_time_variance.weight": -5.0,
+      "self.rewards.feet_air_time_variance.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_slide.weight": -0.05,
+      "self.rewards.feet_slide.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_slide.params['asset_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.stand_still.weight": -0.1,
+      "self.rewards.stand_still.params['asset_cfg'].joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.rewards.stand_still.params['command_threshold']": 0.05,
+      "self.rewards.feet_height_body.weight": -4.0,
+      "self.rewards.feet_height_body.params['target_height']": -0.23,
+      "self.rewards.feet_height_body.params['asset_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_height.weight": 0,
+      "self.rewards.feet_height.params['asset_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_height.params['target_height']": 0.1,
+      "self.rewards.joint_mirror.weight": -1.0,
+      "self.rewards.joint_mirror.params['mirror_joints']": [
+        [
+          "FR_(thigh|shank).*",
+          "RL_(thigh|shank).*"
+        ],
+        [
+          "FL_(thigh|shank).*",
+          "RR_(thigh|shank).*"
+        ]
+      ],
+      "self.rewards.contact_forces.weight": -0.025,
+      "self.rewards.contact_forces.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.lin_vel_z_l2.weight": -5.0,
+      "self.rewards.ang_vel_xy_l2.weight": -0.05,
+      "self.rewards.track_lin_vel_xy_exp.weight": 1.5,
+      "self.rewards.track_ang_vel_z_exp.weight": 2.0,
+      "self.rewards.undesired_contacts.weight": -0.5,
+      "self.rewards.undesired_contacts.params['sensor_cfg'].body_names": {
+        "source_expression": "[f'^(?!.*{self.foot_link_name}).*']"
+      },
+      "self.rewards.joint_torques_l2.weight": -2.5e-06,
+      "self.rewards.joint_acc_l2.weight": -5e-09,
+      "self.rewards.joint_deviation_l1.weight": -1.0,
+      "self.rewards.joint_deviation_l1.params['asset_cfg'].joint_names": [
+        ".*_hip_joint"
+      ],
+      "self.rewards.joint_pos_penalty.weight": -0.1,
+      "self.rewards.joint_power.weight": -2e-05,
+      "self.rewards.flat_orientation_l2.weight": -5.0,
+      "self.terminations.illegal_contact": null,
+      "self.curriculum.command_levels_lin_vel.params['range_multiplier']": [
+        0.2,
+        1.0
+      ],
+      "self.curriculum.command_levels_ang_vel.params['range_multiplier']": [
+        0.2,
+        1.0
+      ],
+      "self.curriculum.command_levels_lin_vel": null,
+      "self.curriculum.command_levels_ang_vel": null,
+      "self.commands.base_velocity.heading_command": false,
+      "self.commands.base_velocity.ranges.lin_vel_x": [
+        -1.2,
+        1.2
+      ],
+      "self.commands.base_velocity.ranges.lin_vel_y": [
+        -0.8,
+        0.8
+      ],
+      "self.commands.base_velocity.ranges.ang_vel_z": [
+        -1.0,
+        1.0
+      ]
+    },
+    "him": {
+      "base_link_name": "base",
+      "foot_link_name": ".*_FOOT",
+      "joint_names": [
+        "FL_hip_joint",
+        "FL_thigh_joint",
+        "FL_shank_joint",
+        "FR_hip_joint",
+        "FR_thigh_joint",
+        "FR_shank_joint",
+        "RL_hip_joint",
+        "RL_thigh_joint",
+        "RL_shank_joint",
+        "RR_hip_joint",
+        "RR_thigh_joint",
+        "RR_shank_joint"
+      ],
+      "self.scene.robot": {
+        "source_expression": "IMGO2_CFG.replace(prim_path='{ENV_REGEX_NS}/Robot')"
+      },
+      "self.scene.height_scanner.prim_path": {
+        "source_expression": "'{ENV_REGEX_NS}/Robot/' + self.base_link_name"
+      },
+      "self.scene.height_scanner_base.prim_path": {
+        "source_expression": "'{ENV_REGEX_NS}/Robot/' + self.base_link_name"
+      },
+      "self.scene.terrain.terrain_generator.sub_terrains['boxes'].grid_height_range": [
+        0.025,
+        0.1
+      ],
+      "self.scene.terrain.terrain_generator.sub_terrains['random_rough'].noise_range": [
+        0.01,
+        0.06
+      ],
+      "self.scene.terrain.terrain_generator.sub_terrains['random_rough'].noise_step": 0.01,
+      "self.observations.policy.base_ang_vel.scale": 0.25,
+      "self.observations.policy.joint_pos_rel.scale": 1.0,
+      "self.observations.policy.joint_pos_rel.params['asset_cfg'].joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.observations.policy.joint_vel_rel.scale": 0.05,
+      "self.observations.policy.joint_vel_rel.params['asset_cfg'].joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.observations.critic.base_lin_vel.scale": 2.0,
+      "self.actions.joint_pos.scale": {
+        ".*_hip_joint": 0.125,
+        "^(?!.*_hip_joint).*": 0.25
+      },
+      "self.actions.joint_pos.clip": {
+        ".*": [
+          -3.0,
+          3.0
+        ]
+      },
+      "self.actions.joint_pos.joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.events.randomize_reset_base.params": {
+        "pose_range": {
+          "x": [
+            -1.0,
+            1.0
+          ],
+          "y": [
+            -1.0,
+            1.0
+          ],
+          "z": [
+            0.0,
+            0.0
+          ],
+          "roll": [
+            -0.3,
+            0.3
+          ],
+          "pitch": [
+            -0.3,
+            0.3
+          ],
+          "yaw": [
+            -3.14,
+            3.14
+          ]
+        },
+        "velocity_range": {
+          "x": [
+            -0.2,
+            0.2
+          ],
+          "y": [
+            -0.2,
+            0.2
+          ],
+          "z": [
+            -0.2,
+            0.2
+          ],
+          "roll": [
+            -0.05,
+            0.05
+          ],
+          "pitch": [
+            -0.05,
+            0.05
+          ],
+          "yaw": [
+            -0.0,
+            0.0
+          ]
+        }
+      },
+      "self.events.randomize_rigid_body_mass_base.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.events.randomize_rigid_body_mass_others.params['asset_cfg'].body_names": {
+        "source_expression": "[f'^(?!.*{self.base_link_name}).*']"
+      },
+      "self.events.randomize_com_positions.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.events.randomize_apply_external_force_torque.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.events.randomize_apply_external_force_torque": null,
+      "self.events.randomize_push_robot": null,
+      "self.rewards.action_rate_l2.weight": -0.01,
+      "self.rewards.base_height_l2.weight": -10.0,
+      "self.rewards.base_height_l2.params['target_height']": 0.3,
+      "self.rewards.base_height_l2.params['asset_cfg'].body_names": {
+        "source_expression": "[self.base_link_name]"
+      },
+      "self.rewards.feet_air_time.weight": 1.0,
+      "self.rewards.feet_air_time.params['threshold']": 0.5,
+      "self.rewards.feet_air_time.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_air_time_variance.weight": -8.0,
+      "self.rewards.feet_air_time_variance.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_slide.weight": -0.05,
+      "self.rewards.feet_slide.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_slide.params['asset_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.stand_still.weight": -0.1,
+      "self.rewards.stand_still.params['asset_cfg'].joint_names": {
+        "source_expression": "self.joint_names"
+      },
+      "self.rewards.stand_still.params['command_threshold']": 0.05,
+      "self.rewards.feet_height_body.weight": -5.0,
+      "self.rewards.feet_height_body.params['target_height']": -0.2,
+      "self.rewards.feet_height_body.params['asset_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_height.weight": -0.0,
+      "self.rewards.feet_height.params['asset_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.feet_height.params['target_height']": 0.08,
+      "self.rewards.joint_mirror.weight": -1.0,
+      "self.rewards.joint_mirror.params['mirror_joints']": [
+        [
+          "FR_(hip|thigh|shank).*",
+          "RL_(hip|thigh|shank).*"
+        ],
+        [
+          "FL_(hip|thigh|shank).*",
+          "RR_(hip|thigh|shank).*"
+        ]
+      ],
+      "self.rewards.contact_forces.weight": -0.02,
+      "self.rewards.contact_forces.params['sensor_cfg'].body_names": {
+        "source_expression": "[self.foot_link_name]"
+      },
+      "self.rewards.lin_vel_z_l2.weight": -2.0,
+      "self.rewards.ang_vel_xy_l2.weight": -0.05,
+      "self.rewards.track_lin_vel_xy_exp.weight": 1.5,
+      "self.rewards.track_ang_vel_z_exp.weight": 0.6,
+      "self.rewards.undesired_contacts.weight": -0.5,
+      "self.rewards.undesired_contacts.params['sensor_cfg'].body_names": {
+        "source_expression": "[f'^(?!.*{self.foot_link_name}).*']"
+      },
+      "self.rewards.joint_torques_l2.weight": -2.5e-06,
+      "self.rewards.joint_acc_l2.weight": -5e-09,
+      "self.rewards.joint_deviation_l1.weight": 0.0,
+      "self.rewards.joint_deviation_l1.params['asset_cfg'].joint_names": [
+        ".*hip.*"
+      ],
+      "self.rewards.joint_pos_penalty.weight": -0.1,
+      "self.rewards.joint_power.weight": -2e-05,
+      "self.rewards.flat_orientation_l2.weight": -5.0,
+      "self.terminations.illegal_contact": null,
+      "self.curriculum.command_levels_lin_vel": null,
+      "self.curriculum.command_levels_ang_vel": null,
+      "self.commands.base_velocity.ranges.lin_vel_x": [
+        -1.0,
+        1.0
+      ],
+      "self.commands.base_velocity.ranges.lin_vel_y": [
+        -1.0,
+        1.0
+      ],
+      "self.commands.base_velocity.ranges.ang_vel_z": [
+        -1.5,
+        1.5
+      ]
+    }
+  },
+  "runner_settings": {
+    "ppo": {
+      "num_steps_per_env": 24,
+      "max_iterations": 2000,
+      "save_interval": 100,
+      "experiment_name": "base_move_rough",
+      "empirical_normalization": false,
+      "clip_actions": 3,
+      "policy": {
+        "init_noise_std": 1.0,
+        "actor_hidden_dims": [
+          512,
+          256,
+          128
+        ],
+        "critic_hidden_dims": [
+          512,
+          256,
+          128
+        ],
+        "activation": "elu"
+      },
+      "algorithm": {
+        "value_loss_coef": 1.0,
+        "use_clipped_value_loss": true,
+        "clip_param": 0.2,
+        "entropy_coef": 0.01,
+        "num_learning_epochs": 5,
+        "num_mini_batches": 4,
+        "learning_rate": 0.001,
+        "schedule": "adaptive",
+        "gamma": 0.99,
+        "lam": 0.95,
+        "desired_kl": 0.01,
+        "max_grad_norm": 1.0
+      }
+    },
+    "him": {
+      "num_steps_per_env": 100,
+      "max_iterations": 2000,
+      "save_interval": 100,
+      "experiment_name": "base_move_himloco",
+      "history_length": 5,
+      "policy": {
+        "actor_hidden_dims": [
+          512,
+          256,
+          128
+        ],
+        "critic_hidden_dims": [
+          512,
+          256,
+          128
+        ],
+        "init_noise_std": 1.0,
+        "activation": "elu",
+        "normalize_obs": false
+      },
+      "algorithm": {
+        "value_loss_coef": 1.0,
+        "use_clipped_value_loss": true,
+        "clip_param": 0.2,
+        "entropy_coef": 0.01,
+        "num_learning_epochs": 5,
+        "num_mini_batches": 4,
+        "learning_rate": 0.001,
+        "schedule": "adaptive",
+        "gamma": 0.99,
+        "lam": 0.95,
+        "desired_kl": 0.01,
+        "max_grad_norm": 1.0
+      }
+    }
+  },
+  "source_sha256": {
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/velocity_env_cfg.py": "dbeaf496feeea08b5d6f3cc438b8bcab1ec0ad268c3f5237768f0ffe0b096812",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/base_move/rough_env_cfg.py": "c49592c9531223ddf15da0a0721a7d167eabab8ace0cf03388f78e065fb5a242",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/base_move/himloco_env_cfg.py": "4f8cd3d345386f6e3e2327bebea0a28b7452b3f6e6c2884726376474a8eb2339",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/base_move/agents/rsl_rl_ppo_cfg.py": "32a835208b8dc95517eb9bad789e4b6078592e7ed1095b7676af0111c7cc875d",
+    "imgo2_rl/source/imgo2_rl/imgo2_rl/tasks/manager_based/locomotion/velocity/base_move/agents/himloco_rsl_rl_cfg.py": "82cf2310dfea9fda6dcd55faaf4de2b73b5057af408242476877ad38f9bde7bd"
+  }
+}

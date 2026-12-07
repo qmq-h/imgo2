@@ -5,6 +5,7 @@ from pathlib import Path
 import isaaclab.sim as sim_utils
 from isaaclab.actuators import DCMotorCfg
 from isaaclab.assets.articulation import ArticulationCfg
+from isaaclab.utils.version import get_isaac_sim_version
 
 # 以本文件位置推导路径，不再写死具体机器的绝对路径。
 # 本文件位于 <repo>/imgo2_rl/source/imgo2_rl/imgo2_rl/assets/imgo2.py，
@@ -39,6 +40,9 @@ URDF_PATH = _resolve_urdf_path()
 # 影响 list_envs 等不需要 AMP 数据的入口。glob 为空时 AMPLoader 不会给出明确提示，
 # 因此第一次训练前应确认这里确实读到了 21 份动作文件（见 README 的 ENV-01）。
 AMP_MOTION_FILES = sorted(glob.glob(str(MOTION_DIR / "*")))
+
+if get_isaac_sim_version().major < 5:
+    raise RuntimeError("Imgo2's calibrated joint friction requires Isaac Sim 5 or later.")
 
 IMGO2_CFG = ArticulationCfg(
     spawn=sim_utils.UrdfFileCfg(
@@ -83,40 +87,27 @@ IMGO2_CFG = ArticulationCfg(
             effort_limit=23.7,
             saturation_effort=23.7,
             velocity_limit=30.1,
-            # stiffness=25.0,
             stiffness=25.0,
             damping=0.5,
-            friction=0.0,
+            # 四腿共用台架标定值。静、动摩擦单位为 N·m，黏性摩擦单位为 N·m·s/rad。
+            friction={
+                ".*_hip_joint": 0.14875,
+                ".*_thigh_joint": 0.180,
+                ".*_shank_joint": 0.325,
+            },
+            dynamic_friction={
+                ".*_hip_joint": 0.14875,
+                ".*_thigh_joint": 0.180,
+                ".*_shank_joint": 0.195,
+            },
+            viscous_friction={
+                ".*_hip_joint": 0.10,
+                ".*_thigh_joint": 0.0,
+                ".*_shank_joint": 0.20,
+            },
         ),
     },
 )
-
-
-if os.environ.get("IMGO2_NATIVE_JOINT_FRICTION") == "1":
-    from isaaclab.utils.version import get_isaac_sim_version
-
-    if get_isaac_sim_version().major < 5:
-        raise RuntimeError("IMGO2_NATIVE_JOINT_FRICTION requires Isaac Sim 5 or later.")
-
-    # PhysX joint-side static, dynamic (N·m), and viscous (N·m·s/rad) friction.
-    # Apply the rack friction candidates symmetrically to all four legs.
-    # The shank settings were fitted on the large-amplitude rack recordings.
-    motor = IMGO2_CFG.actuators["legs"]
-    motor.friction = {
-        ".*_hip_joint": 0.14875,
-        ".*_thigh_joint": 0.180,
-        ".*_shank_joint": 0.325,
-    }
-    motor.dynamic_friction = {
-        ".*_hip_joint": 0.14875,
-        ".*_thigh_joint": 0.180,
-        ".*_shank_joint": 0.195,
-    }
-    motor.viscous_friction = {
-        ".*_hip_joint": 0.10,
-        ".*_thigh_joint": 0.0,
-        ".*_shank_joint": 0.20,
-    }
 
 
 def make_imgo2_resistance_cfg() -> ArticulationCfg:

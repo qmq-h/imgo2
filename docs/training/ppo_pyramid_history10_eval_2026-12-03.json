@@ -1,0 +1,1489 @@
+{
+  "task": "Imgo2-stair-course-ppo",
+  "terrain": "pyramid_stairs",
+  "seeds": [
+    8042,
+    9067
+  ],
+  "speeds_m_s": [
+    0.25,
+    0.32,
+    0.4
+  ],
+  "seconds": 70,
+  "models": {
+    "final": {
+      "iteration": 1499,
+      "history_length": 10,
+      "sha256": "548eb4104c889e2711943eee046318b0d212fc0a2411827b10033636dd326897",
+      "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stair_course_pyramid_hist10/2026-12-03_00-13-04_hist10_mSv46A/model_1499.pt",
+      "overall": {
+        "ascent": {
+          "n": 180,
+          "passed": 0,
+          "platform": 0,
+          "first_drop": 0,
+          "fail": 1,
+          "fall": 1
+        },
+        "top": {
+          "n": 180,
+          "passed": 96,
+          "platform": 0,
+          "first_drop": 180,
+          "fail": 53,
+          "fall": 5
+        },
+        "course": {
+          "n": 180,
+          "passed": 0,
+          "platform": 0,
+          "first_drop": 0,
+          "fail": 3,
+          "fall": 3
+        }
+      },
+      "by_height": {
+        "4": {
+          "ascent": {
+            "n": 108,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 108,
+            "passed": 67,
+            "platform": 0,
+            "first_drop": 108,
+            "fail": 41,
+            "fall": 0
+          },
+          "course": {
+            "n": 108,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 1,
+            "fall": 1
+          }
+        },
+        "8": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 1,
+            "fall": 1
+          },
+          "top": {
+            "n": 18,
+            "passed": 11,
+            "platform": 0,
+            "first_drop": 18,
+            "fail": 7,
+            "fall": 0
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          }
+        },
+        "12": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 18,
+            "passed": 5,
+            "platform": 0,
+            "first_drop": 18,
+            "fail": 0,
+            "fall": 0
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          }
+        },
+        "15": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 18,
+            "passed": 3,
+            "platform": 0,
+            "first_drop": 18,
+            "fail": 3,
+            "fall": 3
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          }
+        },
+        "18": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 18,
+            "passed": 10,
+            "platform": 0,
+            "first_drop": 18,
+            "fail": 2,
+            "fall": 2
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 2,
+            "fall": 2
+          }
+        }
+      },
+      "at_18cm_by_speed": {
+        "0.25": {
+          "ascent": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 6,
+            "passed": 6,
+            "platform": 0,
+            "first_drop": 6,
+            "fail": 0,
+            "fall": 0
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          }
+        },
+        "0.32": {
+          "ascent": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 6,
+            "passed": 3,
+            "platform": 0,
+            "first_drop": 6,
+            "fail": 1,
+            "fall": 1
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          }
+        },
+        "0.4": {
+          "ascent": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 6,
+            "passed": 1,
+            "platform": 0,
+            "first_drop": 6,
+            "fail": 1,
+            "fall": 1
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 2,
+            "fall": 2
+          }
+        }
+      },
+      "by_seed": {
+        "8042": {
+          "ascent": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 1,
+            "fall": 1
+          },
+          "top": {
+            "n": 90,
+            "passed": 46,
+            "platform": 0,
+            "first_drop": 90,
+            "fail": 31,
+            "fall": 3
+          },
+          "course": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 1,
+            "fall": 1
+          }
+        },
+        "9067": {
+          "ascent": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 0,
+            "fall": 0
+          },
+          "top": {
+            "n": 90,
+            "passed": 50,
+            "platform": 0,
+            "first_drop": 90,
+            "fail": 22,
+            "fall": 2
+          },
+          "course": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 2,
+            "fall": 2
+          }
+        }
+      },
+      "flat": {
+        "n": 360,
+        "fall_first_10s": 0,
+        "complete_1_to_5s": 360,
+        "common_full_gait_windows": 360,
+        "gait_metrics": {
+          "flat_height_std_m": {
+            "n": 360,
+            "mean": 0.0031962
+          },
+          "flat_vz_rms_m_s": {
+            "n": 360,
+            "mean": 0.0971887
+          },
+          "flat_roll_pitch_rate_rms_rad_s": {
+            "n": 360,
+            "mean": 0.2733209
+          },
+          "flat_vx_mae_m_s": {
+            "n": 360,
+            "mean": 0.0477514
+          },
+          "flat_stance_slip_m_s": {
+            "n": 360,
+            "mean": 0.1348929
+          },
+          "diagonal_landing_median_s": {
+            "n": 360,
+            "mean": 0.0896389
+          },
+          "diagonal_landing_matched_fraction": {
+            "n": 360,
+            "mean": 0.6786554
+          },
+          "alternating_gap_cv": {
+            "n": 271,
+            "mean": 0.8477778
+          }
+        }
+      }
+    },
+    "intermediate": {
+      "iteration": 1000,
+      "history_length": 10,
+      "sha256": "fa374fd1b905789beec204187bf08edeb37c2e3fcfd7d861f0b852a8168a0377",
+      "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stair_course_pyramid_hist10/2026-12-03_00-13-04_hist10_mSv46A/model_1000.pt",
+      "overall": {
+        "ascent": {
+          "n": 180,
+          "passed": 0,
+          "platform": 0,
+          "first_drop": 0,
+          "fail": 158,
+          "fall": 158
+        },
+        "top": {
+          "n": 180,
+          "passed": 133,
+          "platform": 0,
+          "first_drop": 172,
+          "fail": 18,
+          "fall": 14
+        },
+        "course": {
+          "n": 180,
+          "passed": 0,
+          "platform": 0,
+          "first_drop": 0,
+          "fail": 156,
+          "fall": 156
+        }
+      },
+      "by_height": {
+        "4": {
+          "ascent": {
+            "n": 108,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 99,
+            "fall": 99
+          },
+          "top": {
+            "n": 108,
+            "passed": 106,
+            "platform": 0,
+            "first_drop": 108,
+            "fail": 2,
+            "fall": 0
+          },
+          "course": {
+            "n": 108,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 94,
+            "fall": 94
+          }
+        },
+        "8": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 18,
+            "fall": 18
+          },
+          "top": {
+            "n": 18,
+            "passed": 17,
+            "platform": 0,
+            "first_drop": 18,
+            "fail": 1,
+            "fall": 0
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 16,
+            "fall": 16
+          }
+        },
+        "12": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 9,
+            "fall": 9
+          },
+          "top": {
+            "n": 18,
+            "passed": 7,
+            "platform": 0,
+            "first_drop": 18,
+            "fail": 1,
+            "fall": 0
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 12,
+            "fall": 12
+          }
+        },
+        "15": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 15,
+            "fall": 15
+          },
+          "top": {
+            "n": 18,
+            "passed": 3,
+            "platform": 0,
+            "first_drop": 17,
+            "fail": 3,
+            "fall": 3
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 17,
+            "fall": 17
+          }
+        },
+        "18": {
+          "ascent": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 17,
+            "fall": 17
+          },
+          "top": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 11,
+            "fail": 11,
+            "fall": 11
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 17,
+            "fall": 17
+          }
+        }
+      },
+      "at_18cm_by_speed": {
+        "0.25": {
+          "ascent": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 5,
+            "fall": 5
+          },
+          "top": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 2,
+            "fail": 4,
+            "fall": 4
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 5,
+            "fall": 5
+          }
+        },
+        "0.32": {
+          "ascent": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          },
+          "top": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 5,
+            "fail": 3,
+            "fall": 3
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          }
+        },
+        "0.4": {
+          "ascent": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          },
+          "top": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 4,
+            "fail": 4,
+            "fall": 4
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          }
+        }
+      },
+      "by_seed": {
+        "8042": {
+          "ascent": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 81,
+            "fall": 81
+          },
+          "top": {
+            "n": 90,
+            "passed": 68,
+            "platform": 0,
+            "first_drop": 87,
+            "fail": 8,
+            "fall": 7
+          },
+          "course": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 77,
+            "fall": 77
+          }
+        },
+        "9067": {
+          "ascent": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 77,
+            "fall": 77
+          },
+          "top": {
+            "n": 90,
+            "passed": 65,
+            "platform": 0,
+            "first_drop": 85,
+            "fail": 10,
+            "fall": 7
+          },
+          "course": {
+            "n": 90,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 79,
+            "fall": 79
+          }
+        }
+      },
+      "flat": {
+        "n": 360,
+        "fall_first_10s": 0,
+        "complete_1_to_5s": 360,
+        "common_full_gait_windows": 360,
+        "gait_metrics": {
+          "flat_height_std_m": {
+            "n": 360,
+            "mean": 0.0038506
+          },
+          "flat_vz_rms_m_s": {
+            "n": 360,
+            "mean": 0.1081652
+          },
+          "flat_roll_pitch_rate_rms_rad_s": {
+            "n": 360,
+            "mean": 0.2990567
+          },
+          "flat_vx_mae_m_s": {
+            "n": 360,
+            "mean": 0.0508956
+          },
+          "flat_stance_slip_m_s": {
+            "n": 360,
+            "mean": 0.1360711
+          },
+          "diagonal_landing_median_s": {
+            "n": 360,
+            "mean": 0.0814722
+          },
+          "diagonal_landing_matched_fraction": {
+            "n": 360,
+            "mean": 0.7751081
+          },
+          "alternating_gap_cv": {
+            "n": 271,
+            "mean": 0.7894532
+          }
+        }
+      }
+    },
+    "baseline": {
+      "iteration": 11000,
+      "history_length": 1,
+      "sha256": "6a19d85cb9b01b03003af617b318773f39ec3504f468ab9b260cf8f758b72044",
+      "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stairs_swing/2026-12-01_02-09-50_stairs_from8000_Er8v6e_swing/model_11000.pt",
+      "overall": {
+        "ascent": {
+          "n": 180,
+          "passed": 139,
+          "platform": 139,
+          "first_drop": 0,
+          "fail": 28,
+          "fall": 24
+        },
+        "top": {
+          "n": 180,
+          "passed": 87,
+          "platform": 0,
+          "first_drop": 120,
+          "fail": 68,
+          "fall": 68
+        },
+        "course": {
+          "n": 180,
+          "passed": 69,
+          "platform": 129,
+          "first_drop": 101,
+          "fail": 89,
+          "fall": 69
+        }
+      },
+      "by_height": {
+        "4": {
+          "ascent": {
+            "n": 108,
+            "passed": 95,
+            "platform": 95,
+            "first_drop": 0,
+            "fail": 1,
+            "fall": 1
+          },
+          "top": {
+            "n": 108,
+            "passed": 87,
+            "platform": 0,
+            "first_drop": 102,
+            "fail": 0,
+            "fall": 0
+          },
+          "course": {
+            "n": 108,
+            "passed": 69,
+            "platform": 93,
+            "first_drop": 91,
+            "fail": 21,
+            "fall": 3
+          }
+        },
+        "8": {
+          "ascent": {
+            "n": 18,
+            "passed": 13,
+            "platform": 13,
+            "first_drop": 0,
+            "fail": 4,
+            "fall": 4
+          },
+          "top": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 16,
+            "fail": 15,
+            "fall": 15
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 11,
+            "first_drop": 10,
+            "fail": 15,
+            "fall": 14
+          }
+        },
+        "12": {
+          "ascent": {
+            "n": 18,
+            "passed": 11,
+            "platform": 11,
+            "first_drop": 0,
+            "fail": 7,
+            "fall": 6
+          },
+          "top": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 1,
+            "fail": 18,
+            "fall": 18
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 9,
+            "first_drop": 0,
+            "fail": 17,
+            "fall": 17
+          }
+        },
+        "15": {
+          "ascent": {
+            "n": 18,
+            "passed": 9,
+            "platform": 9,
+            "first_drop": 0,
+            "fail": 9,
+            "fall": 6
+          },
+          "top": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 1,
+            "fail": 17,
+            "fall": 17
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 8,
+            "first_drop": 0,
+            "fail": 18,
+            "fall": 17
+          }
+        },
+        "18": {
+          "ascent": {
+            "n": 18,
+            "passed": 11,
+            "platform": 11,
+            "first_drop": 0,
+            "fail": 7,
+            "fall": 7
+          },
+          "top": {
+            "n": 18,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 18,
+            "fall": 18
+          },
+          "course": {
+            "n": 18,
+            "passed": 0,
+            "platform": 8,
+            "first_drop": 0,
+            "fail": 18,
+            "fall": 18
+          }
+        }
+      },
+      "at_18cm_by_speed": {
+        "0.25": {
+          "ascent": {
+            "n": 6,
+            "passed": 3,
+            "platform": 3,
+            "first_drop": 0,
+            "fail": 3,
+            "fall": 3
+          },
+          "top": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 4,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          }
+        },
+        "0.32": {
+          "ascent": {
+            "n": 6,
+            "passed": 5,
+            "platform": 5,
+            "first_drop": 0,
+            "fail": 1,
+            "fall": 1
+          },
+          "top": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 3,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          }
+        },
+        "0.4": {
+          "ascent": {
+            "n": 6,
+            "passed": 3,
+            "platform": 3,
+            "first_drop": 0,
+            "fail": 3,
+            "fall": 3
+          },
+          "top": {
+            "n": 6,
+            "passed": 0,
+            "platform": 0,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          },
+          "course": {
+            "n": 6,
+            "passed": 0,
+            "platform": 1,
+            "first_drop": 0,
+            "fail": 6,
+            "fall": 6
+          }
+        }
+      },
+      "by_seed": {
+        "8042": {
+          "ascent": {
+            "n": 90,
+            "passed": 73,
+            "platform": 73,
+            "first_drop": 0,
+            "fail": 13,
+            "fall": 11
+          },
+          "top": {
+            "n": 90,
+            "passed": 46,
+            "platform": 0,
+            "first_drop": 62,
+            "fail": 35,
+            "fall": 35
+          },
+          "course": {
+            "n": 90,
+            "passed": 33,
+            "platform": 69,
+            "first_drop": 52,
+            "fail": 48,
+            "fall": 35
+          }
+        },
+        "9067": {
+          "ascent": {
+            "n": 90,
+            "passed": 66,
+            "platform": 66,
+            "first_drop": 0,
+            "fail": 15,
+            "fall": 13
+          },
+          "top": {
+            "n": 90,
+            "passed": 41,
+            "platform": 0,
+            "first_drop": 58,
+            "fail": 33,
+            "fall": 33
+          },
+          "course": {
+            "n": 90,
+            "passed": 36,
+            "platform": 60,
+            "first_drop": 49,
+            "fail": 41,
+            "fall": 34
+          }
+        }
+      },
+      "flat": {
+        "n": 360,
+        "fall_first_10s": 0,
+        "complete_1_to_5s": 360,
+        "common_full_gait_windows": 360,
+        "gait_metrics": {
+          "flat_height_std_m": {
+            "n": 360,
+            "mean": 0.0066215
+          },
+          "flat_vz_rms_m_s": {
+            "n": 360,
+            "mean": 0.1005544
+          },
+          "flat_roll_pitch_rate_rms_rad_s": {
+            "n": 360,
+            "mean": 0.2981251
+          },
+          "flat_vx_mae_m_s": {
+            "n": 360,
+            "mean": 0.0447733
+          },
+          "flat_stance_slip_m_s": {
+            "n": 360,
+            "mean": 0.098236
+          },
+          "diagonal_landing_median_s": {
+            "n": 360,
+            "mean": 0.0213611
+          },
+          "diagonal_landing_matched_fraction": {
+            "n": 360,
+            "mean": 0.9479896
+          },
+          "alternating_gap_cv": {
+            "n": 271,
+            "mean": 0.1461926
+          }
+        }
+      }
+    }
+  },
+  "training": {
+    "iteration_count": 1500,
+    "first_iteration": 0,
+    "last_iteration": 1499,
+    "finite_scalar_tags": 54,
+    "scalars": {
+      "Episode_Reward/stair_platform_success": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 0
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 0.0000223
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 0.000006
+          }
+        ]
+      },
+      "Episode_Reward/stair_bottom_success": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 0.0049267
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 0.0129163
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 0.0211687
+          }
+        ]
+      },
+      "Episode_Reward/stair_high_platform_success": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 0
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 0
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 0
+          }
+        ]
+      },
+      "Episode_Reward/stair_descent_foot_placement": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 0.000001
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 0.0017361
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 0.0139291
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 0.0224579
+          }
+        ]
+      },
+      "Curriculum/terrain_levels/level": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 2.3810524
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 5.079372
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 4.5398557
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 5.011634
+          }
+        ]
+      },
+      "Curriculum/terrain_levels/success_rate": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 0.0785387
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 0.2134385
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 0.3485314
+          }
+        ]
+      },
+      "Loss/value_function": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 0.1687812
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 0.0190359
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 0.0271568
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 0.0329725
+          }
+        ]
+      },
+      "Policy/mean_noise_std": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 0.7271607
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 0.2426902
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 0.2516243
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 0.2704149
+          }
+        ]
+      },
+      "Perf/total_fps": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 30075.02
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 30519.56
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 30801.1
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 30550.74
+          }
+        ]
+      },
+      "Train/mean_reward": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": -13.7988401
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 41.1542642
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 62.4608189
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 63.0173648
+          }
+        ]
+      },
+      "Train/mean_episode_length": {
+        "first_step": 0,
+        "last_step": 1499,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 100,
+            "mean": 283.2142324
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 100,
+            "mean": 1863.8895984
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 100,
+            "mean": 2372.3915991
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 100,
+            "mean": 2329.2990039
+          }
+        ]
+      },
+      "Curriculum/terrain_levels/descent_success_rate": {
+        "first_step": 1,
+        "last_step": 1497,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 90,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 77,
+            "mean": 0.1165876
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 59,
+            "mean": 0.4589266
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 57,
+            "mean": 0.7953763
+          }
+        ]
+      },
+      "Curriculum/terrain_levels/platform_reached_rate": {
+        "first_step": 2,
+        "last_step": 1497,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 97,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 22,
+            "mean": 0
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 27,
+            "mean": 0
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 28,
+            "mean": 0.005102
+          }
+        ]
+      },
+      "Curriculum/terrain_levels/course_success_rate": {
+        "first_step": 2,
+        "last_step": 1497,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 97,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 22,
+            "mean": 0
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 27,
+            "mean": 0
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 28,
+            "mean": 0.005102
+          }
+        ]
+      },
+      "Curriculum/terrain_levels/ascent_success_rate": {
+        "first_step": 3,
+        "last_step": 1496,
+        "windows": [
+          {
+            "begin": 0,
+            "end": 99,
+            "n": 96,
+            "mean": 0
+          },
+          {
+            "begin": 450,
+            "end": 549,
+            "n": 24,
+            "mean": 0
+          },
+          {
+            "begin": 950,
+            "end": 1049,
+            "n": 41,
+            "mean": 0.0051491
+          },
+          {
+            "begin": 1400,
+            "end": 1499,
+            "n": 44,
+            "mean": 0
+          }
+        ]
+      }
+    },
+    "exit_record": "2026-12-03 01:34:30 CST exit=0 phase=formal"
+  }
+}

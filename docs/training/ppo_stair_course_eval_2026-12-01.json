@@ -1,0 +1,3220 @@
+{
+  "remote_job": "/root/Desktop/imgo2/imgo2_rl/logs/stair_course11000_flat_KI428g",
+  "continuous_course": {
+    "models": [
+      {
+        "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stairs_swing/2026-12-01_02-09-50_stairs_from8000_Er8v6e_swing/model_11000.pt",
+        "sha256": "6a19d85cb9b01b03003af617b318773f39ec3504f468ab9b260cf8f758b72044",
+        "iteration": 11000,
+        "all_seeds": {
+          "course": {
+            "all": {
+              "reached_platform": [
+                328,
+                360
+              ],
+              "cleared_first_drop": [
+                229,
+                360
+              ],
+              "reached_bottom": [
+                162,
+                360
+              ],
+              "passed": [
+                152,
+                360
+              ],
+              "fell_or_base_contact": [
+                139,
+                360
+              ]
+            },
+            "4": {
+              "reached_platform": [
+                200,
+                216
+              ],
+              "cleared_first_drop": [
+                195,
+                216
+              ],
+              "reached_bottom": [
+                161,
+                216
+              ],
+              "passed": [
+                151,
+                216
+              ],
+              "fell_or_base_contact": [
+                4,
+                216
+              ]
+            },
+            "8": {
+              "reached_platform": [
+                33,
+                36
+              ],
+              "cleared_first_drop": [
+                31,
+                36
+              ],
+              "reached_bottom": [
+                1,
+                36
+              ],
+              "passed": [
+                1,
+                36
+              ],
+              "fell_or_base_contact": [
+                30,
+                36
+              ]
+            },
+            "12": {
+              "reached_platform": [
+                33,
+                36
+              ],
+              "cleared_first_drop": [
+                2,
+                36
+              ],
+              "reached_bottom": [
+                0,
+                36
+              ],
+              "passed": [
+                0,
+                36
+              ],
+              "fell_or_base_contact": [
+                34,
+                36
+              ]
+            },
+            "15": {
+              "reached_platform": [
+                33,
+                36
+              ],
+              "cleared_first_drop": [
+                1,
+                36
+              ],
+              "reached_bottom": [
+                0,
+                36
+              ],
+              "passed": [
+                0,
+                36
+              ],
+              "fell_or_base_contact": [
+                36,
+                36
+              ]
+            },
+            "18": {
+              "reached_platform": [
+                29,
+                36
+              ],
+              "cleared_first_drop": [
+                0,
+                36
+              ],
+              "reached_bottom": [
+                0,
+                36
+              ],
+              "passed": [
+                0,
+                36
+              ],
+              "fell_or_base_contact": [
+                35,
+                36
+              ]
+            }
+          },
+          "top": {
+            "all": {
+              "cleared_first_drop": [
+                125,
+                180
+              ],
+              "reached_bottom": [
+                85,
+                180
+              ],
+              "passed": [
+                83,
+                180
+              ],
+              "fell_or_base_contact": [
+                70,
+                180
+              ]
+            },
+            "4": {
+              "cleared_first_drop": [
+                103,
+                108
+              ],
+              "reached_bottom": [
+                84,
+                108
+              ],
+              "passed": [
+                82,
+                108
+              ],
+              "fell_or_base_contact": [
+                0,
+                108
+              ]
+            },
+            "8": {
+              "cleared_first_drop": [
+                17,
+                18
+              ],
+              "reached_bottom": [
+                1,
+                18
+              ],
+              "passed": [
+                1,
+                18
+              ],
+              "fell_or_base_contact": [
+                16,
+                18
+              ]
+            },
+            "12": {
+              "cleared_first_drop": [
+                4,
+                18
+              ],
+              "reached_bottom": [
+                0,
+                18
+              ],
+              "passed": [
+                0,
+                18
+              ],
+              "fell_or_base_contact": [
+                18,
+                18
+              ]
+            },
+            "15": {
+              "cleared_first_drop": [
+                0,
+                18
+              ],
+              "reached_bottom": [
+                0,
+                18
+              ],
+              "passed": [
+                0,
+                18
+              ],
+              "fell_or_base_contact": [
+                18,
+                18
+              ]
+            },
+            "18": {
+              "cleared_first_drop": [
+                1,
+                18
+              ],
+              "reached_bottom": [
+                0,
+                18
+              ],
+              "passed": [
+                0,
+                18
+              ],
+              "fell_or_base_contact": [
+                18,
+                18
+              ]
+            }
+          },
+          "flat": {
+            "fell_or_base_contact": [
+              0,
+              360
+            ],
+            "full_measurement": [
+              347,
+              360
+            ]
+          }
+        },
+        "by_seed": {
+          "8042": {
+            "course": {
+              "all": {
+                "reached_platform": [
+                  162,
+                  180
+                ],
+                "cleared_first_drop": [
+                  110,
+                  180
+                ],
+                "reached_bottom": [
+                  76,
+                  180
+                ],
+                "passed": [
+                  71,
+                  180
+                ],
+                "fell_or_base_contact": [
+                  69,
+                  180
+                ]
+              },
+              "4": {
+                "reached_platform": [
+                  99,
+                  108
+                ],
+                "cleared_first_drop": [
+                  94,
+                  108
+                ],
+                "reached_bottom": [
+                  76,
+                  108
+                ],
+                "passed": [
+                  71,
+                  108
+                ],
+                "fell_or_base_contact": [
+                  2,
+                  108
+                ]
+              },
+              "8": {
+                "reached_platform": [
+                  17,
+                  18
+                ],
+                "cleared_first_drop": [
+                  15,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  15,
+                  18
+                ]
+              },
+              "12": {
+                "reached_platform": [
+                  16,
+                  18
+                ],
+                "cleared_first_drop": [
+                  0,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  17,
+                  18
+                ]
+              },
+              "15": {
+                "reached_platform": [
+                  16,
+                  18
+                ],
+                "cleared_first_drop": [
+                  1,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  18,
+                  18
+                ]
+              },
+              "18": {
+                "reached_platform": [
+                  14,
+                  18
+                ],
+                "cleared_first_drop": [
+                  0,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  17,
+                  18
+                ]
+              }
+            },
+            "top": {
+              "all": {
+                "cleared_first_drop": [
+                  61,
+                  90
+                ],
+                "reached_bottom": [
+                  40,
+                  90
+                ],
+                "passed": [
+                  39,
+                  90
+                ],
+                "fell_or_base_contact": [
+                  36,
+                  90
+                ]
+              },
+              "4": {
+                "cleared_first_drop": [
+                  50,
+                  54
+                ],
+                "reached_bottom": [
+                  40,
+                  54
+                ],
+                "passed": [
+                  39,
+                  54
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  54
+                ]
+              },
+              "8": {
+                "cleared_first_drop": [
+                  9,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  9,
+                  9
+                ]
+              },
+              "12": {
+                "cleared_first_drop": [
+                  2,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  9,
+                  9
+                ]
+              },
+              "15": {
+                "cleared_first_drop": [
+                  0,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  9,
+                  9
+                ]
+              },
+              "18": {
+                "cleared_first_drop": [
+                  0,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  9,
+                  9
+                ]
+              }
+            },
+            "flat": {
+              "fell_or_base_contact": [
+                0,
+                180
+              ],
+              "full_measurement": [
+                173,
+                180
+              ]
+            }
+          },
+          "9067": {
+            "course": {
+              "all": {
+                "reached_platform": [
+                  166,
+                  180
+                ],
+                "cleared_first_drop": [
+                  119,
+                  180
+                ],
+                "reached_bottom": [
+                  86,
+                  180
+                ],
+                "passed": [
+                  81,
+                  180
+                ],
+                "fell_or_base_contact": [
+                  70,
+                  180
+                ]
+              },
+              "4": {
+                "reached_platform": [
+                  101,
+                  108
+                ],
+                "cleared_first_drop": [
+                  101,
+                  108
+                ],
+                "reached_bottom": [
+                  85,
+                  108
+                ],
+                "passed": [
+                  80,
+                  108
+                ],
+                "fell_or_base_contact": [
+                  2,
+                  108
+                ]
+              },
+              "8": {
+                "reached_platform": [
+                  16,
+                  18
+                ],
+                "cleared_first_drop": [
+                  16,
+                  18
+                ],
+                "reached_bottom": [
+                  1,
+                  18
+                ],
+                "passed": [
+                  1,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  15,
+                  18
+                ]
+              },
+              "12": {
+                "reached_platform": [
+                  17,
+                  18
+                ],
+                "cleared_first_drop": [
+                  2,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  17,
+                  18
+                ]
+              },
+              "15": {
+                "reached_platform": [
+                  17,
+                  18
+                ],
+                "cleared_first_drop": [
+                  0,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  18,
+                  18
+                ]
+              },
+              "18": {
+                "reached_platform": [
+                  15,
+                  18
+                ],
+                "cleared_first_drop": [
+                  0,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  18,
+                  18
+                ]
+              }
+            },
+            "top": {
+              "all": {
+                "cleared_first_drop": [
+                  64,
+                  90
+                ],
+                "reached_bottom": [
+                  45,
+                  90
+                ],
+                "passed": [
+                  44,
+                  90
+                ],
+                "fell_or_base_contact": [
+                  34,
+                  90
+                ]
+              },
+              "4": {
+                "cleared_first_drop": [
+                  53,
+                  54
+                ],
+                "reached_bottom": [
+                  44,
+                  54
+                ],
+                "passed": [
+                  43,
+                  54
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  54
+                ]
+              },
+              "8": {
+                "cleared_first_drop": [
+                  8,
+                  9
+                ],
+                "reached_bottom": [
+                  1,
+                  9
+                ],
+                "passed": [
+                  1,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  7,
+                  9
+                ]
+              },
+              "12": {
+                "cleared_first_drop": [
+                  2,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  9,
+                  9
+                ]
+              },
+              "15": {
+                "cleared_first_drop": [
+                  0,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  9,
+                  9
+                ]
+              },
+              "18": {
+                "cleared_first_drop": [
+                  1,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  9,
+                  9
+                ]
+              }
+            },
+            "flat": {
+              "fell_or_base_contact": [
+                0,
+                180
+              ],
+              "full_measurement": [
+                174,
+                180
+              ]
+            }
+          }
+        },
+        "flat_paired_full_cases": {
+          "flat_height_std_m": {
+            "mean": 0.006595811621583671,
+            "measured": 341
+          },
+          "flat_vz_rms_m_s": {
+            "mean": 0.09952015746548729,
+            "measured": 341
+          },
+          "flat_roll_pitch_rate_rms_rad_s": {
+            "mean": 0.2952731296725986,
+            "measured": 341
+          },
+          "flat_vx_mae_m_s": {
+            "mean": 0.04555459220585061,
+            "measured": 341
+          },
+          "flat_stance_slip_m_s": {
+            "mean": 0.0975808864814445,
+            "measured": 341
+          },
+          "diagonal_landing_median_s": {
+            "mean": 0.02214076246334311,
+            "measured": 341
+          },
+          "diagonal_landing_matched_fraction": {
+            "mean": 0.9474958246715794,
+            "measured": 341
+          },
+          "alternating_gap_cv": {
+            "mean": 0.13630818253436264,
+            "measured": 341
+          }
+        }
+      },
+      {
+        "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stair_course/2026-12-01_21-14-20_course11000_flat_KI428g/model_11500.pt",
+        "sha256": "96e8c94e0c00b45e7eda2fc4d8e930e1dcf894b8921f5420a4548218f8a8da8d",
+        "iteration": 11500,
+        "all_seeds": {
+          "course": {
+            "all": {
+              "reached_platform": [
+                283,
+                360
+              ],
+              "cleared_first_drop": [
+                281,
+                360
+              ],
+              "reached_bottom": [
+                254,
+                360
+              ],
+              "passed": [
+                254,
+                360
+              ],
+              "fell_or_base_contact": [
+                83,
+                360
+              ]
+            },
+            "4": {
+              "reached_platform": [
+                214,
+                216
+              ],
+              "cleared_first_drop": [
+                214,
+                216
+              ],
+              "reached_bottom": [
+                212,
+                216
+              ],
+              "passed": [
+                212,
+                216
+              ],
+              "fell_or_base_contact": [
+                0,
+                216
+              ]
+            },
+            "8": {
+              "reached_platform": [
+                35,
+                36
+              ],
+              "cleared_first_drop": [
+                35,
+                36
+              ],
+              "reached_bottom": [
+                35,
+                36
+              ],
+              "passed": [
+                35,
+                36
+              ],
+              "fell_or_base_contact": [
+                1,
+                36
+              ]
+            },
+            "12": {
+              "reached_platform": [
+                28,
+                36
+              ],
+              "cleared_first_drop": [
+                28,
+                36
+              ],
+              "reached_bottom": [
+                7,
+                36
+              ],
+              "passed": [
+                7,
+                36
+              ],
+              "fell_or_base_contact": [
+                14,
+                36
+              ]
+            },
+            "15": {
+              "reached_platform": [
+                6,
+                36
+              ],
+              "cleared_first_drop": [
+                4,
+                36
+              ],
+              "reached_bottom": [
+                0,
+                36
+              ],
+              "passed": [
+                0,
+                36
+              ],
+              "fell_or_base_contact": [
+                35,
+                36
+              ]
+            },
+            "18": {
+              "reached_platform": [
+                0,
+                36
+              ],
+              "cleared_first_drop": [
+                0,
+                36
+              ],
+              "reached_bottom": [
+                0,
+                36
+              ],
+              "passed": [
+                0,
+                36
+              ],
+              "fell_or_base_contact": [
+                33,
+                36
+              ]
+            }
+          },
+          "top": {
+            "all": {
+              "cleared_first_drop": [
+                167,
+                180
+              ],
+              "reached_bottom": [
+                136,
+                180
+              ],
+              "passed": [
+                136,
+                180
+              ],
+              "fell_or_base_contact": [
+                33,
+                180
+              ]
+            },
+            "4": {
+              "cleared_first_drop": [
+                108,
+                108
+              ],
+              "reached_bottom": [
+                108,
+                108
+              ],
+              "passed": [
+                108,
+                108
+              ],
+              "fell_or_base_contact": [
+                0,
+                108
+              ]
+            },
+            "8": {
+              "cleared_first_drop": [
+                18,
+                18
+              ],
+              "reached_bottom": [
+                18,
+                18
+              ],
+              "passed": [
+                18,
+                18
+              ],
+              "fell_or_base_contact": [
+                0,
+                18
+              ]
+            },
+            "12": {
+              "cleared_first_drop": [
+                17,
+                18
+              ],
+              "reached_bottom": [
+                9,
+                18
+              ],
+              "passed": [
+                9,
+                18
+              ],
+              "fell_or_base_contact": [
+                3,
+                18
+              ]
+            },
+            "15": {
+              "cleared_first_drop": [
+                15,
+                18
+              ],
+              "reached_bottom": [
+                1,
+                18
+              ],
+              "passed": [
+                1,
+                18
+              ],
+              "fell_or_base_contact": [
+                14,
+                18
+              ]
+            },
+            "18": {
+              "cleared_first_drop": [
+                9,
+                18
+              ],
+              "reached_bottom": [
+                0,
+                18
+              ],
+              "passed": [
+                0,
+                18
+              ],
+              "fell_or_base_contact": [
+                16,
+                18
+              ]
+            }
+          },
+          "flat": {
+            "fell_or_base_contact": [
+              1,
+              360
+            ],
+            "full_measurement": [
+              342,
+              360
+            ]
+          }
+        },
+        "by_seed": {
+          "8042": {
+            "course": {
+              "all": {
+                "reached_platform": [
+                  143,
+                  180
+                ],
+                "cleared_first_drop": [
+                  142,
+                  180
+                ],
+                "reached_bottom": [
+                  127,
+                  180
+                ],
+                "passed": [
+                  127,
+                  180
+                ],
+                "fell_or_base_contact": [
+                  36,
+                  180
+                ]
+              },
+              "4": {
+                "reached_platform": [
+                  108,
+                  108
+                ],
+                "cleared_first_drop": [
+                  108,
+                  108
+                ],
+                "reached_bottom": [
+                  106,
+                  108
+                ],
+                "passed": [
+                  106,
+                  108
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  108
+                ]
+              },
+              "8": {
+                "reached_platform": [
+                  17,
+                  18
+                ],
+                "cleared_first_drop": [
+                  17,
+                  18
+                ],
+                "reached_bottom": [
+                  17,
+                  18
+                ],
+                "passed": [
+                  17,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  18
+                ]
+              },
+              "12": {
+                "reached_platform": [
+                  15,
+                  18
+                ],
+                "cleared_first_drop": [
+                  15,
+                  18
+                ],
+                "reached_bottom": [
+                  4,
+                  18
+                ],
+                "passed": [
+                  4,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  3,
+                  18
+                ]
+              },
+              "15": {
+                "reached_platform": [
+                  3,
+                  18
+                ],
+                "cleared_first_drop": [
+                  2,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  17,
+                  18
+                ]
+              },
+              "18": {
+                "reached_platform": [
+                  0,
+                  18
+                ],
+                "cleared_first_drop": [
+                  0,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  15,
+                  18
+                ]
+              }
+            },
+            "top": {
+              "all": {
+                "cleared_first_drop": [
+                  82,
+                  90
+                ],
+                "reached_bottom": [
+                  68,
+                  90
+                ],
+                "passed": [
+                  68,
+                  90
+                ],
+                "fell_or_base_contact": [
+                  17,
+                  90
+                ]
+              },
+              "4": {
+                "cleared_first_drop": [
+                  54,
+                  54
+                ],
+                "reached_bottom": [
+                  54,
+                  54
+                ],
+                "passed": [
+                  54,
+                  54
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  54
+                ]
+              },
+              "8": {
+                "cleared_first_drop": [
+                  9,
+                  9
+                ],
+                "reached_bottom": [
+                  9,
+                  9
+                ],
+                "passed": [
+                  9,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  9
+                ]
+              },
+              "12": {
+                "cleared_first_drop": [
+                  8,
+                  9
+                ],
+                "reached_bottom": [
+                  4,
+                  9
+                ],
+                "passed": [
+                  4,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  2,
+                  9
+                ]
+              },
+              "15": {
+                "cleared_first_drop": [
+                  6,
+                  9
+                ],
+                "reached_bottom": [
+                  1,
+                  9
+                ],
+                "passed": [
+                  1,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  7,
+                  9
+                ]
+              },
+              "18": {
+                "cleared_first_drop": [
+                  5,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  8,
+                  9
+                ]
+              }
+            },
+            "flat": {
+              "fell_or_base_contact": [
+                1,
+                180
+              ],
+              "full_measurement": [
+                171,
+                180
+              ]
+            }
+          },
+          "9067": {
+            "course": {
+              "all": {
+                "reached_platform": [
+                  140,
+                  180
+                ],
+                "cleared_first_drop": [
+                  139,
+                  180
+                ],
+                "reached_bottom": [
+                  127,
+                  180
+                ],
+                "passed": [
+                  127,
+                  180
+                ],
+                "fell_or_base_contact": [
+                  47,
+                  180
+                ]
+              },
+              "4": {
+                "reached_platform": [
+                  106,
+                  108
+                ],
+                "cleared_first_drop": [
+                  106,
+                  108
+                ],
+                "reached_bottom": [
+                  106,
+                  108
+                ],
+                "passed": [
+                  106,
+                  108
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  108
+                ]
+              },
+              "8": {
+                "reached_platform": [
+                  18,
+                  18
+                ],
+                "cleared_first_drop": [
+                  18,
+                  18
+                ],
+                "reached_bottom": [
+                  18,
+                  18
+                ],
+                "passed": [
+                  18,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  18
+                ]
+              },
+              "12": {
+                "reached_platform": [
+                  13,
+                  18
+                ],
+                "cleared_first_drop": [
+                  13,
+                  18
+                ],
+                "reached_bottom": [
+                  3,
+                  18
+                ],
+                "passed": [
+                  3,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  11,
+                  18
+                ]
+              },
+              "15": {
+                "reached_platform": [
+                  3,
+                  18
+                ],
+                "cleared_first_drop": [
+                  2,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  18,
+                  18
+                ]
+              },
+              "18": {
+                "reached_platform": [
+                  0,
+                  18
+                ],
+                "cleared_first_drop": [
+                  0,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  18,
+                  18
+                ]
+              }
+            },
+            "top": {
+              "all": {
+                "cleared_first_drop": [
+                  85,
+                  90
+                ],
+                "reached_bottom": [
+                  68,
+                  90
+                ],
+                "passed": [
+                  68,
+                  90
+                ],
+                "fell_or_base_contact": [
+                  16,
+                  90
+                ]
+              },
+              "4": {
+                "cleared_first_drop": [
+                  54,
+                  54
+                ],
+                "reached_bottom": [
+                  54,
+                  54
+                ],
+                "passed": [
+                  54,
+                  54
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  54
+                ]
+              },
+              "8": {
+                "cleared_first_drop": [
+                  9,
+                  9
+                ],
+                "reached_bottom": [
+                  9,
+                  9
+                ],
+                "passed": [
+                  9,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  9
+                ]
+              },
+              "12": {
+                "cleared_first_drop": [
+                  9,
+                  9
+                ],
+                "reached_bottom": [
+                  5,
+                  9
+                ],
+                "passed": [
+                  5,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  9
+                ]
+              },
+              "15": {
+                "cleared_first_drop": [
+                  9,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  7,
+                  9
+                ]
+              },
+              "18": {
+                "cleared_first_drop": [
+                  4,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  8,
+                  9
+                ]
+              }
+            },
+            "flat": {
+              "fell_or_base_contact": [
+                0,
+                180
+              ],
+              "full_measurement": [
+                171,
+                180
+              ]
+            }
+          }
+        },
+        "flat_paired_full_cases": {
+          "flat_height_std_m": {
+            "mean": 0.0063748896877142075,
+            "measured": 341
+          },
+          "flat_vz_rms_m_s": {
+            "mean": 0.0955886570217847,
+            "measured": 341
+          },
+          "flat_roll_pitch_rate_rms_rad_s": {
+            "mean": 0.2615292729083394,
+            "measured": 341
+          },
+          "flat_vx_mae_m_s": {
+            "mean": 0.05511287313577367,
+            "measured": 341
+          },
+          "flat_stance_slip_m_s": {
+            "mean": 0.0962277541368588,
+            "measured": 341
+          },
+          "diagonal_landing_median_s": {
+            "mean": 0.01624633431085044,
+            "measured": 341
+          },
+          "diagonal_landing_matched_fraction": {
+            "mean": 0.9534871586312508,
+            "measured": 341
+          },
+          "alternating_gap_cv": {
+            "mean": 0.12909020970206211,
+            "measured": 341
+          }
+        }
+      },
+      {
+        "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stair_course/2026-12-01_21-14-20_course11000_flat_KI428g/model_11999.pt",
+        "sha256": "e51af4ba491eb883d7e6509dba36bf2f12dec9dc4e8f23991172c983955356cb",
+        "iteration": 11999,
+        "all_seeds": {
+          "course": {
+            "all": {
+              "reached_platform": [
+                310,
+                360
+              ],
+              "cleared_first_drop": [
+                299,
+                360
+              ],
+              "reached_bottom": [
+                285,
+                360
+              ],
+              "passed": [
+                285,
+                360
+              ],
+              "fell_or_base_contact": [
+                42,
+                360
+              ]
+            },
+            "4": {
+              "reached_platform": [
+                212,
+                216
+              ],
+              "cleared_first_drop": [
+                212,
+                216
+              ],
+              "reached_bottom": [
+                212,
+                216
+              ],
+              "passed": [
+                212,
+                216
+              ],
+              "fell_or_base_contact": [
+                2,
+                216
+              ]
+            },
+            "8": {
+              "reached_platform": [
+                35,
+                36
+              ],
+              "cleared_first_drop": [
+                35,
+                36
+              ],
+              "reached_bottom": [
+                35,
+                36
+              ],
+              "passed": [
+                35,
+                36
+              ],
+              "fell_or_base_contact": [
+                1,
+                36
+              ]
+            },
+            "12": {
+              "reached_platform": [
+                33,
+                36
+              ],
+              "cleared_first_drop": [
+                33,
+                36
+              ],
+              "reached_bottom": [
+                26,
+                36
+              ],
+              "passed": [
+                26,
+                36
+              ],
+              "fell_or_base_contact": [
+                3,
+                36
+              ]
+            },
+            "15": {
+              "reached_platform": [
+                21,
+                36
+              ],
+              "cleared_first_drop": [
+                15,
+                36
+              ],
+              "reached_bottom": [
+                11,
+                36
+              ],
+              "passed": [
+                11,
+                36
+              ],
+              "fell_or_base_contact": [
+                14,
+                36
+              ]
+            },
+            "18": {
+              "reached_platform": [
+                9,
+                36
+              ],
+              "cleared_first_drop": [
+                4,
+                36
+              ],
+              "reached_bottom": [
+                1,
+                36
+              ],
+              "passed": [
+                1,
+                36
+              ],
+              "fell_or_base_contact": [
+                22,
+                36
+              ]
+            }
+          },
+          "top": {
+            "all": {
+              "cleared_first_drop": [
+                157,
+                180
+              ],
+              "reached_bottom": [
+                143,
+                180
+              ],
+              "passed": [
+                143,
+                180
+              ],
+              "fell_or_base_contact": [
+                4,
+                180
+              ]
+            },
+            "4": {
+              "cleared_first_drop": [
+                108,
+                108
+              ],
+              "reached_bottom": [
+                108,
+                108
+              ],
+              "passed": [
+                108,
+                108
+              ],
+              "fell_or_base_contact": [
+                0,
+                108
+              ]
+            },
+            "8": {
+              "cleared_first_drop": [
+                18,
+                18
+              ],
+              "reached_bottom": [
+                18,
+                18
+              ],
+              "passed": [
+                18,
+                18
+              ],
+              "fell_or_base_contact": [
+                0,
+                18
+              ]
+            },
+            "12": {
+              "cleared_first_drop": [
+                15,
+                18
+              ],
+              "reached_bottom": [
+                12,
+                18
+              ],
+              "passed": [
+                12,
+                18
+              ],
+              "fell_or_base_contact": [
+                0,
+                18
+              ]
+            },
+            "15": {
+              "cleared_first_drop": [
+                12,
+                18
+              ],
+              "reached_bottom": [
+                5,
+                18
+              ],
+              "passed": [
+                5,
+                18
+              ],
+              "fell_or_base_contact": [
+                3,
+                18
+              ]
+            },
+            "18": {
+              "cleared_first_drop": [
+                4,
+                18
+              ],
+              "reached_bottom": [
+                0,
+                18
+              ],
+              "passed": [
+                0,
+                18
+              ],
+              "fell_or_base_contact": [
+                1,
+                18
+              ]
+            }
+          },
+          "flat": {
+            "fell_or_base_contact": [
+              0,
+              360
+            ],
+            "full_measurement": [
+              342,
+              360
+            ]
+          }
+        },
+        "by_seed": {
+          "8042": {
+            "course": {
+              "all": {
+                "reached_platform": [
+                  154,
+                  180
+                ],
+                "cleared_first_drop": [
+                  151,
+                  180
+                ],
+                "reached_bottom": [
+                  141,
+                  180
+                ],
+                "passed": [
+                  141,
+                  180
+                ],
+                "fell_or_base_contact": [
+                  24,
+                  180
+                ]
+              },
+              "4": {
+                "reached_platform": [
+                  107,
+                  108
+                ],
+                "cleared_first_drop": [
+                  107,
+                  108
+                ],
+                "reached_bottom": [
+                  107,
+                  108
+                ],
+                "passed": [
+                  107,
+                  108
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  108
+                ]
+              },
+              "8": {
+                "reached_platform": [
+                  18,
+                  18
+                ],
+                "cleared_first_drop": [
+                  18,
+                  18
+                ],
+                "reached_bottom": [
+                  18,
+                  18
+                ],
+                "passed": [
+                  18,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  18
+                ]
+              },
+              "12": {
+                "reached_platform": [
+                  17,
+                  18
+                ],
+                "cleared_first_drop": [
+                  17,
+                  18
+                ],
+                "reached_bottom": [
+                  11,
+                  18
+                ],
+                "passed": [
+                  11,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  18
+                ]
+              },
+              "15": {
+                "reached_platform": [
+                  9,
+                  18
+                ],
+                "cleared_first_drop": [
+                  7,
+                  18
+                ],
+                "reached_bottom": [
+                  5,
+                  18
+                ],
+                "passed": [
+                  5,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  10,
+                  18
+                ]
+              },
+              "18": {
+                "reached_platform": [
+                  3,
+                  18
+                ],
+                "cleared_first_drop": [
+                  2,
+                  18
+                ],
+                "reached_bottom": [
+                  0,
+                  18
+                ],
+                "passed": [
+                  0,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  12,
+                  18
+                ]
+              }
+            },
+            "top": {
+              "all": {
+                "cleared_first_drop": [
+                  76,
+                  90
+                ],
+                "reached_bottom": [
+                  72,
+                  90
+                ],
+                "passed": [
+                  72,
+                  90
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  90
+                ]
+              },
+              "4": {
+                "cleared_first_drop": [
+                  54,
+                  54
+                ],
+                "reached_bottom": [
+                  54,
+                  54
+                ],
+                "passed": [
+                  54,
+                  54
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  54
+                ]
+              },
+              "8": {
+                "cleared_first_drop": [
+                  9,
+                  9
+                ],
+                "reached_bottom": [
+                  9,
+                  9
+                ],
+                "passed": [
+                  9,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  9
+                ]
+              },
+              "12": {
+                "cleared_first_drop": [
+                  8,
+                  9
+                ],
+                "reached_bottom": [
+                  6,
+                  9
+                ],
+                "passed": [
+                  6,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  9
+                ]
+              },
+              "15": {
+                "cleared_first_drop": [
+                  5,
+                  9
+                ],
+                "reached_bottom": [
+                  3,
+                  9
+                ],
+                "passed": [
+                  3,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  9
+                ]
+              },
+              "18": {
+                "cleared_first_drop": [
+                  0,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  9
+                ]
+              }
+            },
+            "flat": {
+              "fell_or_base_contact": [
+                0,
+                180
+              ],
+              "full_measurement": [
+                171,
+                180
+              ]
+            }
+          },
+          "9067": {
+            "course": {
+              "all": {
+                "reached_platform": [
+                  156,
+                  180
+                ],
+                "cleared_first_drop": [
+                  148,
+                  180
+                ],
+                "reached_bottom": [
+                  144,
+                  180
+                ],
+                "passed": [
+                  144,
+                  180
+                ],
+                "fell_or_base_contact": [
+                  18,
+                  180
+                ]
+              },
+              "4": {
+                "reached_platform": [
+                  105,
+                  108
+                ],
+                "cleared_first_drop": [
+                  105,
+                  108
+                ],
+                "reached_bottom": [
+                  105,
+                  108
+                ],
+                "passed": [
+                  105,
+                  108
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  108
+                ]
+              },
+              "8": {
+                "reached_platform": [
+                  17,
+                  18
+                ],
+                "cleared_first_drop": [
+                  17,
+                  18
+                ],
+                "reached_bottom": [
+                  17,
+                  18
+                ],
+                "passed": [
+                  17,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  18
+                ]
+              },
+              "12": {
+                "reached_platform": [
+                  16,
+                  18
+                ],
+                "cleared_first_drop": [
+                  16,
+                  18
+                ],
+                "reached_bottom": [
+                  15,
+                  18
+                ],
+                "passed": [
+                  15,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  2,
+                  18
+                ]
+              },
+              "15": {
+                "reached_platform": [
+                  12,
+                  18
+                ],
+                "cleared_first_drop": [
+                  8,
+                  18
+                ],
+                "reached_bottom": [
+                  6,
+                  18
+                ],
+                "passed": [
+                  6,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  4,
+                  18
+                ]
+              },
+              "18": {
+                "reached_platform": [
+                  6,
+                  18
+                ],
+                "cleared_first_drop": [
+                  2,
+                  18
+                ],
+                "reached_bottom": [
+                  1,
+                  18
+                ],
+                "passed": [
+                  1,
+                  18
+                ],
+                "fell_or_base_contact": [
+                  10,
+                  18
+                ]
+              }
+            },
+            "top": {
+              "all": {
+                "cleared_first_drop": [
+                  81,
+                  90
+                ],
+                "reached_bottom": [
+                  71,
+                  90
+                ],
+                "passed": [
+                  71,
+                  90
+                ],
+                "fell_or_base_contact": [
+                  3,
+                  90
+                ]
+              },
+              "4": {
+                "cleared_first_drop": [
+                  54,
+                  54
+                ],
+                "reached_bottom": [
+                  54,
+                  54
+                ],
+                "passed": [
+                  54,
+                  54
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  54
+                ]
+              },
+              "8": {
+                "cleared_first_drop": [
+                  9,
+                  9
+                ],
+                "reached_bottom": [
+                  9,
+                  9
+                ],
+                "passed": [
+                  9,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  9
+                ]
+              },
+              "12": {
+                "cleared_first_drop": [
+                  7,
+                  9
+                ],
+                "reached_bottom": [
+                  6,
+                  9
+                ],
+                "passed": [
+                  6,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  0,
+                  9
+                ]
+              },
+              "15": {
+                "cleared_first_drop": [
+                  7,
+                  9
+                ],
+                "reached_bottom": [
+                  2,
+                  9
+                ],
+                "passed": [
+                  2,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  2,
+                  9
+                ]
+              },
+              "18": {
+                "cleared_first_drop": [
+                  4,
+                  9
+                ],
+                "reached_bottom": [
+                  0,
+                  9
+                ],
+                "passed": [
+                  0,
+                  9
+                ],
+                "fell_or_base_contact": [
+                  1,
+                  9
+                ]
+              }
+            },
+            "flat": {
+              "fell_or_base_contact": [
+                0,
+                180
+              ],
+              "full_measurement": [
+                171,
+                180
+              ]
+            }
+          }
+        },
+        "flat_paired_full_cases": {
+          "flat_height_std_m": {
+            "mean": 0.0064905931458936845,
+            "measured": 341
+          },
+          "flat_vz_rms_m_s": {
+            "mean": 0.10275774059101633,
+            "measured": 341
+          },
+          "flat_roll_pitch_rate_rms_rad_s": {
+            "mean": 0.23954629614031558,
+            "measured": 341
+          },
+          "flat_vx_mae_m_s": {
+            "mean": 0.04134840395334354,
+            "measured": 341
+          },
+          "flat_stance_slip_m_s": {
+            "mean": 0.09492468451562165,
+            "measured": 341
+          },
+          "diagonal_landing_median_s": {
+            "mean": 0.013049853372434018,
+            "measured": 341
+          },
+          "diagonal_landing_matched_fraction": {
+            "mean": 0.9580598937322636,
+            "measured": 341
+          },
+          "alternating_gap_cv": {
+            "mean": 0.14646113478171455,
+            "measured": 341
+          }
+        }
+      }
+    ],
+    "paired_flat_cases": 341,
+    "paired_vs_original": [
+      {
+        "course.all.reached_platform": {
+          "new_successes": 22,
+          "lost_successes": 67,
+          "cases": 360,
+          "change_pp": -12.5
+        },
+        "course.18.reached_platform": {
+          "new_successes": 0,
+          "lost_successes": 29,
+          "cases": 36,
+          "change_pp": -80.56
+        },
+        "course.all.passed": {
+          "new_successes": 103,
+          "lost_successes": 1,
+          "cases": 360,
+          "change_pp": 28.33
+        },
+        "course.18.passed": {
+          "new_successes": 0,
+          "lost_successes": 0,
+          "cases": 36,
+          "change_pp": 0.0
+        },
+        "top.all.passed": {
+          "new_successes": 53,
+          "lost_successes": 0,
+          "cases": 180,
+          "change_pp": 29.44
+        },
+        "top.18.passed": {
+          "new_successes": 0,
+          "lost_successes": 0,
+          "cases": 18,
+          "change_pp": 0.0
+        }
+      },
+      {
+        "course.all.reached_platform": {
+          "new_successes": 23,
+          "lost_successes": 41,
+          "cases": 360,
+          "change_pp": -5.0
+        },
+        "course.18.reached_platform": {
+          "new_successes": 1,
+          "lost_successes": 21,
+          "cases": 36,
+          "change_pp": -55.56
+        },
+        "course.all.passed": {
+          "new_successes": 135,
+          "lost_successes": 2,
+          "cases": 360,
+          "change_pp": 36.94
+        },
+        "course.18.passed": {
+          "new_successes": 1,
+          "lost_successes": 0,
+          "cases": 36,
+          "change_pp": 2.78
+        },
+        "top.all.passed": {
+          "new_successes": 60,
+          "lost_successes": 0,
+          "cases": 180,
+          "change_pp": 33.33
+        },
+        "top.18.passed": {
+          "new_successes": 0,
+          "lost_successes": 0,
+          "cases": 18,
+          "change_pp": 0.0
+        }
+      }
+    ]
+  },
+  "isolated_ascent": [
+    {
+      "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stairs_swing/2026-12-01_02-09-50_stairs_from8000_Er8v6e_swing/model_11000.pt",
+      "sha256": "6a19d85cb9b01b03003af617b318773f39ec3504f468ab9b260cf8f758b72044",
+      "iteration": 11000,
+      "seed": 8042,
+      "total_stair_success": [
+        167,
+        180
+      ],
+      "by_height": {
+        "4": {
+          "total": [
+            100,
+            108
+          ],
+          "by_speed": {
+            "0.25": [
+              29,
+              36
+            ],
+            "0.32": [
+              36,
+              36
+            ],
+            "0.4": [
+              35,
+              36
+            ]
+          }
+        },
+        "8": {
+          "total": [
+            15,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              5,
+              6
+            ],
+            "0.32": [
+              4,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        },
+        "12": {
+          "total": [
+            17,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              6,
+              6
+            ],
+            "0.32": [
+              5,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        },
+        "15": {
+          "total": [
+            18,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              6,
+              6
+            ],
+            "0.32": [
+              6,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        },
+        "18": {
+          "total": [
+            17,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              5,
+              6
+            ],
+            "0.32": [
+              6,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        }
+      },
+      "flat_falls": 0
+    },
+    {
+      "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stair_course/2026-12-01_21-14-20_course11000_flat_KI428g/model_11500.pt",
+      "sha256": "96e8c94e0c00b45e7eda2fc4d8e930e1dcf894b8921f5420a4548218f8a8da8d",
+      "iteration": 11500,
+      "seed": 8042,
+      "total_stair_success": [
+        142,
+        180
+      ],
+      "by_height": {
+        "4": {
+          "total": [
+            106,
+            108
+          ],
+          "by_speed": {
+            "0.25": [
+              34,
+              36
+            ],
+            "0.32": [
+              36,
+              36
+            ],
+            "0.4": [
+              36,
+              36
+            ]
+          }
+        },
+        "8": {
+          "total": [
+            18,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              6,
+              6
+            ],
+            "0.32": [
+              6,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        },
+        "12": {
+          "total": [
+            15,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              4,
+              6
+            ],
+            "0.32": [
+              5,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        },
+        "15": {
+          "total": [
+            3,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              1,
+              6
+            ],
+            "0.32": [
+              1,
+              6
+            ],
+            "0.4": [
+              1,
+              6
+            ]
+          }
+        },
+        "18": {
+          "total": [
+            0,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              0,
+              6
+            ],
+            "0.32": [
+              0,
+              6
+            ],
+            "0.4": [
+              0,
+              6
+            ]
+          }
+        }
+      },
+      "flat_falls": 0
+    },
+    {
+      "checkpoint": "/root/Desktop/imgo2/imgo2_rl/logs/rsl_rl/base_move_stair_course/2026-12-01_21-14-20_course11000_flat_KI428g/model_11999.pt",
+      "sha256": "e51af4ba491eb883d7e6509dba36bf2f12dec9dc4e8f23991172c983955356cb",
+      "iteration": 11999,
+      "seed": 8042,
+      "total_stair_success": [
+        148,
+        180
+      ],
+      "by_height": {
+        "4": {
+          "total": [
+            106,
+            108
+          ],
+          "by_speed": {
+            "0.25": [
+              35,
+              36
+            ],
+            "0.32": [
+              36,
+              36
+            ],
+            "0.4": [
+              35,
+              36
+            ]
+          }
+        },
+        "8": {
+          "total": [
+            18,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              6,
+              6
+            ],
+            "0.32": [
+              6,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        },
+        "12": {
+          "total": [
+            17,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              5,
+              6
+            ],
+            "0.32": [
+              6,
+              6
+            ],
+            "0.4": [
+              6,
+              6
+            ]
+          }
+        },
+        "15": {
+          "total": [
+            7,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              1,
+              6
+            ],
+            "0.32": [
+              4,
+              6
+            ],
+            "0.4": [
+              2,
+              6
+            ]
+          }
+        },
+        "18": {
+          "total": [
+            0,
+            18
+          ],
+          "by_speed": {
+            "0.25": [
+              0,
+              6
+            ],
+            "0.32": [
+              0,
+              6
+            ],
+            "0.4": [
+              0,
+              6
+            ]
+          }
+        }
+      },
+      "flat_falls": 0
+    }
+  ],
+  "training_windows": {
+    "Episode_Reward/stair_progress": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 0.0628240993389627
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 0.07230072359740734
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 0.07087949855625629
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 0.06827763690054417
+      }
+    ],
+    "Episode_Reward/stair_platform_success": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 0.007652050871402025
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 0.00769235179014504
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 0.007530070688575506
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 0.007195717464201152
+      }
+    ],
+    "Episode_Reward/stair_bottom_success": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 0.029253168012481182
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 0.030885048650205135
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 0.029768739610910415
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 0.02787151763215661
+      }
+    ],
+    "Episode_Reward/stair_swing_time": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 0.00032358764379750935
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 0.0004914982998161576
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 0.0007331944340839982
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 0.0009560119268717244
+      }
+    ],
+    "Episode_Reward/stair_foot_clearance": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 0.0008984735148878827
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 0.0017943537828978152
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 0.002623843544628471
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 0.0032187648145481943
+      }
+    ],
+    "Curriculum/terrain_levels/level": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 1.0319636417528018
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 2.930629255771637
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 4.571705622673035
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 5.530220160484314
+      }
+    ],
+    "Curriculum/terrain_levels/success_rate": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 0.5152186776250601
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 0.5686222548484803
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 0.5988893179893494
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 0.5720055859088897
+      }
+    ],
+    "Train/mean_reward": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 36.831214997380975
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 44.85378706359863
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 42.78206625366211
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 41.276094833374025
+      }
+    ],
+    "Train/mean_episode_length": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 250,
+        "mean": 1147.185786441803
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 250,
+        "mean": 1316.7705581054688
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 250,
+        "mean": 1300.6823198242187
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 250,
+        "mean": 1314.162443359375
+      }
+    ],
+    "Curriculum/terrain_levels/completed_episodes": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 192,
+        "mean": 1.8435329770048459
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 204,
+        "mean": 1.9584528932384415
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 206,
+        "mean": 1.952662792020631
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 203,
+        "mean": 1.9315339796648825
+      }
+    ],
+    "Curriculum/terrain_levels/left_platform_rate": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 192,
+        "mean": 0.9407564814124877
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 204,
+        "mean": 0.9742362277180541
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 206,
+        "mean": 0.9606237770284264
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 203,
+        "mean": 0.9344953900487553
+      }
+    ],
+    "Curriculum/terrain_levels/descent_success_rate": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 99,
+        "mean": 0.7509448000728481
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 129,
+        "mean": 0.7595150378323341
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 134,
+        "mean": 0.7943366859386216
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 131,
+        "mean": 0.762838643015796
+      }
+    ],
+    "Curriculum/terrain_levels/platform_reached_rate": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 150,
+        "mean": 0.9524773990859589
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 150,
+        "mean": 0.9841815805435181
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 158,
+        "mean": 0.9672109443175642
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 141,
+        "mean": 0.9311007679776943
+      }
+    ],
+    "Curriculum/terrain_levels/course_success_rate": [
+      {
+        "start": 11000,
+        "end": 11249,
+        "samples": 150,
+        "mean": 0.6129104339083036
+      },
+      {
+        "start": 11250,
+        "end": 11499,
+        "samples": 150,
+        "mean": 0.6569000627597174
+      },
+      {
+        "start": 11500,
+        "end": 11749,
+        "samples": 158,
+        "mean": 0.6768489131067372
+      },
+      {
+        "start": 11750,
+        "end": 11999,
+        "samples": 141,
+        "mean": 0.6487603916766795
+      }
+    ]
+  }
+}

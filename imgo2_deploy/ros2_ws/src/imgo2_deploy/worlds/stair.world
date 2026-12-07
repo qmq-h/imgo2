@@ -1,0 +1,3287 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.5">
+  <world name="default">
+    <physics type="ode">
+      <max_step_size>0.0005</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>2000</real_time_update_rate>
+      <gravity>0 0 -9.81</gravity>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>50</iters>
+          <sor>1.3</sor>
+        </solver>
+        <constraints>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>10.0</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+    </physics>
+    <scene>
+      <sky>
+        <clouds>
+          <speed>12</speed>
+        </clouds>
+      </sky>
+    </scene>
+    <include>
+      <uri>model://sun</uri>
+    </include>
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+    <gui>
+      <camera name="stairs_overview">
+        <pose>-12 -9 22 0 0.70 0.74</pose>
+      </camera>
+    </gui>
+    <model name="stairs_04cm">
+      <static>true</static>
+      <link name="terrain">
+        <collision name="up_01_collision">
+          <pose>2.17500000 0.00000000 0.02000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.04000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_01_visual">
+          <pose>2.17500000 0.00000000 0.02000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.04000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_11_collision">
+          <pose>11.52500000 0.00000000 0.02000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.04000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_11_visual">
+          <pose>11.52500000 0.00000000 0.02000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.04000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_02_collision">
+          <pose>2.52500000 0.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_02_visual">
+          <pose>2.52500000 0.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_10_collision">
+          <pose>11.17500000 0.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_10_visual">
+          <pose>11.17500000 0.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_03_collision">
+          <pose>2.87500000 0.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_03_visual">
+          <pose>2.87500000 0.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_09_collision">
+          <pose>10.82500000 0.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_09_visual">
+          <pose>10.82500000 0.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_04_collision">
+          <pose>3.22500000 0.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_04_visual">
+          <pose>3.22500000 0.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_08_collision">
+          <pose>10.47500000 0.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_08_visual">
+          <pose>10.47500000 0.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_05_collision">
+          <pose>3.57500000 0.00000000 0.10000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.20000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_05_visual">
+          <pose>3.57500000 0.00000000 0.10000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.20000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_07_collision">
+          <pose>10.12500000 0.00000000 0.10000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.20000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_07_visual">
+          <pose>10.12500000 0.00000000 0.10000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.20000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_06_collision">
+          <pose>3.92500000 0.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_06_visual">
+          <pose>3.92500000 0.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_06_collision">
+          <pose>9.77500000 0.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_06_visual">
+          <pose>9.77500000 0.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_07_collision">
+          <pose>4.27500000 0.00000000 0.14000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.28000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_07_visual">
+          <pose>4.27500000 0.00000000 0.14000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.28000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_05_collision">
+          <pose>9.42500000 0.00000000 0.14000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.28000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_05_visual">
+          <pose>9.42500000 0.00000000 0.14000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.28000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_08_collision">
+          <pose>4.62500000 0.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_08_visual">
+          <pose>4.62500000 0.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_04_collision">
+          <pose>9.07500000 0.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_04_visual">
+          <pose>9.07500000 0.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_09_collision">
+          <pose>4.97500000 0.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_09_visual">
+          <pose>4.97500000 0.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_03_collision">
+          <pose>8.72500000 0.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_03_visual">
+          <pose>8.72500000 0.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_10_collision">
+          <pose>5.32500000 0.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_10_visual">
+          <pose>5.32500000 0.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_02_collision">
+          <pose>8.37500000 0.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_02_visual">
+          <pose>8.37500000 0.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_11_collision">
+          <pose>5.67500000 0.00000000 0.22000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.44000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_11_visual">
+          <pose>5.67500000 0.00000000 0.22000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.44000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_01_collision">
+          <pose>8.02500000 0.00000000 0.22000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.44000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_01_visual">
+          <pose>8.02500000 0.00000000 0.22000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.44000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+        <collision name="platform_collision">
+          <pose>6.85000000 0.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="platform_visual">
+          <pose>6.85000000 0.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.68 0.43 1</ambient>
+            <diffuse>0.28 0.68 0.43 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stairs_08cm">
+      <static>true</static>
+      <link name="terrain">
+        <collision name="up_01_collision">
+          <pose>2.17500000 4.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_01_visual">
+          <pose>2.17500000 4.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_11_collision">
+          <pose>11.52500000 4.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_11_visual">
+          <pose>11.52500000 4.00000000 0.04000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_02_collision">
+          <pose>2.52500000 4.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_02_visual">
+          <pose>2.52500000 4.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_10_collision">
+          <pose>11.17500000 4.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_10_visual">
+          <pose>11.17500000 4.00000000 0.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.16000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_03_collision">
+          <pose>2.87500000 4.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_03_visual">
+          <pose>2.87500000 4.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_09_collision">
+          <pose>10.82500000 4.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_09_visual">
+          <pose>10.82500000 4.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_04_collision">
+          <pose>3.22500000 4.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_04_visual">
+          <pose>3.22500000 4.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_08_collision">
+          <pose>10.47500000 4.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_08_visual">
+          <pose>10.47500000 4.00000000 0.16000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.32000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_05_collision">
+          <pose>3.57500000 4.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_05_visual">
+          <pose>3.57500000 4.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_07_collision">
+          <pose>10.12500000 4.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_07_visual">
+          <pose>10.12500000 4.00000000 0.20000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.40000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_06_collision">
+          <pose>3.92500000 4.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_06_visual">
+          <pose>3.92500000 4.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_06_collision">
+          <pose>9.77500000 4.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_06_visual">
+          <pose>9.77500000 4.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_07_collision">
+          <pose>4.27500000 4.00000000 0.28000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.56000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_07_visual">
+          <pose>4.27500000 4.00000000 0.28000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.56000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_05_collision">
+          <pose>9.42500000 4.00000000 0.28000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.56000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_05_visual">
+          <pose>9.42500000 4.00000000 0.28000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.56000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_08_collision">
+          <pose>4.62500000 4.00000000 0.32000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.64000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_08_visual">
+          <pose>4.62500000 4.00000000 0.32000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.64000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_04_collision">
+          <pose>9.07500000 4.00000000 0.32000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.64000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_04_visual">
+          <pose>9.07500000 4.00000000 0.32000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.64000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_09_collision">
+          <pose>4.97500000 4.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_09_visual">
+          <pose>4.97500000 4.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_03_collision">
+          <pose>8.72500000 4.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_03_visual">
+          <pose>8.72500000 4.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_10_collision">
+          <pose>5.32500000 4.00000000 0.40000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.80000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_10_visual">
+          <pose>5.32500000 4.00000000 0.40000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.80000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_02_collision">
+          <pose>8.37500000 4.00000000 0.40000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.80000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_02_visual">
+          <pose>8.37500000 4.00000000 0.40000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.80000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_11_collision">
+          <pose>5.67500000 4.00000000 0.44000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.88000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_11_visual">
+          <pose>5.67500000 4.00000000 0.44000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.88000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_01_collision">
+          <pose>8.02500000 4.00000000 0.44000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.88000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_01_visual">
+          <pose>8.02500000 4.00000000 0.44000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.88000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+        <collision name="platform_collision">
+          <pose>6.85000000 4.00000000 0.48000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 0.96000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="platform_visual">
+          <pose>6.85000000 4.00000000 0.48000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 0.96000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.28 0.54 0.8 1</ambient>
+            <diffuse>0.28 0.54 0.8 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stairs_12cm">
+      <static>true</static>
+      <link name="terrain">
+        <collision name="up_01_collision">
+          <pose>2.17500000 8.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_01_visual">
+          <pose>2.17500000 8.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_11_collision">
+          <pose>11.52500000 8.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_11_visual">
+          <pose>11.52500000 8.00000000 0.06000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.12000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_02_collision">
+          <pose>2.52500000 8.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_02_visual">
+          <pose>2.52500000 8.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_10_collision">
+          <pose>11.17500000 8.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_10_visual">
+          <pose>11.17500000 8.00000000 0.12000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.24000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_03_collision">
+          <pose>2.87500000 8.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_03_visual">
+          <pose>2.87500000 8.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_09_collision">
+          <pose>10.82500000 8.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_09_visual">
+          <pose>10.82500000 8.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_04_collision">
+          <pose>3.22500000 8.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_04_visual">
+          <pose>3.22500000 8.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_08_collision">
+          <pose>10.47500000 8.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_08_visual">
+          <pose>10.47500000 8.00000000 0.24000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.48000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_05_collision">
+          <pose>3.57500000 8.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_05_visual">
+          <pose>3.57500000 8.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_07_collision">
+          <pose>10.12500000 8.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_07_visual">
+          <pose>10.12500000 8.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_06_collision">
+          <pose>3.92500000 8.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_06_visual">
+          <pose>3.92500000 8.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_06_collision">
+          <pose>9.77500000 8.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_06_visual">
+          <pose>9.77500000 8.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_07_collision">
+          <pose>4.27500000 8.00000000 0.42000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.84000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_07_visual">
+          <pose>4.27500000 8.00000000 0.42000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.84000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_05_collision">
+          <pose>9.42500000 8.00000000 0.42000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.84000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_05_visual">
+          <pose>9.42500000 8.00000000 0.42000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.84000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_08_collision">
+          <pose>4.62500000 8.00000000 0.48000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.96000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_08_visual">
+          <pose>4.62500000 8.00000000 0.48000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.96000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_04_collision">
+          <pose>9.07500000 8.00000000 0.48000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.96000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_04_visual">
+          <pose>9.07500000 8.00000000 0.48000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.96000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_09_collision">
+          <pose>4.97500000 8.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_09_visual">
+          <pose>4.97500000 8.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_03_collision">
+          <pose>8.72500000 8.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_03_visual">
+          <pose>8.72500000 8.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_10_collision">
+          <pose>5.32500000 8.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_10_visual">
+          <pose>5.32500000 8.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_02_collision">
+          <pose>8.37500000 8.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_02_visual">
+          <pose>8.37500000 8.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_11_collision">
+          <pose>5.67500000 8.00000000 0.66000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.32000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_11_visual">
+          <pose>5.67500000 8.00000000 0.66000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.32000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_01_collision">
+          <pose>8.02500000 8.00000000 0.66000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.32000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_01_visual">
+          <pose>8.02500000 8.00000000 0.66000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.32000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+        <collision name="platform_collision">
+          <pose>6.85000000 8.00000000 0.72000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 1.44000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="platform_visual">
+          <pose>6.85000000 8.00000000 0.72000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 1.44000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.86 0.66 0.22 1</ambient>
+            <diffuse>0.86 0.66 0.22 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stairs_15cm">
+      <static>true</static>
+      <link name="terrain">
+        <collision name="up_01_collision">
+          <pose>2.17500000 12.00000000 0.07500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.15000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_01_visual">
+          <pose>2.17500000 12.00000000 0.07500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.15000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_11_collision">
+          <pose>11.52500000 12.00000000 0.07500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.15000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_11_visual">
+          <pose>11.52500000 12.00000000 0.07500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.15000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_02_collision">
+          <pose>2.52500000 12.00000000 0.15000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.30000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_02_visual">
+          <pose>2.52500000 12.00000000 0.15000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.30000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_10_collision">
+          <pose>11.17500000 12.00000000 0.15000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.30000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_10_visual">
+          <pose>11.17500000 12.00000000 0.15000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.30000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_03_collision">
+          <pose>2.87500000 12.00000000 0.22500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.45000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_03_visual">
+          <pose>2.87500000 12.00000000 0.22500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.45000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_09_collision">
+          <pose>10.82500000 12.00000000 0.22500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.45000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_09_visual">
+          <pose>10.82500000 12.00000000 0.22500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.45000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_04_collision">
+          <pose>3.22500000 12.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_04_visual">
+          <pose>3.22500000 12.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_08_collision">
+          <pose>10.47500000 12.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_08_visual">
+          <pose>10.47500000 12.00000000 0.30000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.60000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_05_collision">
+          <pose>3.57500000 12.00000000 0.37500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.75000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_05_visual">
+          <pose>3.57500000 12.00000000 0.37500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.75000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_07_collision">
+          <pose>10.12500000 12.00000000 0.37500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.75000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_07_visual">
+          <pose>10.12500000 12.00000000 0.37500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.75000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_06_collision">
+          <pose>3.92500000 12.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_06_visual">
+          <pose>3.92500000 12.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_06_collision">
+          <pose>9.77500000 12.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_06_visual">
+          <pose>9.77500000 12.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_07_collision">
+          <pose>4.27500000 12.00000000 0.52500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.05000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_07_visual">
+          <pose>4.27500000 12.00000000 0.52500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.05000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_05_collision">
+          <pose>9.42500000 12.00000000 0.52500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.05000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_05_visual">
+          <pose>9.42500000 12.00000000 0.52500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.05000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_08_collision">
+          <pose>4.62500000 12.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_08_visual">
+          <pose>4.62500000 12.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_04_collision">
+          <pose>9.07500000 12.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_04_visual">
+          <pose>9.07500000 12.00000000 0.60000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.20000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_09_collision">
+          <pose>4.97500000 12.00000000 0.67500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.35000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_09_visual">
+          <pose>4.97500000 12.00000000 0.67500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.35000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_03_collision">
+          <pose>8.72500000 12.00000000 0.67500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.35000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_03_visual">
+          <pose>8.72500000 12.00000000 0.67500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.35000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_10_collision">
+          <pose>5.32500000 12.00000000 0.75000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.50000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_10_visual">
+          <pose>5.32500000 12.00000000 0.75000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.50000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_02_collision">
+          <pose>8.37500000 12.00000000 0.75000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.50000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_02_visual">
+          <pose>8.37500000 12.00000000 0.75000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.50000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_11_collision">
+          <pose>5.67500000 12.00000000 0.82500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.65000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_11_visual">
+          <pose>5.67500000 12.00000000 0.82500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.65000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_01_collision">
+          <pose>8.02500000 12.00000000 0.82500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.65000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_01_visual">
+          <pose>8.02500000 12.00000000 0.82500000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.65000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+        <collision name="platform_collision">
+          <pose>6.85000000 12.00000000 0.90000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 1.80000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="platform_visual">
+          <pose>6.85000000 12.00000000 0.90000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 1.80000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.84 0.44 0.23 1</ambient>
+            <diffuse>0.84 0.44 0.23 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="stairs_18cm">
+      <static>true</static>
+      <link name="terrain">
+        <collision name="up_01_collision">
+          <pose>2.17500000 16.00000000 0.09000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.18000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_01_visual">
+          <pose>2.17500000 16.00000000 0.09000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.18000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_11_collision">
+          <pose>11.52500000 16.00000000 0.09000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.18000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_11_visual">
+          <pose>11.52500000 16.00000000 0.09000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.18000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_02_collision">
+          <pose>2.52500000 16.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_02_visual">
+          <pose>2.52500000 16.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_10_collision">
+          <pose>11.17500000 16.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_10_visual">
+          <pose>11.17500000 16.00000000 0.18000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.36000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_03_collision">
+          <pose>2.87500000 16.00000000 0.27000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.54000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_03_visual">
+          <pose>2.87500000 16.00000000 0.27000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.54000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_09_collision">
+          <pose>10.82500000 16.00000000 0.27000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.54000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_09_visual">
+          <pose>10.82500000 16.00000000 0.27000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.54000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_04_collision">
+          <pose>3.22500000 16.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_04_visual">
+          <pose>3.22500000 16.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_08_collision">
+          <pose>10.47500000 16.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_08_visual">
+          <pose>10.47500000 16.00000000 0.36000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.72000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_05_collision">
+          <pose>3.57500000 16.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_05_visual">
+          <pose>3.57500000 16.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_07_collision">
+          <pose>10.12500000 16.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_07_visual">
+          <pose>10.12500000 16.00000000 0.45000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 0.90000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_06_collision">
+          <pose>3.92500000 16.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_06_visual">
+          <pose>3.92500000 16.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_06_collision">
+          <pose>9.77500000 16.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_06_visual">
+          <pose>9.77500000 16.00000000 0.54000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.08000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_07_collision">
+          <pose>4.27500000 16.00000000 0.63000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.26000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_07_visual">
+          <pose>4.27500000 16.00000000 0.63000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.26000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_05_collision">
+          <pose>9.42500000 16.00000000 0.63000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.26000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_05_visual">
+          <pose>9.42500000 16.00000000 0.63000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.26000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_08_collision">
+          <pose>4.62500000 16.00000000 0.72000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.44000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_08_visual">
+          <pose>4.62500000 16.00000000 0.72000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.44000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_04_collision">
+          <pose>9.07500000 16.00000000 0.72000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.44000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_04_visual">
+          <pose>9.07500000 16.00000000 0.72000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.44000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_09_collision">
+          <pose>4.97500000 16.00000000 0.81000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.62000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_09_visual">
+          <pose>4.97500000 16.00000000 0.81000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.62000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_03_collision">
+          <pose>8.72500000 16.00000000 0.81000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.62000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_03_visual">
+          <pose>8.72500000 16.00000000 0.81000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.62000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_10_collision">
+          <pose>5.32500000 16.00000000 0.90000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.80000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_10_visual">
+          <pose>5.32500000 16.00000000 0.90000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.80000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_02_collision">
+          <pose>8.37500000 16.00000000 0.90000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.80000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_02_visual">
+          <pose>8.37500000 16.00000000 0.90000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.80000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="up_11_collision">
+          <pose>5.67500000 16.00000000 0.99000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.98000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="up_11_visual">
+          <pose>5.67500000 16.00000000 0.99000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.98000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="down_01_collision">
+          <pose>8.02500000 16.00000000 0.99000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.98000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="down_01_visual">
+          <pose>8.02500000 16.00000000 0.99000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>0.35000000 2.40000000 1.98000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+        <collision name="platform_collision">
+          <pose>6.85000000 16.00000000 1.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 2.16000000</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.0</mu>
+                <mu2>1.0</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="platform_visual">
+          <pose>6.85000000 16.00000000 1.08000000 0.00000000 0.00000000 0.00000000</pose>
+          <geometry>
+            <box>
+              <size>2.00000000 2.40000000 2.16000000</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.72 0.29 0.29 1</ambient>
+            <diffuse>0.72 0.29 0.29 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

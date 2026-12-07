@@ -104,7 +104,8 @@ from isaaclab.envs import (
 from isaaclab.utils.dict import print_dict
 from isaaclab.utils.io import dump_yaml
 
-from isaaclab_rl.rsl_rl import RslRlBaseRunnerCfg, RslRlVecEnvWrapper, handle_deprecated_rsl_rl_cfg
+import isaaclab_rl.rsl_rl as rsl_cfg_utils
+from isaaclab_rl.rsl_rl import RslRlBaseRunnerCfg, RslRlVecEnvWrapper
 
 import isaaclab_tasks  # noqa: F401
 from isaaclab_tasks.utils import get_checkpoint_path
@@ -132,7 +133,8 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     )
 
     # handle deprecated configurations
-    agent_cfg = handle_deprecated_rsl_rl_cfg(agent_cfg, installed_version)
+    if hasattr(rsl_cfg_utils, "handle_deprecated_rsl_rl_cfg"):
+        agent_cfg = rsl_cfg_utils.handle_deprecated_rsl_rl_cfg(agent_cfg, installed_version)
 
     # set the environment seed
     # note: certain randomizations occur in the environment initialization so we set the seed here
@@ -188,7 +190,15 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
 
     # save resume path before creating a new log_dir
     if agent_cfg.resume or agent_cfg.algorithm.class_name == "Distillation":
-        resume_path = get_checkpoint_path(log_root_path, agent_cfg.load_run, agent_cfg.load_checkpoint)
+        # An explicit local checkpoint can belong to another experiment (e.g.
+        # walking -> stairs warm start). Regex selectors keep their old behavior.
+        explicit_checkpoint = os.path.expanduser(args_cli.checkpoint) if args_cli.checkpoint else None
+        if explicit_checkpoint and os.path.isfile(explicit_checkpoint):
+            resume_path = os.path.abspath(explicit_checkpoint)
+        elif explicit_checkpoint and (os.path.isabs(explicit_checkpoint) or os.path.sep in explicit_checkpoint):
+            raise FileNotFoundError(f"Explicit checkpoint does not exist: {explicit_checkpoint}")
+        else:
+            resume_path = get_checkpoint_path(log_root_path, agent_cfg.load_run, agent_cfg.load_checkpoint)
 
     # wrap for video recording
     if args_cli.video:

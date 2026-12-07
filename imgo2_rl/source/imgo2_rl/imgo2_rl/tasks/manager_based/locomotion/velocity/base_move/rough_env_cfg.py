@@ -218,10 +218,6 @@ class Imgo2RoughEnvCfg(LocomotionVelocityRoughEnvCfg):
         # 基座水平的惩罚
         self.rewards.flat_orientation_l2.weight = -5.0
 
-        # If the weight of rewards is 0, set rewards to None
-        if self.__class__.__name__ == "Imgo2RoughEnvCfg":
-            self.disable_zero_weight_rewards()
-
         # ------------------------------Terminations------------------------------
         # self.terminations.illegal_contact.params["sensor_cfg"].body_names = [self.base_link_name, ".*_hip"]
         self.terminations.illegal_contact = None
@@ -243,3 +239,23 @@ class Imgo2RoughEnvCfg(LocomotionVelocityRoughEnvCfg):
         self.commands.base_velocity.ranges.lin_vel_x = (-1.2, 1.2)
         self.commands.base_velocity.ranges.lin_vel_y = (-0.8, 0.8)
         self.commands.base_velocity.ranges.ang_vel_z = (-1.0, 1.0)
+
+        # 11/23 model_8000 的低速 Rough 配方。子任务保留各自的奖励和命令。
+        if type(self) is Imgo2RoughEnvCfg:
+            self.scene.terrain.max_init_terrain_level = 0
+            self.commands.base_velocity.ranges.lin_vel_x = (-0.5, 0.5)
+            self.commands.base_velocity.ranges.lin_vel_y = (-0.4, 0.4)
+            self.commands.base_velocity.ranges.ang_vel_z = (-0.6, 0.6)
+            self.rewards.base_height_l2.weight = -35.0
+            self.rewards.base_height_l2.params["target_height"] = 0.33
+            self.rewards.lin_vel_z_l2.weight = -4.0
+            self.rewards.ang_vel_xy_l2.weight = -0.5
+            self.rewards.track_ang_vel_z_exp.weight = 1.2
+            self.rewards.feet_air_time.weight = 1.2
+            self.rewards.feet_air_time_variance.weight = -4.0
+            self.rewards.feet_slide.weight = -0.15
+            self.rewards.joint_mirror.weight = -0.4
+            self.rewards.joint_deviation_l1.weight = -0.5
+            self.rewards.joint_pos_penalty = None
+            self.rewards.stand_still.weight = -0.2
+            self.disable_zero_weight_rewards(keep=("diagonal_footfall",))
