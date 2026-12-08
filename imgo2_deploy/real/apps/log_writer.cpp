@@ -9,7 +9,7 @@ namespace go_app {
 namespace {
 
 constexpr int kRobotColumns = 153;
-constexpr int kPolicyColumns = 186;
+constexpr int kPolicyColumns = 190;
 
 // 快速数字格式化（只在写线程里用）。
 void num(std::string& out, float v, int precision = 5) {
@@ -84,6 +84,7 @@ void writePolicyHeader(std::FILE* f) {
     headerGroup(h, "towing_action", 12);
     h += ",est_vx_mps,est_vy_mps,est_force_x_n,est_force_y_n,est_force_z_n";
     headerGroup(h, "latent", 16);
+    h += ",yaw_ref_rad,yaw_rad,body_wz_rad_s,ppo_wz_cmd_rad_s";
     h += '\n';
     if (f) { std::fwrite(h.data(), 1, h.size(), f); std::fflush(f); }
 }
@@ -227,6 +228,9 @@ void RunLogger::prow(const PolicySample& s, std::string& o) {
     for (float value:s.towing_frame) {o+=',';if(s.has_towing) num(o,value,9);}
     for (float value:s.towing_action) {o+=',';if(s.has_towing) num(o,value,9);}
     for (float value:s.decoder) {o+=',';if(s.has_towing) num(o,value,9);}
+    for (float value:{s.yaw_ref_rad,s.yaw_rad,s.body_wz_rad_s,s.cmd[2]}) {
+        o+=',';if(s.has_towing) num(o,value,9);
+    }
     o += '\n';
 }
 

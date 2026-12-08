@@ -249,6 +249,8 @@ if(GO_IMU_BUILD_RL)
   target_compile_features(go_rl_core PUBLIC cxx_std_17)
   target_include_directories(go_rl_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
   add_library(go_policy_runner STATIC sdk/policy_runner.cpp)
+  target_include_directories(go_policy_runner PRIVATE
+    "${CMAKE_CURRENT_SOURCE_DIR}/../ros2_ws/src/imgo2_deploy/library/core/rl_sdk")
   target_link_libraries(go_policy_runner PUBLIC go_rl_core ${TORCH_LIBRARIES})
   add_library(go_imu::sdk ALIAS go_policy_runner)
   add_executable(fsm_check fsm_check.cpp)

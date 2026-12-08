@@ -48,6 +48,7 @@ struct PolicySample {
     std::uint64_t sequence = 0, imu_receive_ns = 0;
     std::array<std::uint64_t,12> joint_receive_ns{};
     bool has_towing = false;
+    float yaw_ref_rad = 0, yaw_rad = 0, body_wz_rad_s = 0;
     float target[12]{}, towing_frame[57]{}, towing_action[12]{}, decoder[21]{};
 };
 

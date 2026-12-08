@@ -23,6 +23,7 @@ struct PolicyResult {
     std::vector<float> actions; // Clipped network action, never offset position.
     std::vector<float> observation, towing_frame, towing_action, decoder;
     Velocity command_velocity{};
+    float yaw_ref_rad=0.f, yaw_rad=0.f, body_wz_rad_s=0.f;
     std::array<uint64_t,12> joint_receive_ns{};
     uint64_t imu_receive_ns=0;
     Clock::time_point generated{},observed{};

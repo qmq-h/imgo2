@@ -29,11 +29,17 @@
 
 按 `5` 进入 Towing 后，第一拍有效策略观测的机身 yaw 成为参考航向。以 50 Hz 用同拍四元数和机体系陀螺仪 z 轴速度计算 `wz = clamp(1.5 × wrap(yaw_ref − yaw) − 0.3 × gyro_z, −0.8, 0.8)`，单位为 rad/s，误差按最短角包裹。参数沿用 towing 测试台。该层接管 yaw 速度指令，`vx/vy` 仍由输入控制。冻结 PPO 使用当拍的修正值，Towing 上层按训练顺序读取上一拍真正送给 PPO 的命令。切出再进入 Towing 会重新锁定参考航向。
 
-MuJoCo decoder CSV 新增 `yaw_ref_rad`、`yaw_rad`、`body_wz_rad_s` 和当拍 `ppo_wz_cmd_rad_s`，便于与上一拍的 `cmd_wz` 对账。Gazebo、独立真机和 MuJoCo 的普通 PPO 不启用这层 PD。
+MuJoCo decoder CSV 新增 `yaw_ref_rad`、`yaw_rad`、`body_wz_rad_s` 和当拍 `ppo_wz_cmd_rad_s`，便于与上一拍的 `cmd_wz` 对账。Gazebo 和 MuJoCo 普通 PPO 不启用这层 PD。独立真机随后使用同一控制器。
 
 Windows 下用 Zig 0.15.2 编译并运行独立控制器检查，初始锁定、跨 ±π、D 项、正负限幅、重入和无效反馈均通过。源码核对确认仅 MuJoCo 传入启用标志，修正命令先送 PPO 再成为上层的上一拍历史。
 
 待确认：构建 MuJoCo 部署目标后，在两种带车场景核对启停、受扰回正、长时间偏航误差和饱和情况。
+
+## 独立真机 Towing 航向保持（2026-12-08）
+
+真机 Towing 直接使用已对齐的同一帧 IMU 四元数（wxyz，机体到世界）与机体系陀螺仪 Z 轴，从四元数提取 yaw。首次有效推理锁定参考航向，退出再进入时和 GRU、动作历史一起清零并重新锁定。每 20 ms 运行与 MuJoCo 同一份 PD，Kp 1.5、Kd 0.3，输出限幅 ±0.8 rad/s。送给底层 PPO 的 yaw 速度由 PD 生成，前进、横移仍由输入控制。上层读上一拍实际送给 PPO 的命令。该功能随真机 `--enable-towing` 后的 Towing 状态生效，普通真机 PPO 维持操作者的偏航指令。
+
+真机 `policy.csv` 同拍附加 `yaw_ref_rad`、`yaw_rad`、`body_wz_rad_s` 和 `ppo_wz_cmd_rad_s`，字段名与 MuJoCo 一致，普通 PPO 行的这四列留空。Windows 上的 Zig 0.15.2 将真机 runner 和入口交叉编译为 Linux 对象；用原生日志器验证了 190 列 CSV、普通 PPO 行留空、跨 ±π、复位、限幅和无效四元数拒绝。真机带载、IMU 长时间偏航漂移、实际闭环时序和 Linux 部署链接仍待验证。
 
 ## MuJoCo 小车
 

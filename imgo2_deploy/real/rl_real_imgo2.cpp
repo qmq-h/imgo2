@@ -506,6 +506,9 @@ int main(int argc,char** argv) try {
                     ps.has_towing=latest.towing_frame.size()==57 && latest.towing_action.size()==12 &&
                                    latest.decoder.size()==21;
                     if(ps.has_towing) {
+                        ps.yaw_ref_rad=latest.yaw_ref_rad;
+                        ps.yaw_rad=latest.yaw_rad;
+                        ps.body_wz_rad_s=latest.body_wz_rad_s;
                         std::copy_n(latest.towing_frame.begin(),57,ps.towing_frame);
                         std::copy_n(latest.towing_action.begin(),12,ps.towing_action);
                         std::copy_n(latest.decoder.begin(),21,ps.decoder);

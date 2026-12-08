@@ -16,6 +16,18 @@ public:
         float command_wz;
     };
 
+    Sample UpdateFromQuaternion(float w, float x, float y, float z, float body_wz)
+    {
+        const float norm_squared = w*w + x*x + y*y + z*z;
+        if (!std::isfinite(norm_squared) || norm_squared <= 0.f)
+            throw std::runtime_error("Invalid Towing heading quaternion");
+        // The body-to-world quaternion is wxyz. This formula also handles small norm deviations.
+        const float yaw = std::atan2(2.f*(w*z + x*y), w*w + x*x - y*y - z*z);
+        return Update(yaw, body_wz);
+    }
+
+    void Reset() { reference_yaw_.reset(); }
+
     Sample Update(float yaw, float body_wz)
     {
         if (!std::isfinite(yaw) || !std::isfinite(body_wz))

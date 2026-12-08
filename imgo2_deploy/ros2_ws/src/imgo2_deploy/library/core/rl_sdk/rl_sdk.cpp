@@ -136,7 +136,8 @@ public:
             throw std::runtime_error("Invalid Towing heading feedback dimensions");
         const auto gyro = ang_vel_axis == "world"
             ? QuatRotateInverse(obs.base_quat, obs.ang_vel) : obs.ang_vel;
-        return heading_hold_.Update(QuaternionToEuler(obs.base_quat)[2], gyro[2]);
+        const auto& q = obs.base_quat;
+        return heading_hold_.UpdateFromQuaternion(q[0], q[1], q[2], q[3], gyro[2]);
     }
 
 private:

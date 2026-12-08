@@ -4,9 +4,14 @@
 #include <algorithm>
 #include <cmath>
 #include "function/my_myth.h"
+#include "towing_heading_hold.hpp"
 #include <stdexcept>
 namespace imgo2_sdk {
-struct PolicyRunner::Impl {torch::jit::script::Module model, towing;bool loaded=false;};
+struct PolicyRunner::Impl {
+    torch::jit::script::Module model, towing;
+    TowingHeadingHold heading;
+    bool loaded=false;
+};
 PolicyRunner::PolicyRunner(PolicyConfig c, std::filesystem::path towing_model)
     :impl_(new Impl),config_(std::move(c)),previous_(12,0),towing_model_(std::move(towing_model)) {}
 PolicyRunner::~PolicyRunner()=default;
@@ -54,6 +59,7 @@ void PolicyRunner::reset() {
     previous_command_={};
     sequence_=0;
     if (!towing_model_.empty()) {
+        impl_->heading.Reset();
         torch::NoGradGuard guard;
         impl_->towing.get_method("reset")({});
     }
@@ -61,8 +67,15 @@ void PolicyRunner::reset() {
 PolicyResult PolicyRunner::infer(const RobotState& state,const Velocity& cmd,uint64_t generation) {
     PolicyResult result;
     result.command_velocity=cmd;
-    if (!towing_model_.empty())
+    if (!towing_model_.empty()) {
         result.command_velocity[0]=std::clamp(cmd[0],-1.f,1.f);
+        const auto& q=state.quaternion;
+        const auto heading=impl_->heading.UpdateFromQuaternion(q[0],q[1],q[2],q[3],state.gyro[2]);
+        result.command_velocity[2]=heading.command_wz;
+        result.yaw_ref_rad=heading.reference_yaw;
+        result.yaw_rad=heading.yaw;
+        result.body_wz_rad_s=heading.body_wz;
+    }
     result.observation=buildObservation(state,result.command_velocity,previous_,config_);
     result.actions=clipActions(forward(result.observation),config_);
     result.joint_receive_ns=state.joint_receive_ns;
