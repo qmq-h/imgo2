@@ -25,6 +25,16 @@
 - MuJoCo 的 towing YAML 可用 `collect_decoder_csv: true` 开启采样，`decoder_csv_every_n_steps: 1` 选每个成功的策略拍，默认间隔 10 相当于标称 5 Hz。记录同拍上层帧、动作、decoder 结果，以及选中的电机和 IMU 仿真源时刻。nominal `time_s` 只按策略步号计算，实际间隔用 `snapshot_sim_s` 等字段核对。
 - decoder 的速度和力是估计量。与实际拖力、基座速度或小车位移做误差对照需要独立量测。采样时标有记录路径，实际频率、延迟和掉拍数量仍需实测。
 
+## MuJoCo Towing 航向保持（2026-12-08）
+
+按 `5` 进入 Towing 后，第一拍有效策略观测的机身 yaw 成为参考航向。以 50 Hz 用同拍四元数和机体系陀螺仪 z 轴速度计算 `wz = clamp(1.5 × wrap(yaw_ref − yaw) − 0.3 × gyro_z, −0.8, 0.8)`，单位为 rad/s，误差按最短角包裹。参数沿用 towing 测试台。该层接管 yaw 速度指令，`vx/vy` 仍由输入控制。冻结 PPO 使用当拍的修正值，Towing 上层按训练顺序读取上一拍真正送给 PPO 的命令。切出再进入 Towing 会重新锁定参考航向。
+
+MuJoCo decoder CSV 新增 `yaw_ref_rad`、`yaw_rad`、`body_wz_rad_s` 和当拍 `ppo_wz_cmd_rad_s`，便于与上一拍的 `cmd_wz` 对账。Gazebo、独立真机和 MuJoCo 的普通 PPO 不启用这层 PD。
+
+Windows 下用 Zig 0.15.2 编译并运行独立控制器检查，初始锁定、跨 ±π、D 项、正负限幅、重入和无效反馈均通过。源码核对确认仅 MuJoCo 传入启用标志，修正命令先送 PPO 再成为上层的上一拍历史。
+
+待确认：构建 MuJoCo 部署目标后，在两种带车场景核对启停、受扰回正、长时间偏航误差和饱和情况。
+
 ## MuJoCo 小车
 
 已有 `scene_tow_compliant` 和 `scene_tow_inextensible`。两种都包含四个被动轮、车斗、可变配重和单向绳约束。当前 C++ 场景入口的总质量范围为 5–15 kg，例如 `rl_sim_mujoco imgo2 scene_tow_compliant --cart-mass 5`。Isaac Lab 归档评测覆盖的 20–30 kg 超出该场景入口当前配置。

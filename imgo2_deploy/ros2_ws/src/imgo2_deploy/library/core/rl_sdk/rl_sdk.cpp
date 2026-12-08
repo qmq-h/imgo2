@@ -4,6 +4,7 @@
  */
 
 #include "rl_sdk.hpp"
+#include "towing_heading_hold.hpp"
 #include <chrono>
 #include <cmath>
 #include <filesystem>
@@ -48,6 +49,7 @@ public:
             csv << ",snapshot_sim_s,motor_sim_s,imu_sim_s";
             for (int i = 0; i < 57; ++i) csv << ",towing_frame_" << std::setw(2) << std::setfill('0') << i;
             for (int i = 0; i < 12; ++i) csv << ",towing_action_" << std::setw(2) << std::setfill('0') << i;
+            csv << ",yaw_ref_rad,yaw_rad,body_wz_rad_s,ppo_wz_cmd_rad_s";
             csv << '\n' << std::setprecision(10);
             std::cout << LOGGER::INFO << "Towing decoder CSV: " << path.string() << std::endl;
         }
@@ -59,7 +61,8 @@ public:
     }
 
     std::vector<float> Step(const Observations<float>& obs, const YamlParams& params,
-                            const std::string& ang_vel_axis, const std::array<double,3>* sample_times)
+                            const std::string& ang_vel_axis, const std::array<double,3>* sample_times,
+                            const std::optional<TowingHeadingHold::Sample>& heading)
     {
 #ifdef USE_TORCH
         if (obs.commands.size() != 3 || obs.dof_pos.size() != 12 ||
@@ -99,6 +102,11 @@ public:
             for (float value : frame) csv << ',' << value;
             const auto* data = action.data_ptr<float>();
             for (int i = 0; i < 12; ++i) csv << ',' << data[i];
+            if (heading)
+                csv << ',' << heading->reference_yaw << ',' << heading->yaw
+                    << ',' << heading->body_wz << ',' << heading->command_wz;
+            else
+                csv << ",,,,";
             csv << '\n';
             if (!csv)
             {
@@ -117,11 +125,22 @@ public:
         (void)params;
         (void)ang_vel_axis;
         (void)sample_times;
+        (void)heading;
         throw std::runtime_error("Towing requires LibTorch support");
 #endif
     }
 
+    TowingHeadingHold::Sample HoldHeading(const Observations<float>& obs, const std::string& ang_vel_axis)
+    {
+        if (obs.base_quat.size() != 4 || obs.ang_vel.size() != 3)
+            throw std::runtime_error("Invalid Towing heading feedback dimensions");
+        const auto gyro = ang_vel_axis == "world"
+            ? QuatRotateInverse(obs.base_quat, obs.ang_vel) : obs.ang_vel;
+        return heading_hold_.Update(QuaternionToEuler(obs.base_quat)[2], gyro[2]);
+    }
+
 private:
+    TowingHeadingHold heading_hold_;
 #ifdef USE_TORCH
     torch::Tensor RunUpper(const torch::Tensor& frame)
     {
@@ -438,7 +457,7 @@ void RL::StopTowing()
     ClearPolicyOutputs();
 }
 
-bool RL::RunPolicyStep(const std::array<double,3>* sample_times)
+bool RL::RunPolicyStep(const std::array<double,3>* sample_times, bool hold_towing_heading)
 {
     if (!towing_policy)
     {
@@ -449,7 +468,13 @@ bool RL::RunPolicyStep(const std::array<double,3>* sample_times)
     try
     {
         obs.commands.at(0) = std::clamp(obs.commands.at(0), -1.0f, 1.0f);
-        const auto residual = towing_policy->Step(obs, params, ang_vel_axis, sample_times);
+        std::optional<TowingHeadingHold::Sample> heading;
+        if (hold_towing_heading)
+        {
+            heading = towing_policy->HoldHeading(obs, ang_vel_axis);
+            obs.commands.at(2) = heading->command_wz;
+        }
+        const auto residual = towing_policy->Step(obs, params, ang_vel_axis, sample_times, heading);
         obs.actions = Forward();
         if (obs.actions.size() != 12 ||
             !std::all_of(obs.actions.begin(), obs.actions.end(), [](float value) { return std::isfinite(value); }))

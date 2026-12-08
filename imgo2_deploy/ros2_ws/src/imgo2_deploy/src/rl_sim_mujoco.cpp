@@ -471,7 +471,7 @@ void RL_Sim::RunModel()
         this->obs.dof_pos = policy_state.motor_state.q;
         this->obs.dof_vel = policy_state.motor_state.dq;
 
-        if (!this->RunPolicyStep(&sample_times)) return;
+        if (!this->RunPolicyStep(&sample_times, /*hold_towing_heading=*/true)) return;
 
         if (!this->output_dof_pos.empty())
         {

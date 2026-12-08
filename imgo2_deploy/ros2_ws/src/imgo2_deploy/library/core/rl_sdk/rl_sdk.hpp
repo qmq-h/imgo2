@@ -215,7 +215,8 @@ public:
     void InitRL(std::string robot_config_path);
     void InitTowing();
     void StopTowing();
-    bool RunPolicyStep(const std::array<double,3>* sample_times = nullptr);
+    bool RunPolicyStep(const std::array<double,3>* sample_times = nullptr,
+                       bool hold_towing_heading = false);
     void InitJointNum(size_t num_joints);
 
     // rl functions
