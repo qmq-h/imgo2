@@ -10,7 +10,7 @@ def stair_route_failure(env):
     data = state.geometry
     outside = (pos[:, 1].abs() > data[:, 9]) | (pos[:, 0] < data[:, 7])
     outside |= (pos[:, 0] > data[:, 8]) & ~state.success
-    return state.stairs & outside
+    return state.stairs & (outside | (state.turn_active & (state.turn_drift > .30)))
 
 
 def fallen(env):
@@ -35,3 +35,13 @@ def tile_exit(env):
 def ascent_only_complete(env):
     state = task_state(env).update()
     return state.geometry[:, ASCENT_ONLY].bool() & state.success
+
+
+def turn_complete(env):
+    return task_state(env).update().turn_done
+
+
+def moving_time_out(env):
+    # 暂停来自指令源；只扣除收到零指令的楼梯步数。跌倒、越界仍照常终止。
+    state = task_state(env).update()
+    return env.episode_length_buf - state.paused_steps >= env.max_episode_length

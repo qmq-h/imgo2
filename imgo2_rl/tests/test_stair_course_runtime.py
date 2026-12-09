@@ -252,6 +252,7 @@ class StairCourseTests(unittest.TestCase):
                     robot.data.body_pos_w[idx, :2, 2] = origin[2] + 2.16 - step * tile[2] + .04
             advance(env, state, 1)
 
+        env.command_manager.get_command = lambda _: torch.tensor([[.3, 0., 0.], [.3, 0., 0.], [-.3, 0., 0.]])
         state.platform_reached[0] = True
         move_front_feet(1, use_lower_height=True)
         torch.testing.assert_close(env.step_dt * reward(env, "base_velocity", .08), torch.tensor([0., 0., .5]))

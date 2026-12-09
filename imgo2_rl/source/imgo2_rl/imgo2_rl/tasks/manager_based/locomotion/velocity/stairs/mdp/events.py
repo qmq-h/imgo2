@@ -41,6 +41,17 @@ def reset_course_root(env, env_ids, asset_cfg):
     root[:, 0] += noise[:, 0] * .15
     root[:, 1] += noise[:, 1] * torch.where(stairs, .12, .5)
     yaw = noise[:, 2] * torch.where(stairs, .12, torch.pi)
+    reverse = from_top & (torch.rand(len(env_ids), device=env.device) < env.cfg.stair_reverse_descent_probability)
+    state.reverse_descent[env_ids] = reverse
+    def sample_uniform():
+        return torch.rand(len(env_ids), device=env.device)
+
+    state.turn_episode[env_ids] = geometry[:, ASCENT_ONLY].bool() & (sample_uniform() < env.cfg.stair_turn_probability)
+    # 选取凸形上行踏面中点，最末平台不作为原地转圈地点。
+    tread = torch.floor(sample_uniform() * (geometry[:, 1] - 1).clamp_min(1))
+    state.turn_trigger_x[env_ids] = geometry[:, 4] + (tread + .5) * geometry[:, 3]
+    state.turn_goal[env_ids] = torch.where(sample_uniform() < .5, -torch.pi, torch.pi) * torch.where(sample_uniform() < .5, 1., 2.)
+    yaw += torch.pi * reverse
     root[:, 3:7] = quat_from_euler_xyz(torch.zeros_like(yaw), torch.zeros_like(yaw), yaw)
     root[:, 7:13] = 0.
     robot.write_root_pose_to_sim(root[:, :7], env_ids=env_ids)

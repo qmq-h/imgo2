@@ -282,6 +282,12 @@ def main():
     per_column = geometry.num_rows * len(SPEEDS)
     cfg.scene.num_envs = geometry.num_cols * per_column
     cfg.seed = args.seed
+    # Historical benchmark uses fixed forward commands and forward-facing starts.
+    cfg.stair_turn_probability = 0.
+    cfg.commands.base_velocity.speed_stages = ()
+    cfg.stair_reverse_descent_probability = 0.
+    cfg.commands.base_velocity.stair_stop_probability = 0.
+    cfg.commands.base_velocity.stair_heading_offset = 0.
     cfg.stairs_enable_curriculum = False
     cfg.stair_course_keep_high_stairs = False
     cfg.observations.policy.enable_corruption = False

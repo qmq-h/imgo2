@@ -43,7 +43,7 @@ def stair_progress(env, command_name, reference_speed=0.3):
         * state.stairs
         * in_route
         * upright
-        * (command[:, 0] > 0.05)
+        * (command[:, 0].abs() > 0.05)
     )
 
 
@@ -88,6 +88,12 @@ def base_height_l2(
     upright = (-robot.data.projected_gravity_b[:, 2]).clamp(0, 0.7) / 0.7
     stair_cost = (root_pos[:, 2] - support - target_height).square() * upright
     return torch.where(state.stairs, stair_cost, flat_cost)
+
+
+def turn_success(env):
+    # 成功即结束练习，终止同帧跌倒时不给分。
+    state = task_state(env).update()
+    return (state.turn_done & ~env.termination_manager.terminated).float() / env.step_dt
 
 
 def platform_success(env):
@@ -156,7 +162,7 @@ class DescentFootPlacementReward(ManagerTermBase):
             & ~geometry[:, ASCENT_ONLY].bool()
             & (geometry[:, START_ON_TOP].bool() | state.platform_reached)
             & (geometry[:, 2] >= min_step_height)
-            & (env.command_manager.get_command(command_name)[:, 0] > 0.05)
+            & (env.command_manager.get_command(command_name)[:, 0].abs() > 0.05)
             & ~env.termination_manager.terminated
             & (-robot.data.projected_gravity_b[:, 2] > 0.75)
             & (support.sum(dim=1) >= 2)

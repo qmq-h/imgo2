@@ -45,7 +45,7 @@ def extracted_functions(filename, names, scope):
 
 class Robot:
     def __init__(self, count):
-        self.data = NS(root_pos_w=torch.zeros(count, 3),
+        self.data = NS(heading_w=torch.zeros(count), root_pos_w=torch.zeros(count, 3),
                        body_pos_w=torch.zeros(count, 4, 3),
                        projected_gravity_b=torch.tensor([[0., 0., -1.]]).repeat(count, 1))
 
@@ -72,7 +72,7 @@ def environment(level=0, columns=(0, 7, 13)):
     scene = Scene(robot=robot, contact_forces=contacts)
     scene.terrain, scene.env_origins = terrain, origins
     env = NS(scene=scene, cfg=NS(scene=NS(terrain=terrain.cfg), stairs_success_hold_s=.06,
-                                  stairs_enable_curriculum=True, stair_course_keep_high_stairs=False),
+                                  stair_turn_probability=.3, stair_curriculum_batch=1, stair_reverse_descent_probability=.5, stairs_enable_curriculum=True, stair_course_keep_high_stairs=False),
              num_envs=3, device="cpu", step_dt=.02, common_step_counter=0,
              termination_manager=NS(terminated=torch.zeros(3, dtype=torch.bool)),
              command_manager=NS(get_command=lambda _: torch.tensor([[.3, 0., 0.]] * 3)))
@@ -218,6 +218,9 @@ class StairStateTests(unittest.TestCase):
         env, state = environment()
 
         class BaseCommand:
+            def __init__(self, cfg, env):
+                self.cfg, self._env, self.device = cfg, env, env.device
+
             def _resample_command(self, ids):
                 self.vel_command_b[ids] = torch.tensor([.1, .2, .3])
                 self.is_standing_env[ids] = True
@@ -231,9 +234,10 @@ class StairStateTests(unittest.TestCase):
                  "task_state": state_module.task_state,
                  "wrap_to_pi": lambda angle: torch.atan2(torch.sin(angle), torch.cos(angle))}
         exec(compile(ast.Module(body=[command_class], type_ignores=[]), "<actual command class>", "exec"), scope)
-        command = scope["StairVelocityCommand"]()
-        command._env, command.device = env, "cpu"
-        command.cfg = NS(stair_speed_range=(.15, .15), stair_heading_gain=1.)
+        cfg = NS(speed_stages=(), steps_per_iteration=24, speed_iteration_offset=0, stair_speed_range=(.15, .15), stair_heading_gain=1., stair_heading_offset=0.,
+                 stair_stop_probability=0., stair_stop_duration=(1., 2.))
+        command = scope["StairVelocityCommand"](cfg, env)
+        command.time_left = torch.ones(3)
         command.vel_command_b = torch.zeros(3, 3)
         command.is_standing_env = torch.zeros(3, dtype=torch.bool)
         command.robot = NS(data=NS(heading_w=torch.tensor([0., .2, -.2])))
@@ -243,6 +247,77 @@ class StairStateTests(unittest.TestCase):
         self.assertEqual(command.is_standing_env.tolist(), [True, False, False])
         command._update_command()
         torch.testing.assert_close(command.vel_command_b[1:, 2], torch.tensor([-.2, .2]))
+
+        state.reverse_descent[2] = True
+        command.robot.data.heading_w[2] = -torch.pi + .2
+        cfg.stair_stop_probability = 1.
+        command._resample_command(torch.tensor([2]))
+        command._update_command()
+        torch.testing.assert_close(command.vel_command_b[2], torch.zeros(3))
+        self.assertTrue(1. <= command.time_left[2] <= 2.)
+        command._resample_command(torch.tensor([2]))
+        command._update_command()
+        torch.testing.assert_close(command.vel_command_b[2], torch.tensor([-.15, 0., -.2]))
+
+        # 转圈覆盖正 X 纠偏以及站立，平地范围按实际 rollout 长度解锁。
+        cfg.ranges = NS()
+        cfg.speed_stages = ((0, -.5, .5, .4, 1., .35, .5), (2, -4.5, 4.2, 1., 3., 1., 1.5))
+        env.common_step_counter = 48
+        command._resample_command(torch.tensor([1]))
+        state.turn_goal[1] = -torch.pi
+        state.turn_active[1] = True
+        command._update_command()
+        self.assertEqual(cfg.ranges.lin_vel_x, (-4.5, 4.2))
+        torch.testing.assert_close(command.vel_command_b[1], torch.tensor([0., 0., -1.5]))
+
+    def test_turn_completes_on_tread_in_both_directions_and_resets(self):
+        for direction, goal in ((1, torch.pi), (-1, 2 * torch.pi)):
+            env, state = environment()
+            footstep = state.geometry[1, 4] + .15
+            origin = env.scene.env_origins[1, 0]
+            robot = env.scene["robot"]
+            robot.data.root_pos_w[1, 0] = origin + footstep
+            state.turn_episode[1] = True
+            state.turn_trigger_x[1] = footstep - .01
+            state.turn_goal[1] = direction * goal
+            for angle in torch.linspace(0., goal + .02, 12):
+                robot.data.heading_w[1] = torch.atan2(torch.sin(direction * angle), torch.cos(direction * angle))
+                env.common_step_counter += 1
+                state.update()
+            self.assertTrue(terms.turn_complete(env)[1])
+            self.assertFalse(state.platform_reached[1])
+            robot.data.root_pos_w[1, 1] += .32
+            env.common_step_counter += 1
+            self.assertTrue(terms.stair_route_failure(env)[1])
+            self.assertFalse(terms.turn_complete(env)[1])
+            state.reset(torch.tensor([1]), robot.data.root_pos_w[1:2])
+            self.assertFalse(state.turn_active[1])
+
+    def test_level_requires_group_results_and_excludes_turns(self):
+        env, state = environment()
+        env.common_step_counter = 1
+        env.cfg.stair_curriculum_batch = 20
+        state.success[1] = True
+        state.turn_episode[1] = True
+        curriculum.course_levels(env, [1])
+        self.assertFalse(state.course_attempts.any())
+        state.turn_episode[1] = False
+        for _ in range(19):
+            curriculum.course_levels(env, [1])
+        self.assertEqual(int(env.scene.terrain.terrain_levels[1]), 0)
+        curriculum.course_levels(env, [1])
+        self.assertEqual(int(env.scene.terrain.terrain_levels[1]), 1)
+
+    def test_stair_stop_excludes_only_commanded_idle_steps_from_timeout(self):
+        env, state = environment()
+        env.episode_length_buf = torch.tensor([100, 100, 100])
+        env.max_episode_length = 100
+        env.command_manager.get_command = lambda _: torch.tensor([[0., 0., 0.], [0., 0., 0.], [-.3, 0., 0.]])
+        self.assertEqual(terms.moving_time_out(env).tolist(), [True, False, True])
+        self.assertEqual(terms.moving_time_out(env).tolist(), [True, False, True])
+        self.assertEqual(state.paused_steps.tolist(), [0, 1, 0])
+        state.reset(torch.tensor([1]), env.scene["robot"].data.root_pos_w[1:2])
+        self.assertEqual(int(state.paused_steps[1]), 0)
 
     def test_actual_generator_preserves_mesh_and_origin_grid(self):
         import numpy as np

@@ -41,7 +41,11 @@ FLAT_WALK_WEIGHTS = {
 class Imgo2StairCourseEnvCfg(Imgo2RoughEnvCfg):
     stairs_enable_curriculum: bool = True
     stairs_success_hold_s: float = .3
-    stair_course_keep_high_stairs: bool = True
+    stair_course_keep_high_stairs: bool = False
+    stair_reverse_descent_probability: float = .5
+
+    stair_turn_probability: float = .30  # 仅独立上楼列抽样
+    stair_curriculum_batch: int = 20
 
     def __post_init__(self):
         super().__post_init__()
@@ -82,6 +86,7 @@ class Imgo2StairCourseEnvCfg(Imgo2RoughEnvCfg):
             func=rewards.stair_progress, weight=.35, params={"command_name": "base_velocity"},
         )
         self.rewards.stair_platform_success = RewardTermCfg(func=rewards.platform_success, weight=5.)
+        self.rewards.stair_turn_success = RewardTermCfg(func=rewards.turn_success, weight=5.)
         self.rewards.stair_bottom_success = RewardTermCfg(func=rewards.bottom_success, weight=5.)
         self.rewards.stair_swing_time = RewardTermCfg(
             func=rewards.stair_swing_time, weight=.8, params={"command_name": "base_velocity"},
@@ -106,8 +111,10 @@ class Imgo2StairCourseEnvCfg(Imgo2RoughEnvCfg):
             func=walking.illegal_contact,
             params={"sensor_cfg": SceneEntityCfg("contact_forces", body_names="base"), "threshold": 1.},
         )
+        self.terminations.time_out.func = mdp.moving_time_out
         self.terminations.terrain_out_of_bounds = None
         self.terminations.stair_route_failure = TerminationTermCfg(func=mdp.stair_route_failure)
+        self.terminations.turn_complete = TerminationTermCfg(func=mdp.turn_complete, time_out=True)
         self.terminations.fallen = TerminationTermCfg(func=mdp.fallen)
         self.terminations.tile_exit = TerminationTermCfg(func=mdp.tile_exit, time_out=True)
         self.terminations.ascent_only_complete = TerminationTermCfg(func=mdp.ascent_only_complete, time_out=True)

@@ -181,6 +181,11 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
     # set the log directory for the environment (works for all environment types)
     env_cfg.log_dir = log_dir
 
+    stair_cmd = getattr(env_cfg.commands, "base_velocity", None) if hasattr(env_cfg, "commands") else None
+    has_speed_schedule = hasattr(stair_cmd, "speed_stages")
+    if has_speed_schedule:
+        stair_cmd.steps_per_iteration = agent_cfg.num_steps_per_env
+
     # create isaac environment
     env = gym.make(args_cli.task, cfg=env_cfg, render_mode="rgb_array" if args_cli.video else None)
 
@@ -257,6 +262,23 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
             print("[INFO] Warm start: weights/iteration restored; optimizer initialized fresh.", flush=True)
         else:
             runner.load(resume_path)
+
+    if has_speed_schedule and agent_cfg.resume:
+        # 跨任务暖启动从慢速开始；普通续训读取源运行的课程起点。
+        import yaml
+
+        loaded = int(runner.current_learning_iteration)
+        origin = loaded
+        previous_cfg = os.path.join(os.path.dirname(resume_path), "params", "env.yaml")
+        if not args_cli.warm_start and os.path.isfile(previous_cfg):
+            with open(previous_cfg, encoding="utf-8") as stream:
+                saved = yaml.load(stream, Loader=yaml.BaseLoader)
+            prior_command = saved.get("commands", {}).get("base_velocity", {})
+            origin = int(prior_command.get("speed_origin_iteration", loaded))
+        for cfg in (stair_cmd, env.unwrapped.command_manager.get_term("base_velocity").cfg):
+            cfg.speed_origin_iteration = origin
+            cfg.speed_iteration_offset = max(0, loaded - origin)
+        env.reset()
 
     # dump the configuration into log-directory
     dump_yaml(os.path.join(log_dir, "params", "env.yaml"), env_cfg)

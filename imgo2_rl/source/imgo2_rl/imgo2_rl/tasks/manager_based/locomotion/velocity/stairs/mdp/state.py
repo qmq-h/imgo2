@@ -32,6 +32,22 @@ class StairTaskState:
             foot_names, preserve_order=True
         )
         self.success = torch.zeros(env.num_envs, dtype=torch.bool, device=env.device)
+        self.reverse_descent = torch.zeros_like(self.success)
+        self.paused_steps = torch.zeros(env.num_envs, dtype=torch.long, device=env.device)
+        self.turn_episode = torch.zeros_like(self.success)
+        self.turn_active = torch.zeros_like(self.success)
+        self.turn_done = torch.zeros_like(self.success)
+        self.turn_drift = torch.zeros(env.num_envs, device=env.device)
+        self.turn_trigger_x = torch.zeros(env.num_envs, device=env.device)
+        self.turn_goal = torch.zeros_like(self.turn_trigger_x)
+        self.turn_yaw = torch.zeros_like(self.turn_goal)
+        self.turn_last_heading = torch.zeros_like(self.turn_goal)
+        self.turn_origin = torch.zeros((env.num_envs, 2), device=env.device)
+        # 同一路线、难度和正倒方向的普通回合共享成绩；转圈另行统计。
+        groups = cfg.num_rows * 4
+        self.course_attempts = torch.zeros(groups, dtype=torch.long, device=env.device)
+        self.course_wins = torch.zeros_like(self.course_attempts)
+        self.course_decision = torch.zeros_like(self.course_attempts)
         self.success_event = torch.zeros_like(self.success)
         self.hold_time = torch.zeros(env.num_envs, device=env.device)
         self.previous_x = torch.zeros_like(self.hold_time)
@@ -73,6 +89,11 @@ class StairTaskState:
         return step * data[:, 2].reshape(shape) * data[:, 0].reshape(shape) * inside_tile
 
     def reset(self, env_ids, root_positions):
+        self.turn_active[env_ids] = False
+        self.turn_done[env_ids] = False
+        self.turn_drift[env_ids] = 0.
+        self.turn_yaw[env_ids] = 0.
+        self.paused_steps[env_ids] = 0
         self.success[env_ids] = False
         self.success_event[env_ids] = False
         self.hold_time[env_ids] = 0.0
@@ -106,9 +127,26 @@ class StairTaskState:
         )
         self.previous_x = pos[:, 0].clone()
         self.initialized[:] = True
+        command = env.command_manager.get_command("base_velocity")
+        self.paused_steps += self.stairs & (command == 0.).all(dim=1)
+        self._update_turn(data, pos, robot.data.heading_w)
         self._update_success(data, pos)
         self.last_step = env.common_step_counter
         return self
+
+    def _update_turn(self, data, pos, heading):
+        # 正负角增量跨 ±π 连续；反向摆动会抵消，不会累计成一个整圈。
+        delta = heading - self.turn_last_heading
+        self.turn_yaw += torch.atan2(delta.sin(), delta.cos()) * self.turn_active
+        start = self.turn_episode & ~self.turn_active & (pos[:, 0] >= self.turn_trigger_x)
+        self.turn_origin = torch.where(start[:, None], pos[:, :2], self.turn_origin)
+        self.turn_active |= start
+        self.turn_last_heading.copy_(heading)
+        self.turn_drift = torch.linalg.vector_norm(pos[:, :2] - self.turn_origin, dim=1)
+        supported = (self.env.scene["contact_forces"].data.net_forces_w[:, self.contact_ids, 2] > 1.).sum(1) >= 2
+        self.turn_done = (self.turn_active & (self.turn_yaw * self.turn_goal.sign() >= self.turn_goal.abs())
+                          & supported & (self.turn_drift <= .25) & (pos[:, 0] >= data[:, 4]) & (pos[:, 0] < data[:, 5])
+                          & (-self.env.scene["robot"].data.projected_gravity_b[:, 2] > .85))
 
     def _update_success(self, data, pos):
         env = self.env
@@ -123,7 +161,7 @@ class StairTaskState:
         hold_s = env.cfg.stairs_success_hold_s - 1e-6
 
         on_platform = (
-            in_route & supported & ~from_top
+            in_route & supported & ~from_top & ~self.turn_episode
             & (foot_x > data[:, 5, None] + .08).all(dim=1)
             & (foot_x < data[:, PLATFORM_END, None] - .04).all(dim=1)
             & at_support_height(foot_z, pos[:, 2], data[:, 6])
