@@ -15,6 +15,7 @@ struct KeyEvent {
 };
 class DeploymentInput {
 public:
+    explicit DeploymentInput(bool pitch=false):pitch_(pitch) {}
     KeyEvent feed(char c) {
         // Ignore terminal escape sequences (arrows/function keys), including their final A/D.
         if(escape_) {
@@ -26,7 +27,8 @@ public:
         if(c=='\r') c='\n';
         if(c=='\n') {
             int digit=-1;
-            if(!overflow_ && line_.size()==1 && (line_[0]=='0' || line_[0]=='1' || line_[0]=='2' || line_[0]=='9')) digit=line_[0]-'0';
+            if(!overflow_ && line_.size()==1 && (line_[0]=='0' || line_[0]=='1' || line_[0]=='2' || line_[0]=='9' ||
+                line_[0]=='4' || (pitch_ && line_[0]=='3'))) digit=line_[0]-'0';
             line_.clear();overflow_=false;
             return digit<0?KeyEvent{}:KeyEvent{KeyEvent::Kind::State,digit,0};
         }
@@ -42,6 +44,7 @@ private:
     void append(char c) {if(line_.size()<32) line_+=c;else overflow_=true;}
     std::string line_;
     bool overflow_=false;
+    bool pitch_=false;
     int escape_=0;
 };
 enum class InputStatus {Waiting, Character, Closed};

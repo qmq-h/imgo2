@@ -21,6 +21,8 @@ struct RobotState {
 struct PolicyResult {
     go::Targets command; // Policy-order logical output-side units.
     std::vector<float> actions; // Clipped network action, never offset position.
+    std::vector<float> observation; // Exact 45D input that produced `actions`.
+    Velocity velocity{{0,0,0}}; // Velocity input of that same inference.
     Clock::time_point generated{},observed{};
     uint64_t generation=0,sequence=0;
     std::string error;

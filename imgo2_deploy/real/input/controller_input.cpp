@@ -62,6 +62,8 @@ struct ControllerInput::Impl {
     std::array<bool, ABS_MAX + 1> has_abs_info{};
     std::array<int, ABS_MAX + 1> axis{};
     std::array<bool, KEY_MAX + 1> pressed{};
+    bool left_trigger_held = false;
+    bool left_button_held = false;
     std::string error;
 
     float signedValue(int code) const {
@@ -77,12 +79,20 @@ struct ControllerInput::Impl {
         return std::clamp(2.f * normalized - 1.f, -1.f, 1.f);
     }
 
-    void fillAxes(GamepadCommand& command) const {
+    void fillAxes(GamepadCommand& command) {
         // xpad 约定：X 左负右正，Y 上负下正，RX 左负右正。
         // 需求：上推/左推为速度正，右推角速度为正。
         command.vx = applyDeadzone(-signedValue(ABS_Y), deadzone);
         command.vy = applyDeadzone(-signedValue(ABS_X), deadzone);
         command.wz = applyDeadzone(signedValue(ABS_RX), deadzone);
+        // Left trigger: xpad reports LT on ABS_Z (0..255, rest 0 -> signed -1);
+        // also accept ABS_GAS and the BTN_TL2 digital trigger. Only the press edge
+        // toggles capture; holding it does not repeat.
+        const float lt = std::max(applyDeadzone(signedValue(ABS_Z), deadzone),
+                                  applyDeadzone(signedValue(ABS_GAS), deadzone));
+        const bool pressed = left_button_held || lt > 0.5f;
+        if(pressed && !left_trigger_held) command.toggle_capture = true;
+        left_trigger_held = pressed;
     }
 };
 
@@ -110,6 +120,8 @@ bool ControllerInput::open(const std::string& device, float deadzone, std::strin
     impl_->axis.fill(0);
     impl_->pressed.fill(false);
     impl_->has_abs_info.fill(false);
+    impl_->left_trigger_held = false;
+    impl_->left_button_held = false;
 
     std::array<unsigned char, (EV_MAX + 7) / 8 + 1> ev_bits{};
     std::array<unsigned char, (ABS_MAX + 7) / 8 + 1> abs_bits{};
@@ -139,6 +151,8 @@ void ControllerInput::close() {
         impl_->fd = -1;
         impl_->axis.fill(0);
         impl_->pressed.fill(false);
+        impl_->left_trigger_held = false;
+        impl_->left_button_held = false;
     }
 }
 
@@ -193,7 +207,11 @@ ControllerPoll ControllerInput::poll(GamepadCommand& command) {
                             if (event.code == BTN_SOUTH) command.stand = true;
                             else if (event.code == BTN_EAST) command.lie_down = true;
                             else if (event.code == BTN_WEST) command.enter_ppo = true;
+                            else if (event.code == BTN_NORTH) command.enter_pitch = true; // X
+                            else if (event.code == BTN_TL) command.enter_go_test = true; // LB
+                            else if (event.code == BTN_TL2) impl_->left_button_held = true; // LT digital
                         }
+                        if (event.code == BTN_TL2) impl_->left_button_held = event.value != 0;
                     } else if (event.type == EV_ABS && event.code <= ABS_MAX) {
                         impl_->axis[event.code] = event.value;
                     }

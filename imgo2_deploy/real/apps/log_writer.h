@@ -41,10 +41,11 @@ struct PolicySample {
     std::int64_t t_wall_ms = 0;
     std::uint64_t tick = 0, generation = 0;
     std::uint8_t mode = 0;
-    float cmd[3]{};
-    float obs[45]{};
-    float act[12]{};
-    float result_age_ms = 0, obs_age_ms = 0;
+    float cmd[3]{};          // exact velocity input of this inference
+    float obs[45]{};         // exact 45D input that produced act
+    float act[12]{};         // output of the same inference
+    float input_captured_ms = 0, result_generated_ms = 0; // ms since log start
+    float result_age_ms = 0, obs_age_ms = 0; // ages at write (result / input)
 };
 
 // 打开时一次写入 meta.json 的自描述内容（由调用方拼好片段，写线程不依赖工程类型）。

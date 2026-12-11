@@ -7,6 +7,7 @@
  *   duration=0 表示一直跑；IMU 默认用实测姿态 (1.076,-1.613,-76.094)°，水平用 --imu-rpy 0,0,0。
  * ---------------------------------------------------------------------------- */
 #include "apps/runtime.h"
+#include "apps/center_pitch_check.h"
 #include "apps/deployment_input.h"
 #include "apps/deployment_paths.h"
 #include "config/deployment_config.h"
@@ -79,6 +80,11 @@ std::string panel(const go_fsm::RobotFSM& fsm,const go::Targets& target,
                   const std::vector<float>& actions,bool gamepad) {
     std::ostringstream out;
     out<<"State: "<<stateName(fsm)<<" | OFFLINE\n";
+    if(fsm.mode()==Mode::Pitch || fsm.mode()==Mode::PitchReturn)
+        out<<"Pitch target(deg): "<<fsm.pitchDegrees()<<" | X/0 return | D up / A down / Space hold\n";
+    if(fsm.mode()==Mode::GoTest)
+        out<<"GO_TEST leg/joint: "<<fsm.goTestLeg()<<"/"<<fsm.goTestJoint()
+           <<" | index="<<fsm.goTestIndex()<<" | A/0 returns\n";
     out<<"Target(rad)       Hip         Thigh         Shank\n";
     const char* legs[]={"FL","FR","BL","BR"};
     out<<std::fixed<<std::setprecision(6);
@@ -105,9 +111,88 @@ std::string panel(const go_fsm::RobotFSM& fsm,const go::Targets& target,
     out<<std::setprecision(2)<<"cmd: "<<v[0]<<" "<<v[1]<<" "<<v[2]
        <<" | seq="<<sequence<<" | PD="<<target.kp[0]<<"/"<<target.kd[0]<<'\n';
     out<<"Limit: "<<(limit==go::ClampResult::Clamped?"CLAMP":"OK")<<" | "<<message<<'\n';
-    out<<(gamepad?"A stand | B lie | Y PPO | left/right sticks | Ctrl+C exits\n"
-                  :"0/1/2/9 + Enter | WASDQE / Space | Ctrl+C exits\n");
+    out<<(gamepad?"A stand | B lie | Y PPO | X pitch | LB GO_TEST | left/right sticks | Ctrl+C exits\n"
+                  :"0/1/2/9/4 + Enter | 3+Enter pitch toggle | 4 GO_TEST | D/A/Space in pitch | WASDQE in PPO | Ctrl+C exits\n");
     return out.str();
+}
+
+// Scripted pure-software verification of GO_TEST: one selected joint follows
+// the configured sine around its entry angle, all other joints hold stand_pose,
+// and A returns to Stand/StandHold. Run: fsm_check --go-test
+int runGoTest(const imgo2_sdk::DeploymentConfig& deployment,
+              const imgo2_sdk::PolicyConfig& policy,const go::MotorConfig& motors,
+              const imgo2_sdk::RobotAdapter& adapter) {
+    std::vector<float> q,dq(12,0);
+    for(const auto& bus:motors.buses)
+        q.insert(q.end(),bus.start_pose_rad.begin(),bus.start_pose_rad.end());
+    const auto start=Clock::now();auto now=start;
+    go_fsm::RobotFSM fsm(policy,deployment,motors,adapter,q,start);
+    auto raw=feedback(q,dq,now);
+    std::vector<float> last_kp,last_kd;
+    auto step=[&](double seconds) {
+        const auto end=now+std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(seconds));
+        while(now<end) {
+            now+=std::chrono::milliseconds(deployment.control_ms);
+            raw=feedback(q,dq,now);
+            auto target=fsm.update(raw,imgo2_sdk::PolicyResult{},now);
+            if(go::Safety::clamp(target,motors.limits)==go::ClampResult::Rejected)
+                throw std::runtime_error("go-test: safety rejected target");
+            q=target.q;dq=target.dq;
+            last_kp=target.kp;last_kd=target.kd;
+        }
+    };
+    auto gp=[&](bool stand) {
+        imgo2_input::GamepadCommand command;command.connected=true;command.stand=stand;
+        return fsm.gamepad(command,raw,now);
+    };
+    int failures=0;
+    auto check=[&](bool ok,const std::string& what) {
+        std::cout<<(ok?"PASS: ":"FAIL: ")<<what<<'\n';
+        if(!ok) ++failures;
+    };
+    std::cout<<std::fixed<<std::setprecision(6);
+    gp(true);
+    check(fsm.mode()==Mode::Standing,"0 starts Standing");
+    fsm.request(4,raw,now);
+    check(fsm.mode()==Mode::Standing,"GO_TEST rejected while Standing");
+    step(deployment.stand_s+0.2);
+    step(deployment.settle_s+0.2);
+    check(fsm.mode()==Mode::StandHold,"stand -> StandHold");
+    const int idx=fsm.goTestIndex();
+    check(idx>=0 && idx<12,"GO_TEST leg/joint parsed");
+    const double q0=double(q[size_t(idx)]);
+    const auto reply=fsm.request(4,raw,now);
+    check(fsm.mode()==Mode::GoTest,"4 from StandHold -> GO_TEST");
+    step(0.25);
+    const double expected=q0+deployment.go_test_amplitude_rad*
+        std::sin(2.0*my_myth::pi*deployment.go_test_frequency_hz*0.25);
+    check(std::abs(double(q[size_t(idx)])-expected)<1e-4,
+          "GO_TEST selected joint follows the small sine position");
+    check(std::abs(double(dq[size_t(idx)]))<1e-9,
+          "GO_TEST selected velocity target stays zero (not dq/dt)");
+    step(deployment.blend_s+0.05);
+    const double expected_after_blend=q0+deployment.go_test_amplitude_rad*
+        std::sin(2.0*my_myth::pi*deployment.go_test_frequency_hz*(0.25+deployment.blend_s+0.05));
+    check(std::abs(double(q[size_t(idx)])-expected_after_blend)<1e-4,
+          "GO_TEST selected joint keeps the small sine after the gain blend");
+    check(std::abs(double(dq[size_t(idx)]))<1e-9,
+          "GO_TEST selected velocity target still zero after the gain blend");
+    bool gains=last_kp.size()==12 && last_kd.size()==12;
+    for(int i=0;gains &&i<12;++i)
+        if(std::abs(double(last_kp[size_t(i)])-deployment.go_test_kp)>1e-6 ||
+           std::abs(double(last_kd[size_t(i)])-deployment.go_test_kd)>1e-6) gains=false;
+    check(gains,"GO_TEST all 12 joints use 25/0.8 after blend");
+    bool others=true;
+    for(int i=0;i<12;++i)
+        if(i!=idx && std::abs(double(q[size_t(i)])-double(deployment.stand_pose[size_t(i)]))>1e-6) others=false;
+    check(others,"GO_TEST other 11 joints hold stand_pose");
+    gp(true);
+    check(fsm.mode()==Mode::Standing,"A in GO_TEST -> Standing");
+    step(deployment.stand_s+0.2);
+    check(fsm.mode()==Mode::StandHold,"GO_TEST returns to StandHold");
+    std::cout<<(failures?"GO_TEST TEST FAIL":"GO_TEST TEST PASS")
+             <<" ("<<failures<<" failures)\n";
+    return failures?1:0;
 }
 }
 
@@ -116,13 +201,19 @@ int main(int argc,char** argv) try {
     auto config_file=go_app::executableDirectory()/"config/deployment.yaml";
     double duration_s=0;
     std::string controller_device;
+    bool pitch_test=false,go_test=false,keyboard=false;
     for(int i=1;i<argc;++i) {
         const std::string arg=argv[i];
         if(arg=="--help") {
             std::cout<<"fsm_check [--policy-dir directory] [--config file] [--duration seconds]\n"
                          "          [--controller-device path]\n"
                          "          [--imu-rpy roll,pitch,yaw(deg)] [--imu-gyro x,y,z(rad/s)]\n"
+                         "          [--pitch-test] [--go-test] [--keyboard]\n"
+                         "Centered Pitch: 3+Enter toggle, D up / A down / Space hold; 0 returns.\n"
+                         "GO_TEST: 4+Enter (or gamepad LB) from StandHold; A/0 returns.\n"
                          "Deployment FSM/keyboard/PPO with simulated feedback; no hardware opened.\n"
+                         "  --pitch-test  run the scripted pitch-mode verification and exit.\n"
+                         "  --go-test     run the scripted GO_TEST verification and exit.\n"
                          "0/1/2/9 + Enter: stand/PPO/AMP placeholder/crouch then unload.\n"
                          "WASDQE immediate; Space zero; Ctrl+C exits. Duration 0 runs indefinitely.\n"
                          "IMU defaults are the measured robot attitude (1.076/-1.613/-76.094 deg,\n"
@@ -132,6 +223,9 @@ int main(int argc,char** argv) try {
         if(arg=="--policy-dir" && i+1<argc) policy_root=argv[++i];
         else if(arg=="--config" && i+1<argc) config_file=argv[++i];
         else if(arg=="--controller-device" && i+1<argc) controller_device=argv[++i];
+        else if(arg=="--pitch-test") pitch_test=true;
+        else if(arg=="--go-test") go_test=true;
+        else if(arg=="--keyboard") keyboard=true;
         else if(arg=="--duration" && i+1<argc) {
             const std::string value=argv[++i];size_t used=0;duration_s=std::stod(value,&used);
             if(used!=value.size() || !std::isfinite(duration_s) || duration_s<0)
@@ -178,6 +272,13 @@ int main(int argc,char** argv) try {
     std::vector<float> simulated_q,simulated_dq(12,0);
     for(const auto& bus:motors.buses)
         simulated_q.insert(simulated_q.end(),bus.start_pose_rad.begin(),bus.start_pose_rad.end());
+    if(keyboard) deployment.input_source=imgo2_sdk::InputSource::Keyboard;
+    if(go_test) return runGoTest(deployment,policy,motors,adapter);
+    if(pitch_test) {
+        if(!deployment.center_pitch_enabled)
+            throw std::invalid_argument("--pitch-test requires center_pitch_enabled=true (legacy PitchState removed)");
+        return go_app::runCenteredPitchCheck(deployment,policy,motors,adapter);
+    }
     imgo2_sdk::PolicyRunner runner(policy);runner.load(deployment.torch_threads);runner.warmup();
     const auto start=Clock::now();
     const bool gamepad=deployment.input_source==imgo2_sdk::InputSource::Gamepad;
@@ -197,7 +298,7 @@ int main(int argc,char** argv) try {
         [&]{runner.reset();},deployment.policy_ms,deployment.result_timeout_ms);
     go_app::StopSignals signals;
     go_app::TerminalInput terminal;
-    go_app::DeploymentInput input;
+    go_app::DeploymentInput input(deployment.center_pitch_enabled);
     imu_sensor::TerminalDisplay display;
     worker.start();
     auto next=start,refresh=start;

@@ -36,7 +36,13 @@ RobotFSM::RobotFSM(const imgo2_sdk::PolicyConfig& policy,const imgo2_sdk::Deploy
     machine_.addState(std::unique_ptr<State>(new states::HoldState(c_,"StandHold")));
     machine_.addState(std::unique_ptr<State>(new states::PPOState(c_)));
     auto down=std::unique_ptr<states::PassiveState>(new states::PassiveState(c_));crouch_=down.get();machine_.addState(std::move(down));
+    auto go_test=std::unique_ptr<states::GoTestState>(new states::GoTestState(c_,motors_));go_test_=go_test.get();machine_.addState(std::move(go_test));
     machine_.addState(std::unique_ptr<State>(new states::FaultState(c_)));
+    if(settings.center_pitch_enabled) {
+        machine_.addState(std::unique_ptr<State>(new states::CenterPitchState(c_,motors_.limits)));
+        auto back=std::unique_ptr<states::CenterPitchState>(new states::CenterPitchState(c_,motors_.limits,true));
+        center_return_=back.get();machine_.addState(std::move(back));
+    }
     machine_.start(now);
 }
 void RobotFSM::change(Mode mode,const char* name,Clock::time_point now) {
@@ -67,9 +73,20 @@ std::string RobotFSM::request(int digit,const real_hardware::HardwareState& h,Cl
     // 不要静默：Fault 下按 1 以前什么都不打印，看起来像"按键没反应"。
     if(mode_==Mode::Fault)
         return "故障中（" + error_ + "）：1 不会进入 PPO；排除故障后重启程序，或按 0/9 走安全流程";
+    if(c_.settings.center_pitch_enabled) {
+        if((digit==0 || digit==3) && mode_==Mode::Pitch) {
+            change(Mode::PitchReturn,"PitchReturn",now);
+            return "中心俯仰：开始1秒身体轨迹回站，回站及站稳前不能进入PPO";
+        }
+        if(digit==3) {
+            if(!ready(h,now)) return "中心俯仰仅在StandHold且站立稳定后可进入";
+            change(Mode::Pitch,"PitchCentered",now);
+            return "中心俯仰：右仰/左俯，松杆保持；X/A回站；禁止直接进入PPO";
+        }
+    }
     if(digit==2) return "AMP未开放，保持当前状态";
     std::string error;
-    if(digit==0 && (mode_==Mode::InitialHold || mode_==Mode::Passive || mode_==Mode::PPO)) {
+    if(digit==0 && (mode_==Mode::InitialHold || mode_==Mode::Passive || mode_==Mode::PPO || mode_==Mode::GoTest)) {
         const bool returning=mode_==Mode::PPO;
         const double duration=returning?c_.settings.return_stand_s:c_.settings.stand_s;
         if(beginMotion(Mode::Standing,"Stand",stand_goal_,duration,h,now,error))
@@ -79,6 +96,12 @@ std::string RobotFSM::request(int digit,const real_hardware::HardwareState& h,Cl
     if(digit==9 && (mode_==Mode::StandHold || mode_==Mode::PPO)) {
         if(beginMotion(Mode::Crouching,"LieDown",c_.settings.crouch_pose,c_.settings.crouch_s,h,now,error)) return "开始趴下";
         return "轨迹拒绝: "+error;
+    }
+    if(digit==4) {
+        if(mode_!=Mode::StandHold) return "GO_TEST 仅 StandHold 可进入（先站起并站稳）";
+        if(!ready(h,now)) return "GO_TEST 仅站立稳定后可进入（等待 StandHold settle）";
+        change(Mode::GoTest,"GO_TEST",now);
+        return "GO_TEST：指定关节正弦响应测试（A/0 回站立）";
     }
     if(digit==1 && mode_==Mode::Standing)
         return "尚未就绪：站立轨迹未完成，完成并稳定后请重新输入1+回车";
@@ -161,6 +184,7 @@ const go::Targets& RobotFSM::update(const real_hardware::HardwareState& h,const 
     try {machine_.update(now);}
     catch(const std::exception& e) {fault(e.what(),now);machine_.update(now);}
     if(mode_==Mode::Standing && stand_->finished()) change(Mode::StandHold,"StandHold",now);
+    if(mode_==Mode::PitchReturn && center_return_->finished()) change(Mode::StandHold,"StandHold",now);
     if(mode_==Mode::Crouching && crouch_->unloaded()) {
         // PassiveState keeps running with zero gains; no restart or re-zero of hardware.
         mode_=Mode::Passive;++c_.generation;velocity_={{0,0,0}};settling_=false;
@@ -171,13 +195,25 @@ std::string RobotFSM::gamepad(const imgo2_input::GamepadCommand& command,
                               const real_hardware::HardwareState& h,Clock::time_point now) {
     if(!command.connected) {
         if(mode_==Mode::PPO) velocity_={{0,0,0}}; // 断线/未连接时不允许残留速度
+        if(c_.settings.center_pitch_enabled) c_.center_pitch_axis=0;
         return {};
     }
     std::string message;
-    // 一次只处理一个状态键；A/B/Y 同时按下时按 站起 > 趴下 > PPO 的优先级。
-    if(command.stand) message=request(0,h,now);
+    // 一次只处理一个状态键；A/B/Y/X 同时按下时按 站起 > 趴下 > PPO > Pitch 的优先级。
+    // Pitch 下按 Y 只提示，不调用 request(1)，保证“俯仰模式不能进 PPO”。
+    if(mode_==Mode::Pitch && command.enter_ppo) {
+        message="俯仰模式不能进 PPO：先按 A/0 回站立，站稳后再按 Y";
+    }
+    else if(command.stand) message=request(0,h,now);
     else if(command.lie_down) message=request(9,h,now);
     else if(command.enter_ppo) message=request(1,h,now);
+    else if(command.enter_go_test) message=request(4,h,now);
+    else if(command.enter_pitch && c_.settings.center_pitch_enabled) message=request(3,h,now);
+    else if(command.enter_pitch) message="中心俯仰未启用（center_pitch_enabled=false），旧 PitchState 已删除";
+    if(c_.settings.center_pitch_enabled) {
+        const float axis=std::isfinite(command.wz)?command.wz:0.f;
+        c_.center_pitch_axis=mode_==Mode::Pitch ? (axis>0 ? 1 : axis<0 ? -1 : 0) : 0;
+    }
     if(mode_==Mode::PPO) {
         const auto& limits=c_.settings.velocity_limits;
         const auto scale=[&](float value,float limit) {
@@ -190,6 +226,12 @@ std::string RobotFSM::gamepad(const imgo2_input::GamepadCommand& command,
 }
 
 void RobotFSM::velocity(char key) {
+    if(c_.settings.center_pitch_enabled && mode_==Mode::Pitch) {
+        if(key=='d') c_.center_pitch_axis=1;
+        else if(key=='a') c_.center_pitch_axis=-1;
+        else if(key==' ') c_.center_pitch_axis=0;
+        return;
+    }
     if(mode_!=Mode::PPO) return;
     if(key==' ') {velocity_={{0,0,0}};return;}
     int axis=-1;float step=0;

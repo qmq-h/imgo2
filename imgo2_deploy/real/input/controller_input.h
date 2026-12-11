@@ -20,6 +20,9 @@ struct GamepadCommand {
     float vx = 0.f;
     float vy = 0.f;
     float wz = 0.f;
+    bool enter_pitch = false; // X (appended; existing positional initializers stay valid)
+    bool enter_go_test = false; // LB (appended)
+    bool toggle_capture = false; // left trigger edge: start/stop one GO_TEST capture group
 };
 
 enum class ControllerPoll { Ok, Disconnected, Error };

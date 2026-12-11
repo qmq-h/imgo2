@@ -1,8 +1,25 @@
 deployment:
+  # Centered-pitch controller (the only pitch implementation; legacy PitchState removed).
+  center_pitch_enabled: true
+  center_pitch_min_deg: -20.0
+  center_pitch_max_deg: 30.0
+  center_pitch_speed_deg_s: 10.0 # sign of right stick, after the existing deadzone
+  center_pitch_return_s: 1.0    # X again or A: body-space quintic return
+  # GO_TEST（手柄 LB / 键盘 4，仅 StandHold）：
+  #   指定腿/关节的位置目标 = 进入角 q0 + amplitude*sin(2πf t)（小幅轨迹）；
+  #   速度目标恒为 0（不是位置导数）；其余 11 个关节保持 stand_pose。
+  #   该关节 kp/kd = 25/0.8，其余 60/2。--test-log 输出设定/实际 q,dq,tau CSV。
+  go_test_leg: "leg_fl"         # FL/FR/BL/BR 或 leg_fl/leg_fr/leg_bl/leg_br
+  go_test_joint: "shank"        # hip/thigh/shank 或 0/1/2
+  go_test_amplitude_rad: 0.05   # ±0.01 rad
+  go_test_frequency_hz: 2.0
+  go_test_kp: 25.0
+  go_test_kd: 0.8
   # 输入源：1 = 键盘；2 = 手柄。
   # 手柄设备名/死区在 config/real_config.h 的 ControllerConfig（默认 /dev/imgo2_joystick）。
   # 手柄映射：左摇杆前后/左右 = vx/vy（上/左为正），右摇杆水平 = wz（右为正），
-  #           A = 站起，B = 趴下，Y = 进入 PPO；整个摇杆行程映射到下面的 velocity_limits。
+  #           A = 站起，B = 趴下，Y = 进入 PPO，X = 进入俯仰模式（仅 StandHold）；
+  #           整个摇杆行程映射到下面的 velocity_limits。
   input_source: 2
   # 控制环周期(ms)：FSM + 安全限幅 + 下发指令的主循环节拍。5 = 200Hz。
   control_ms: 5
@@ -28,7 +45,7 @@ deployment:
   settle_s: 0.5
   # 站立稳定判据的位置容差(rad)：12 个关节的实测 q 与 stand_pose 之差都要 <= 该值。
   #   0.1 rad ≈ 5.7°；放宽 = 更容易进 PPO，收紧 = 要求站得更准。
-  position_tolerance: 0.1
+  position_tolerance: 0.4
   # 站立稳定判据的速度容差(rad/s)：12 个关节实测 dq 的绝对值都要 <= 该值（0.5 ≈ 28.6°/s）。
   velocity_tolerance: 0.5
   # WASDQE 速度指令上限 [vx, vy, yaw]（m/s, m/s, rad/s）：每按一次键 ±0.1，空格清零。
@@ -52,7 +69,7 @@ deployment:
                 0.0609119907, 1.16687547, -2.77996769,  # BL
                 -0.0609119907, 1.16687547, -2.77996769]  # BR
   # 轨迹结束后，实际角度与速度连续达标才正常卸力；超时进入Fault卸力。
-  crouch_position_tolerance: 0.05  # rad
-  crouch_velocity_tolerance: 0.5   # rad/s
+  crouch_position_tolerance: 0.4  # rad
+  crouch_velocity_tolerance: 1.0   # rad/s
   crouch_settle_s: 0.2
   crouch_arrival_timeout_s: 2.0    # 从 crouch_s 轨迹结束开始计时

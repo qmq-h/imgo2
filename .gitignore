@@ -110,8 +110,12 @@ MUJOCO_LOG.TXT
 *.tgz
 *.tar.gz
 *.rar
+*.7z
 temp_extract*/
 *.tmp
+
+# 部署机本地临时分析目录（不入库）
+/.tmp_*/
 
 # ---------- 编辑器与系统 ----------
 .vscode/

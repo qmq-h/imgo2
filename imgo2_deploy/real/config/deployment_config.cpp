@@ -31,6 +31,18 @@ void DeploymentConfig::validate() const {
         throw std::invalid_argument("invalid crouch arrival limits/times");
     if(crouch_pose.size()!=12) throw std::invalid_argument("crouch requires 12 joints");
     for(float v:crouch_pose) if(!std::isfinite(v)) throw std::invalid_argument("nonfinite crouch pose");
+    if(center_pitch_enabled &&
+       (!std::isfinite(center_pitch_min_deg) || center_pitch_min_deg < -20 || center_pitch_min_deg >= 0 ||
+        !std::isfinite(center_pitch_max_deg) || center_pitch_max_deg > 30 || center_pitch_max_deg <= 0 ||
+        !std::isfinite(center_pitch_speed_deg_s) || center_pitch_speed_deg_s <= 0 ||
+        !std::isfinite(center_pitch_return_s) || center_pitch_return_s <= 0))
+        throw std::invalid_argument("invalid centered pitch range/speed/return");
+    if(go_test_leg.empty() || go_test_joint.empty() ||
+       !std::isfinite(go_test_amplitude_rad) || go_test_amplitude_rad<=0 ||
+       !std::isfinite(go_test_frequency_hz) || go_test_frequency_hz<=0 ||
+       !std::isfinite(go_test_kp) || go_test_kp<0 ||
+       !std::isfinite(go_test_kd) || go_test_kd<0)
+        throw std::invalid_argument("invalid GO_TEST leg/joint/amplitude/frequency/gains");
     std::set<int> ids(policy_to_hardware.begin(),policy_to_hardware.end());
     if(policy_to_hardware.size()!=12 || ids.size()!=12 || *ids.begin()!=0 || *ids.rbegin()!=11)
         throw std::invalid_argument("policy_to_hardware must be a permutation of 0..11");
@@ -46,6 +58,10 @@ DeploymentConfig DeploymentConfig::load(const std::filesystem::path& path) {
     READ(stand_pose) READ(crouch_pose) READ(policy_to_hardware)
     READ(crouch_settle_s) READ(crouch_arrival_timeout_s)
     READ(crouch_position_tolerance) READ(crouch_velocity_tolerance)
+    READ(center_pitch_enabled) READ(center_pitch_min_deg) READ(center_pitch_max_deg)
+    READ(center_pitch_speed_deg_s) READ(center_pitch_return_s)
+    READ(go_test_leg) READ(go_test_joint) READ(go_test_amplitude_rad)
+    READ(go_test_frequency_hz) READ(go_test_kp) READ(go_test_kd)
 #undef READ
     if(root["velocity_limits"]) {
         auto v=root["velocity_limits"].as<std::vector<float>>();

@@ -9,7 +9,7 @@ namespace go_app {
 namespace {
 
 constexpr int kRobotColumns = 153;
-constexpr int kPolicyColumns = 67;
+constexpr int kPolicyColumns = 69;
 
 // 快速数字格式化（只在写线程里用）。
 void num(std::string& out, float v, int precision = 5) {
@@ -77,7 +77,7 @@ void writePolicyHeader(std::FILE* f) {
     std::string h = "t_mono_ms,t_wall_ms,tick,gen,mode,cmd_vx,cmd_vy,cmd_wz";
     headerGroup(h, "obs", 45);
     headerGroup(h, "act", 12);
-    h += ",result_age_ms,obs_age_ms\n";
+    h += ",input_captured_ms,result_generated_ms,result_age_ms,obs_age_ms\n";
     if (f) { std::fwrite(h.data(), 1, h.size(), f); std::fflush(f); }
 }
 } // namespace
@@ -120,7 +120,7 @@ bool RunLogger::open(const std::string& dir, const LogMeta& meta, int max_mb, st
         std::fprintf(m,
                      "  \"orders\": {\"robot\": \"硬件顺序（总线顺序 x 电机顺序）\","
                      " \"policy\": \"策略顺序（policy_to_hardware 的逆）\","
-                     " \"policy_csv\": \"obs 为策略顺序、act 为策略顺序\"},\n");
+                     " \"policy_csv\": \"obs/act 为同一次推理；obs 是产生 act 的精确输入，cmd 是该次推理的速度输入；input_captured/result_generated 为相对日志起点的 ms\"},\n");
         std::fprintf(m, "  \"obs_layout\": {\"0-2\": \"gyro*ang_vel_scale\", \"3-5\": \"projected_gravity\","
                         " \"6-8\": \"cmd*commands_scale\", \"9-20\": \"(q-default)*dof_pos_scale\","
                         " \"21-32\": \"dq*dof_vel_scale\", \"33-44\": \"上一版动作\","
@@ -208,6 +208,8 @@ void RunLogger::prow(const PolicySample& s, std::string& o) {
     for (int i = 0; i < 3; ++i) { num(o, s.cmd[i], 4); o += ','; }
     for (int i = 0; i < 45; ++i) { num(o, s.obs[i], 6); o += ','; }
     for (int i = 0; i < 12; ++i) { num(o, s.act[i], 5); o += ','; }
+    num(o, s.input_captured_ms, 3); o += ',';
+    num(o, s.result_generated_ms, 3); o += ',';
     num(o, s.result_age_ms, 2); o += ',';
     num(o, s.obs_age_ms, 2); o += '\n';
 }
