@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "four distinct unchanged original runs",
+    "80-epoch histories, validation minima, finite normalization, checkpoint hashes",
+    "three completed paired cases, bit-identical PD repeats, all-axis metrics and phases"
+  ],
+  "limitation": "provenance and result contracts; not motor calibration or sim2real validation"
+}

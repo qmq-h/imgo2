@@ -1,0 +1,42 @@
+{
+  "passed": true,
+  "total_executed_runs": 84,
+  "final_distinct_runs": 68,
+  "groups": {
+    "main": {
+      "runs": 44,
+      "failures": [
+        {
+          "run": "backward/real_imu",
+          "reason": "tilt_or_low_base at 2.3125s"
+        }
+      ]
+    },
+    "supplement": {
+      "runs": 8,
+      "failures": []
+    },
+    "channel": {
+      "runs": 8,
+      "failures": []
+    },
+    "plant": {
+      "runs": 8,
+      "failures": [
+        {
+          "run": "backward/kp_lower",
+          "reason": "fall at 3.8670"
+        },
+        {
+          "run": "backward/both",
+          "reason": "fall at 6.1375"
+        }
+      ]
+    },
+    "correction": {
+      "runs": 16,
+      "failures": []
+    }
+  },
+  "scope": "provenance, explicit failures, score validity; does not identify real hardware causality"
+}

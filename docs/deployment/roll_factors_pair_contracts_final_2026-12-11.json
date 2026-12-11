@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "checks": [
+    "60 effective closed-loop actor traces use previous inference action exactly",
+    "common initial snapshots bit-identical after timing correction",
+    "pulse/no-pulse pairs bit-identical before t=4s",
+    "all PD gain target vectors identical including failed prefixes"
+  ]
+}

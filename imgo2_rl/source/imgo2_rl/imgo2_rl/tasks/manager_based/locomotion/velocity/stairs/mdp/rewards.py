@@ -117,12 +117,12 @@ def high_platform_success(env):
     return platform_success(env) * (height >= 0.15)
 
 
-class DescentFootPlacementReward(ManagerTermBase):
-    """Pay each foot only when it takes load on a new, lower tread."""
+class _NewTreadReward(ManagerTermBase):
+    """Remember each foot’s furthest rewarded tread within this episode."""
 
     def __init__(self, cfg, env):
         super().__init__(cfg, env)
-        # 为每个环境的四只脚分别记录本回合已获奖的最深台阶编号。
+        # 为每个环境的四只脚分别记录本回合已获奖的最大台阶编号。
         self.best_step = torch.zeros(
             (env.num_envs, 4), dtype=torch.long, device=env.device
         )
@@ -130,6 +130,39 @@ class DescentFootPlacementReward(ManagerTermBase):
     def reset(self, env_ids=None):
         selection = slice(None) if env_ids is None else env_ids
         self.best_step[selection] = 0
+
+class AscentFootPlacementReward(_NewTreadReward):
+    """Reward the first loaded placement of each foot on each higher tread."""
+
+    def __call__(self, env, command_name):
+        state = task_state(env).update()
+        robot = env.scene["robot"]
+        feet = robot.data.body_pos_w[:, state.foot_ids] - env.scene.env_origins[:, None, :]
+        support = env.scene["contact_forces"].data.net_forces_w[:, state.contact_ids, 2] > 5.
+        geometry = state.geometry
+        ground_z = state.height_at(feet[:, :, :2])
+        step = torch.round(ground_z / geometry[:, 2, None].clamp_min(.001)).long()
+        # 脚要越过该级立板至少 4 cm、靠近踏面且承重。前进指令结束时停发。
+        edge_x = geometry[:, 4, None] + (step - 1) * geometry[:, 3, None]
+        clearance = feet[:, :, 2] - ground_z
+        eligible = (
+            ascending_section(env, state, command_name)
+            & ~env.termination_manager.terminated
+            & (support.sum(dim=1) >= 2)
+        )
+        new_tread = (
+            eligible[:, None] & support & (step > self.best_step)
+            & (feet[:, :, 0] >= edge_x + .04)
+            & (feet[:, :, 1].abs() < geometry[:, 9, None])
+            & (clearance >= -.015) & (clearance <= .08)
+        )
+        # 同一脚反复踩同一级只能得一次分，四脚都踩上新一级合计 1 个原始事件。
+        self.best_step = torch.where(new_tread, step, self.best_step)
+        return new_tread.float().mean(dim=1) / env.step_dt
+
+
+class DescentFootPlacementReward(_NewTreadReward):
+    """Pay each foot only when it takes load on a new, lower tread."""
 
     def __call__(self, env, command_name, min_step_height):
         state = task_state(env).update()

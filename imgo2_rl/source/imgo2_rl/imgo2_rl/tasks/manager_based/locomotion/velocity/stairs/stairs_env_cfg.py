@@ -75,6 +75,7 @@ class Imgo2StairCourseEnvCfg(Imgo2RoughEnvCfg):
             term.weight = flat_weight
             term.params["stair_scale"] = stair_weight / flat_weight
         self.rewards.diagonal_footfall.func = rewards.StairDiagonalFootfallReward
+        self.rewards.diagonal_footfall.weight = 0.05
         self.rewards.diagonal_footfall.params["stair_scale"] = 0.2
         self.rewards.joint_pos_penalty = None
         self.rewards.feet_height_body.func = rewards.feet_height_body
@@ -101,6 +102,11 @@ class Imgo2StairCourseEnvCfg(Imgo2RoughEnvCfg):
         )
         self.rewards.stair_high_platform_success = RewardTermCfg(
             func=rewards.high_platform_success, weight=2.,
+        )
+        self.rewards.stair_ascent_foot_placement = RewardTermCfg(
+            func=rewards.AscentFootPlacementReward,
+            weight=1.0,
+            params={"command_name": "base_velocity"},
         )
         self.rewards.stair_descent_foot_placement = RewardTermCfg(
             func=rewards.DescentFootPlacementReward,

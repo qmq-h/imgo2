@@ -144,7 +144,7 @@ class Imgo2RoughEnvCfg(LocomotionVelocityRoughEnvCfg):
         ]
         # 足端滞空时间，返回滞空时间-0.5s
         self.rewards.feet_air_time.weight = 1.6
-        self.rewards.feet_air_time.params["threshold"] = 0.5
+        self.rewards.feet_air_time.params["threshold"] = 0.1
         self.rewards.feet_air_time.params["sensor_cfg"].body_names = [
             self.foot_link_name
         ]

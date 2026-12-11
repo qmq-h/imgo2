@@ -1,0 +1,161 @@
+{
+  "validation": {
+    "0.1": {
+      "hip": {
+        "windows": 38843,
+        "network_rmse_nm": 0.238059863448143,
+        "pd_rmse_nm": 0.5868104696273804
+      },
+      "thigh": {
+        "windows": 38837,
+        "network_rmse_nm": 0.2983624339103699,
+        "pd_rmse_nm": 0.8110796213150024
+      },
+      "shank": {
+        "windows": 38837,
+        "network_rmse_nm": 0.4744755029678345,
+        "pd_rmse_nm": 1.8382002115249634
+      }
+    },
+    "0.5": {
+      "hip": {
+        "windows": 38830,
+        "network_rmse_nm": 0.2380603551864624,
+        "pd_rmse_nm": 0.584753692150116
+      },
+      "thigh": {
+        "windows": 38824,
+        "network_rmse_nm": 0.298541784286499,
+        "pd_rmse_nm": 0.8100454807281494
+      },
+      "shank": {
+        "windows": 38824,
+        "network_rmse_nm": 0.47429654002189636,
+        "pd_rmse_nm": 1.8344208002090454
+      }
+    },
+    "0.9": {
+      "hip": {
+        "windows": 38823,
+        "network_rmse_nm": 0.23781204223632812,
+        "pd_rmse_nm": 0.5828105211257935
+      },
+      "thigh": {
+        "windows": 38817,
+        "network_rmse_nm": 0.29901278018951416,
+        "pd_rmse_nm": 0.8073038458824158
+      },
+      "shank": {
+        "windows": 38817,
+        "network_rmse_nm": 0.47384709119796753,
+        "pd_rmse_nm": 1.8281338214874268
+      }
+    }
+  },
+  "test_backward": {
+    "0.1": {
+      "hip": {
+        "windows": 323187,
+        "network_rmse_nm": 0.18497344851493835,
+        "pd_rmse_nm": 0.4530949890613556
+      },
+      "thigh": {
+        "windows": 323192,
+        "network_rmse_nm": 0.222489595413208,
+        "pd_rmse_nm": 0.6052477359771729
+      },
+      "shank": {
+        "windows": 323204,
+        "network_rmse_nm": 0.3571569621562958,
+        "pd_rmse_nm": 1.3446725606918335
+      }
+    },
+    "0.5": {
+      "hip": {
+        "windows": 323106,
+        "network_rmse_nm": 0.18482695519924164,
+        "pd_rmse_nm": 0.4520157277584076
+      },
+      "thigh": {
+        "windows": 323110,
+        "network_rmse_nm": 0.2226010113954544,
+        "pd_rmse_nm": 0.6043844819068909
+      },
+      "shank": {
+        "windows": 323122,
+        "network_rmse_nm": 0.3573189973831177,
+        "pd_rmse_nm": 1.3426885604858398
+      }
+    },
+    "0.9": {
+      "hip": {
+        "windows": 323064,
+        "network_rmse_nm": 0.18446026742458344,
+        "pd_rmse_nm": 0.4494401514530182
+      },
+      "thigh": {
+        "windows": 323068,
+        "network_rmse_nm": 0.22220154106616974,
+        "pd_rmse_nm": 0.6005714535713196
+      },
+      "shank": {
+        "windows": 323080,
+        "network_rmse_nm": 0.3576578199863434,
+        "pd_rmse_nm": 1.3350272178649902
+      }
+    }
+  },
+  "test_forward": {
+    "0.1": {
+      "hip": {
+        "windows": 40041,
+        "network_rmse_nm": 0.20733612775802612,
+        "pd_rmse_nm": 0.5011529326438904
+      },
+      "thigh": {
+        "windows": 40041,
+        "network_rmse_nm": 0.258795827627182,
+        "pd_rmse_nm": 0.6558555364608765
+      },
+      "shank": {
+        "windows": 40041,
+        "network_rmse_nm": 0.4351346492767334,
+        "pd_rmse_nm": 1.554587721824646
+      }
+    },
+    "0.5": {
+      "hip": {
+        "windows": 40029,
+        "network_rmse_nm": 0.2072845846414566,
+        "pd_rmse_nm": 0.5007736086845398
+      },
+      "thigh": {
+        "windows": 40029,
+        "network_rmse_nm": 0.2587223947048187,
+        "pd_rmse_nm": 0.6551302075386047
+      },
+      "shank": {
+        "windows": 40029,
+        "network_rmse_nm": 0.43535059690475464,
+        "pd_rmse_nm": 1.550371766090393
+      }
+    },
+    "0.9": {
+      "hip": {
+        "windows": 40018,
+        "network_rmse_nm": 0.20697209239006042,
+        "pd_rmse_nm": 0.4993903338909149
+      },
+      "thigh": {
+        "windows": 40018,
+        "network_rmse_nm": 0.25884610414505005,
+        "pd_rmse_nm": 0.6539011001586914
+      },
+      "shank": {
+        "windows": 40018,
+        "network_rmse_nm": 0.4348919093608856,
+        "pd_rmse_nm": 1.5481678247451782
+      }
+    }
+  }
+}

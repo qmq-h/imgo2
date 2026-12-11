@@ -222,7 +222,7 @@ class StairStateTests(unittest.TestCase):
                 self.cfg, self._env, self.device = cfg, env, env.device
 
             def _resample_command(self, ids):
-                self.vel_command_b[ids] = torch.tensor([.1, .2, .3])
+                self.vel_command_b[ids] = torch.tensor([2., 1., .3] if self.cfg.speed_stages else [.1, .2, .3])
                 self.is_standing_env[ids] = True
 
             def _update_command(self):
@@ -261,13 +261,19 @@ class StairStateTests(unittest.TestCase):
 
         # 转圈覆盖正 X 纠偏以及站立，平地范围按实际 rollout 长度解锁。
         cfg.ranges = NS()
-        cfg.speed_stages = ((0, -.5, .5, .4, 1., .35, .5), (2, -4.5, 4.2, 1., 3., 1., 1.5))
-        env.common_step_counter = 48
-        command._resample_command(torch.tensor([1]))
+        cfg_class = next(n for n in tree.body if isinstance(n, ast.ClassDef) and n.name == "StairVelocityCommandCfg")
+        cfg.speed_stages = ast.literal_eval(next(n.value for n in cfg_class.body
+                                                if isinstance(n, ast.AnnAssign) and n.target.id == "speed_stages"))
+        for iteration, limit in ((4999, .5), (5000, 1.), (6999, 1.), (7000, 1.5), (9999, 1.5), (10000, 2.)):
+            env.common_step_counter = 24 * iteration
+            command._resample_command(torch.arange(3))
+            self.assertEqual(cfg.ranges.lin_vel_x, (-limit, limit))
+            xy = command.vel_command_b[0, :2]
+            self.assertAlmostEqual(float(torch.linalg.vector_norm(xy)), limit, places=5)
+            self.assertAlmostEqual(float(xy[0] / xy[1]), 2.)
         state.turn_goal[1] = -torch.pi
         state.turn_active[1] = True
         command._update_command()
-        self.assertEqual(cfg.ranges.lin_vel_x, (-4.5, 4.2))
         torch.testing.assert_close(command.vel_command_b[1], torch.tensor([0., 0., -1.5]))
 
     def test_turn_completes_on_tread_in_both_directions_and_resets(self):

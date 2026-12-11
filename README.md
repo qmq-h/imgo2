@@ -1,8 +1,12 @@
 # Imgo2 项目说明与维护记录
 
-> **最后核对：2026-12-09。** 本机 Isaac Lab 已默认使用四腿标定摩擦，[关节参数与回读](docs/deployment/isaac_joint_friction_default_2026-12-06.md)。已复核普通行走与金字塔楼梯的全部生效奖励，候选调整见[逐项清单](docs/training/ppo_reward_loopholes_2026-12-06.md)。Rough 对角步时序项原扣分版在 40 轮对照中未改善交替间隔，默认权重已设为 0。金字塔楼梯 10 帧 PPO 已完成 1500 轮及固定评估。终点 18 cm 凹形下楼 10/18，独立上楼与全程均为 0/18。Gazebo 五档楼梯场景用 `wname:=stair` 启动。SuperMimic 数据与接入路线见[数据复核](docs/research/supermimic_quadruped_data_review_2026-12-04.md)，9–10 月记录见[历史总结](docs/maintenance/project_history_2026-09_to_2026-10.md)，实机横滚见[当前排查](docs/deployment/ppo_vibration_status_2026-11-22.md)。
+> **最后核对：2026-12-11。** 本机 Isaac Lab 已默认使用四腿标定摩擦，[关节参数与回读](docs/deployment/isaac_joint_friction_default_2026-12-06.md)。已复核普通行走与金字塔楼梯的全部生效奖励，候选调整见[逐项清单](docs/training/ppo_reward_loopholes_2026-12-06.md)。Rough 对角步时序项原扣分版在 40 轮对照中未改善交替间隔，默认权重已设为 0。金字塔楼梯 10 帧 PPO 已完成 1500 轮及固定评估。终点 18 cm 凹形下楼 10/18，独立上楼与全程均为 0/18。Gazebo 五档楼梯场景用 `wname:=stair` 启动。SuperMimic 数据与接入路线见[数据复核](docs/research/supermimic_quadruped_data_review_2026-12-04.md)，9–10 月记录见[历史总结](docs/maintenance/project_history_2026-09_to_2026-10.md)，实机横滚见[当前排查](docs/deployment/ppo_vibration_status_2026-11-22.md)。
 
 > `docs/xiaoji_cmd/中期/` 整体留存本机。本文指向该目录的链接需要在本机打开，跨机使用时单独复制该目录。
+
+> 12/11 已完成 GO-8010 全轴 25/0.8 的独立运行划分、三类网络各 80 轮训练和三窗 MuJoCo 同目标配对。估算力矩与速度误差改善，位置误差增加，暂保留 PD；[结果、限制与复现命令](docs/deployment/go8010_kp25_offline_2026-12-11.md)。
+
+> 12/11 后续执行器／时序／策略受控对照：仿真自身反馈中，执行器网络与额外 gyro 延迟、记录时序组合可产生附近频段的明显振荡；固定目标下仅升 Kd 也能抑振。额外延迟与网络物理真实性仍未标定，实机根因未确认。[对照证据与下一步](docs/deployment/roll_factors_diagnosis_2026-12-11.md)。
 
 > 11/30 已静态核对普通 PPO 的实际调用链，本机使用外部 RSL-RL 5.0.1；源码阅读见[框架、链路与原理对照](docs/training/ppo_code_reading_2026-11-30.md)，服务器版本与具体训练配置仍待对应。
 
@@ -202,11 +206,11 @@ python scripts/tools/list_envs.py
 
 ### 4.2 任务与训练入口
 
-本机楼梯默认逐级升难度，训练加入松杆停步和凹形倒退下楼。[指令与验证](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-9-日本机楼梯指令修改)。楼梯训练与回放统一使用 `Imgo2-stair-course-ppo`。任务使用凸、凹金字塔和平地，实验目录为 `base_move_stair_course_pyramid`。`ppo/train.py --checkpoint` 支持实际存在的本地路径和原有正则选择，跨实验可用 `--resume --warm_start`。 [金字塔训练说明、预览与验收](docs/training/ppo_stair_course_2026-12-01.md#当前的凸凹金字塔楼梯任务)
+楼梯任务速度课程在第 5000、7000、10000 轮扩展，平地水平速度指令最终上限 2 m/s，默认训练 12000 轮。[完整设置](docs/xiaoji_cmd/PPO金字塔楼梯训练设置.md)。本机楼梯默认逐级升难度，训练加入松杆停步和凹形倒退下楼。[指令与验证](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-9-日本机楼梯指令修改)。楼梯训练与回放统一使用 `Imgo2-stair-course-ppo`。任务使用凸、凹金字塔和平地，新训练统一归档到 `imgo2_rl/logs/rsl_rl/base_move_rough/`，每次运行使用独立的时间戳子目录。回放及续训建议用 `--checkpoint` 指定目标文件，避免自动选中同一目录下的其他任务。`ppo/train.py --checkpoint` 支持实际存在的本地路径和原有正则选择，跨实验可用 `--resume --warm_start`。 [金字塔训练说明、预览与验收](docs/training/ppo_stair_course_2026-12-01.md#当前的凸凹金字塔楼梯任务)
 
 普通 Rough 当前默认采用 11/23 的低速 8000 轮配方与最新小腿摩擦。 [参数差异和服务器验证](docs/training/rough_8000_server_2026-12-07.md)
 
-普通 Flat、Rough 和楼梯 PPO 的 `diagonal_footfall` 默认权重为 0。试验可用 `env.rewards.diagonal_footfall.weight` 设正权重，楼梯任务按地块缩放。 [时序奖励修正](docs/training/ppo_pyramid_reward_review_2026-12-04.md#落脚时序奖励的修正) · [原版 Rough 对照](docs/training/ppo_pyramid_reward_review_2026-12-04.md#rough-短训与回放)
+普通 Flat、Rough PPO 的 `diagonal_footfall` 默认权重为 0。楼梯 PPO 开启小权重试验，平地地块 0.05，楼梯地块 0.01。可用 `env.rewards.diagonal_footfall.weight=0` 关闭以做对照。 [时序奖励修正](docs/training/ppo_pyramid_reward_review_2026-12-04.md#落脚时序奖励的修正) · [原版 Rough 对照](docs/training/ppo_pyramid_reward_review_2026-12-04.md#rough-短训与回放)
 
 10 帧对照用同一任务，训练和导出传 `env.observations.policy.history_length=10`，预览和固定评估用 `--history-length 10`。默认单帧 45 维，10 帧 Actor 为 450 维。 [10 帧训练与回放命令](docs/training/ppo_stair_course_2026-12-01.md#10-帧观测-ppo-对照)
 
@@ -753,12 +757,12 @@ ctest --test-dir imgo2_deploy/real/build_layout --output-on-failure
 | PPO-SIM-QUEUE-01 | P2 | **Gazebo PPO分离结果队列与未消费tau队列待修**：位置/速度分别push，消费者pos.try_pop && vel.try_pop可在交错时丢掉位置；诊断tau队列持续push未见pop。建议单个带序号原子结果和有界诊断消费，需编译/并发及运行验证，见源码可达路径及限制（本机 `ppo_input_attribution_2026-11-18.md`）。绕过这些队列的历史obs回放仍抖，未认定为当前根因；本轮未修生产代码。 |
 | MODEL-TRANSMISSION-01 | P2 | **用户确认部署角度映射已修复、电机壳体固定大腿；四杆惯性等效待核对**。core 与两份 real URDF 的 17 个共同 link 惯性定义静态一致，但缺逐零件 CAD 质量分组/运动关系，不能确认活动推杆是否已正确计入聚合值，见[记录](docs/training/parallel_leg_isaaclab_route_2026-11-18.md#同日补充用户已修部署映射四杆质量应按运动关系归属)。需明确固定件与活动杆，推导或验证质量/质心/惯量等效及受载响应；现有质量/PD随机化不等于活动传动惯性完整覆盖，见本轮DR边界（本机 `ppo_domain_randomization_coverage_2026-11-09.md`）。未判参数错误或抖动根因，模型与控制未改，无新仿真/硬件。 |
 | PPO-REWARD-REVIEW-01 | P1 | 原 8000 与两组 9999 的九场 Gazebo 平地及触地对照已完成。跨种子、粗糙地形和实机待验。 [平地结果](docs/training/rough_8000_server_2026-12-07.md#三份策略的-ros-2-平地对照)。已复核 Flat、Rough、楼梯奖励并验证同级重复摆腿、下阶单帧触地两类计分。调整待决定，缺逐阶承重轨迹与单项对照。 [奖励漏洞与候选方案](docs/training/ppo_reward_loopholes_2026-12-06.md) |
-| PPO-STAIR18-01 | P1 | 新指令待训练验证停稳、恢复和倒下通过率。 服务器源码与历史配置已核对，实际出生分布待测。 [本轮环境和奖励复核](docs/training/ppo_stair_course_review_2026-12-08.md)待逐阶承重与实际出生行分组验证。 **10 帧正式训练与固定评估已完成，原对角步时序项默认关闭**。终点 18 cm 凹形下楼 10/18，独立上楼与全程均 0/18。有效交替正奖励通过离线用例，多种子和楼梯续训对照、逐阶承重、10 帧步频和净空及跨仿真待验。 [10 帧训练验收](docs/training/ppo_pyramid_history10_eval_2026-12-03.md) · [奖励复核](docs/training/ppo_pyramid_reward_review_2026-12-04.md) · [采样、奖励与 Critic 复核](docs/training/ppo_stair_training_budget_review_2026-12-03.md) |
+| PPO-STAIR18-01 | P1 | 12/11 组合 8000 已完成 sim2sim，4/8 cm 上楼有改善，12 cm 起仍卡首阶，平地前进跟速退步，训练后段上楼仍在提升。续训 8999 已验证 12/15 cm 独立上楼、15 cm 完整路线有改善，低阶、平地对角节奏与掉头退步。已核对部署文件身份，并复现 MuJoCo 低速平地步态退步。平地样本分布的影响待训练对照。[结果](docs/training/ppo_stair_course_review_2026-12-08.md#8000-轮实际效果) 小权重对角步已通过两轮启动检查，步态收益待同条件对照。 12/10 正式训练已确认课程曲线及后段奖励下滑，固定速度逐阶对照待完成。 滞空阈值 0.10 s 对步态的影响待同起点对照。 新速度课程的最高档跟踪效果待验。 新指令待训练验证停稳、恢复和倒下通过率。 服务器源码与历史配置已核对，实际出生分布待测。 [本轮环境和奖励复核](docs/training/ppo_stair_course_review_2026-12-08.md)待逐阶承重与实际出生行分组验证。 **10 帧正式训练与固定评估已完成，原对角步时序项默认关闭**。终点 18 cm 凹形下楼 10/18，独立上楼与全程均 0/18。有效交替正奖励通过离线用例，多种子和楼梯续训对照、逐阶承重、10 帧步频和净空及跨仿真待验。 [10 帧训练验收](docs/training/ppo_pyramid_history10_eval_2026-12-03.md) · [奖励复核](docs/training/ppo_pyramid_reward_review_2026-12-04.md) · [采样、奖励与 Critic 复核](docs/training/ppo_stair_training_budget_review_2026-12-03.md) |
 | PPO-MULTIGPU-01 | P2 | **楼梯 PPO 多卡入口已核对，双卡运行待验**。需对照单卡与双卡吞吐，核对运行目录、主进程 checkpoint，以及 `--warm_start` 和参数文件的写入。 [多卡启动与验证条件](docs/training/ppo_stair_multigpu_review_2026-12-03.md) |
 | PITCH-PORT-01 | P2 | **迁移说明已完成，目标电脑集成待核对**。用户计划在另一台电脑修改相似代码；已补[原理与移植说明](docs/deployment/fuyang模式.md)，目标源码/模型/关节接口/手柄映射和依赖尚未提供，需当地集成并通过运动学与原功能回归，不能沿用本机测试数作为对方通过依据。 |
 | PITCH-HW-01 | P1 | **俯仰已实现并经离线/伪硬件验证；实机待验证**。已接入 X/右摇杆、−20°～+30°、1秒回站和 PPO 门禁；固定足端 URDF FK 通过，详见[记录](docs/deployment/pitch_control_2026-11-13.md)。缺真实设备，需核对承重姿态/中心偏差、打滑/机械与力矩裕量、全范围及实际摄像头画面；现为运动学位置控制，未新增 IMU 姿态闭环，不把动画当作实机验收。 |
 | REAL-DOC-01 | P2 | **当前配置说明已修并静态核对；源码旧注释/提示待处理**。部分源码注释仍写旧手柄映射/PD，Fault 提示暗示 0/9 可恢复但实现锁定；本轮遵照用户要求不改 real 文件。后续需获准维护这些文字并核对帮助/提示与实际状态行为，见复审（本机 `real_control_review_2026-11-13.md`）。 |
-| ACT-NET-01 | P1 | 本机 DCMotor 默认使用四腿标定摩擦，[关节参数与回读](docs/deployment/isaac_joint_friction_default_2026-12-06.md)。服务器同步和带载动态仍待确认。 | 大幅台架加阻力改善约 71%，小幅 5ms 数值验收及整机横滚复现未过。待分辨阻力及带载幅相，并独立验证。见[执行器验收](docs/deployment/ppo_vibration_status_2026-11-22.md#actuator-validation)、[原生摩擦](docs/deployment/ppo_vibration_status_2026-11-22.md#actuator-validation) 12.5ms 固定目标延迟待实测，策略节拍抖动已核对。 [时序复查](docs/deployment/actuator_timing_review_2026-11-22.md) |
+| ACT-NET-01 | P1 | 25/0.8 离线网络及同目标回放已完成，位置误差仍增加，暂不替换 PD。[训练验收](docs/deployment/go8010_kp25_offline_2026-12-11.md)。旧 PPO 自身反馈及执行器／时序组合、固定目标 PD 分解已实际运行，[组合机制与边界](docs/deployment/roll_factors_diagnosis_2026-12-11.md)。 | 网络的受载幅相、输出力矩标定、精确收发时标、真实基座／接触与 gyro 内部相位仍缺；组合起振不等于实机根因确认。Gazebo 网络接口未实现。既有小幅 5ms 数值与整机验收继续开放，见[执行器验收](docs/deployment/ppo_vibration_status_2026-11-22.md#actuator-validation)、[时序复查](docs/deployment/actuator_timing_review_2026-11-22.md)。 |
 | DOC-CLASS-01 | P2 | **分类与现存目标引用已修并验证；历史缺失产物待确认**。docs 根目录散文件已归类、数据字节一致、未新增目录或失效链接；剩余目标缺原始实验归档或替代关系，详见 [整理记录](docs/maintenance/project_history_2026-09_to_2026-10.md#model-and-workspace)。 |
 | TOW-07 | P2 | **待修复**：残差回放统计误标 rad、`clip_actions` 放大权限的说明与固定 ±1 裁剪不符；修正后需验证日志单位和动作边界。详见 [同步核对记录](docs/maintenance/git_sync_2026-10-08.md#第二次同步c321c14--c49be10) |
 | TOW-08 | P1 | **地形已被同日后续的连续剖面取代，待训练机验证**：跑道 15 m，每条 lane 现在是「平地 2.25 m → 上坡 3 m → 坡顶 0.75 m → 下坡 3 m → 平地 2.25 m」（坡度量级 0/5/10 由列决定，仍 800 条 lane；10 m 的 STOP 点落在出口平地上，**越过坡后才置零指令**），出生在平地段、跌倒判据用离局部剖面高度、timeout 用坡面弧长（28.23 s / 564 步）；需 Isaac Lab 构造 + 短回放覆盖平地/5°/10°、上坡与过顶、**STOP 触发**、停车段两条奖励与超时。见 [连续坡面剖面记录](docs/towing/towing_profile_terrain_2026-10-09.md)（旧恒定坡度设计见 [构建记录](docs/towing/towing_slope_goal_vae_2026-10-09.md)） |
@@ -791,7 +795,7 @@ ctest --test-dir imgo2_deploy/real/build_layout --output-on-failure
 | AMP-21 | P1 | 新25000修正后方向已双仿真短测，后退/组合品质待改进 | 命令−.4，Isaac/Gazebo实际−.196/−.218；修正前后速度/步态未明显改善。纯yaw±.5能跟速但抬脚很少；新数据前后符号/身体速度核对未见错误。见 [对照](docs/deployment/gazebo_amp_clip_fix_comparison_2026-10-13.md) | 多种子固定方向/组合回放、接触时序与跟速训练单变量对照；未验证的调权建议不标为收益 |
 | AMP-22 | P1 | 当前新模型策略后退贴地/高频已双引擎实测，步态待修 | 对齐恢复/噪声/摩擦后Isaac前后周期.24/.26s，Gazebo约.28/.30s；后退足底p95分别约0–1.9mm和.6–9.1mm，见 [对照](docs/deployment/amp_engine_comparison_2026-10-14.md) | 固定评价基线后验证静止、足底高度、防滑与周期目标；先校正已有feet_slide语义，单变量训练/多种子/长回放。本轮不改奖励或新采专家数据 |
 | AMP-19 | P1 | 续训说明已修并离线核对，服务器恢复待确认 | AMP需要resume门控与load_run/checkpoint定位；max_iterations为额外轮数，恢复产物写新run。见 [续训命令](docs/xiaoji_cmd/服务器训练.md#续训练从已有-checkpoint-接着训练) | 确认服务器原run、checkpoint内部iter与当前配置兼容；短恢复验证加载路径、轮号及新目录保存，本轮未启动训练 |
-| DEPLOY-13 | P1 | 11/23 实机匹配后退已观察到 6–9 Hz 横滚下降，普适性待复测 | 同一 8000 在新 PD 下的实机改善见[三组对照](docs/xiaoji_cmd/中期/实物实验/实物实验说明.md)。 同策略/同主指令，实机髋和横滚波动显著高于两引擎。11/22 新几何平地闭环已测，末期 9999 摇摆主峰约 2 Hz。7000 新旧 base 惯量配对在同速前进只引起小幅横滚变化。MuJoCo 中 7.5Hz IMU 注入诱发横滚，撤除后衰减。优先补独立姿态参照，区分 IMU 测量残差与真实横滚，再核对时序和受载幅相；见本机[区分方案](docs/deployment/sim2real_diagnostic_plan_2026-11-22.md)。实际惯量、机械零位、接触、实际目标应用时标及无托止抖仍待测。见[排查摘要及证据](docs/deployment/ppo_vibration_status_2026-11-22.md) |
+| DEPLOY-13 | P1 | 实机新 PD 抑振已有观察；12/11 仿真组合机制已复现，实机首因与普适性仍待确认 | 同一 8000 的实机改善见[三组对照](docs/xiaoji_cmd/中期/实物实验/实物实验说明.md)。12/11 原 7000 的 gyro 敏感性、执行器／反馈时序组合和固定目标 Kp/Kd 对照见[受控实验](docs/deployment/roll_factors_diagnosis_2026-12-11.md)。需独立机身姿态参照、IMU／逐轴时标和受载响应，确认额外 gyro 相位是否真实存在并排除网络人为相位；不能把模拟延迟当实测。无托止抖和独立重复待验，历史证据见[排查摘要](docs/deployment/ppo_vibration_status_2026-11-22.md)。 |
 | MODEL-LAYOUT-01 | P1 | 模型自检存在迁移前的未登记资源/网格漂移，待确认 | 本轮check_model_sync报告网格14文件/66c496556453，登记为10文件/8dc5b5995a11；4份real/real_wrong URDF未登记。路径与ROS构建通过不代表模型契约通过，见 [迁移记录](docs/maintenance/project_history_2026-09_to_2026-10.md#simulation-and-deployment) | 用户确认新增模型/网格的用途与物理准绳，再更新模型登记及契约检查；本轮未改或删除模型，不能跳过检查标完成 |
 | DEPLOY-LAYOUT-01 | P2 | 路径与原位重建/无界面启动已验证，策略运动/GUI待确认 | real/ros2_ws迁移修复后，2026-10-21旧缓存/软链已备份并原位colcon四包完成，source和Gazebo spawn/Passive控制器启动通过，见 [实际修复](docs/maintenance/project_history_2026-09_to_2026-10.md#simulation-and-deployment) | 新构建完整起身/策略运动、GUI按需验证；既有网格漂移及4份未登记URDF仍待模型契约确认，未启动硬件 |
 | DEPLOY-IMU-01 | P2 | 200Hz IMU及gyro白噪声对照已实跑；源生成不一致与动态误差待确认 | 当前15/.5、base6kg，两组50秒PPO实测约200Hz，无倾倒停止；gyro.005对照结束零指令摆动更明显、两组偏航。正式文件未改，见 [结果](docs/maintenance/project_history_2026-09_to_2026-10.md#simulation-and-deployment) | Xacro仍100Hz、real生成URDF200Hz，需确认用户模型改动后同步源；未测姿态融合/延迟、横移/yaw和硬件，不据白噪声对照排除实机IMU |
@@ -957,6 +961,19 @@ checkpoint / 日志 / 视频 / 导出目录：
 
 | 日期 | 工作与验证 | 待确认 |
 |---|---|---|
+| 2026-12-11 | 完成原 7000 的策略输入、执行器／反馈时序及固定目标 PD 受控对照；已复现自身反馈组合起振，固定目标仅升 Kd 可抑振。检查并修正诊断器的上一动作与主机采用时序分离，受影响组单独重跑，保留原日志与失败运行。[实验报告](docs/deployment/roll_factors_diagnosis_2026-12-11.md) | 模拟延迟与网络动态未物理标定，实机首因仍待独立姿态、收发时标和受载幅相；ACT-NET-01／DEPLOY-13 保持开放。 |
+| 2026-12-11 | 新增 GO-8010 25/0.8 数据适配、整次运行划分与归一化训练；三组各 80 轮、最佳权重重载及三窗 MuJoCo 配对完成，4 项时序测试和产物核验通过，原日志／旧权重／既有脚本保留。[报告](docs/deployment/go8010_kp25_offline_2026-12-11.md) | 位置误差和振幅尚未共同改善，保留 PD；精确时标、输出力矩标定、Gazebo 网络回放和自身反馈闭环待完成，ACT-NET-01 保持开放。 |
+| 2026-12-11 | 复算三份实机日志单调时标，均严格递增，PPO 段行间隔中位约 5 ms、偶有超过 10 ms；核对 169 列表头，补充[实机采集清单](docs/xiaoji_cmd/GO8010执行器网络采集清单.md)及两份同增益日志的试训分工，对照第三方 Go1、宇树公开实现与本机 PPO，完成[GO-8010 建模复核](docs/deployment/go8010_model_review_2026-12-11.md)。 | ACT-NET-01 保持开放，待独立受载验证。 |
+| 2026-12-11 | 核对 MuJoCo 实际策略文件，八场低速对照复现 8999 平地超速、倒退无位移和对角时序退步。[复核](docs/training/ppo_stair_course_review_2026-12-08.md#mujoco-低速键盘步态复核) | 同时保留平地和高阶能力待对照验证。 |
+| 2026-12-11 | 续训云端日志及 11 份检查点完整拷回，逐文件核对通过，官方入口已导出 8999 的 policy.pt，固定输入逐元素对照通过。[同步与回放](docs/training/ppo_stair_course_review_2026-12-08.md#云端日志完整同步与本机交互回放) | GUI 回放出现 PhysX 碰撞网格面索引警告，原因待确认。 |
+| 2026-12-11 | 续训短测通过，正式从本次 8000 恢复 1000 轮并保存首份检查点。[固定速度档续训](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-11-日固定当前速度档续训-1000-轮) | 最终检查点及同场复跑已验证，高阶取得进展，低阶与步态仍待改善。 |
+| 2026-12-11 | 同步跨板承重与对角步奖励，43 项测试和服务器 GPU 两轮短训通过。从零训练已保存首份 checkpoint。[作业记录](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-11-日跨板承重和对角步从零训练) | 第 8000 轮及四份策略同场回放已完成，平地跟速触发跳过续训，高阶、倒退及完整路线待改善。 |
+| 2026-12-10 | 楼梯 PPO 小权重开启对角落脚时序，43 项楼梯测试及本机两轮 CPU 短训通过。[配置与短训](docs/training/ppo_pyramid_reward_review_2026-12-04.md#楼梯小权重对角步试验) | 短训该项回报显示 0.0000，需完整步态对照。 |
+| 2026-12-10 | 核对楼梯 PPO 的 12000 点地形等级和奖励曲线，确认约 4000 轮前后等级已进入平台、三个速度切换窗口均掉分，高阶登顶奖励为零。[曲线与 TensorBoard 标签](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-10-日正式训练曲线复核) | 固定指令、不同阶高与路线的对照待完成。 |
+| 2026-12-10 | 楼梯 PPO 默认继承 Rough 的输出目录 `base_move_rough`，本机源码路径检查通过，服务器配置已同步。[归档约定](docs/training/ppo_stair_course_review_2026-12-08.md#新训练归档目录) | 下次训练启动时核对落盘路径。 |
+| 2026-12-10 | 楼梯从零训练已在服务器启动，首份 checkpoint 与正式配置通过核验。[作业记录](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-10-日服务器从零训练) | 全程完成与步态待验。 |
+| 2026-12-10 | 楼梯任务新滞空阈值完成从零两轮 CPU 短训及 43 项测试，归档权重与预期一致。[设置记录](docs/xiaoji_cmd/PPO金字塔楼梯训练设置.md) | 低速步频、对角时差及地形通过率待实测。 |
+| 2026-12-09 | 延后楼梯速度课程，限制平地合速度，43 项测试通过，覆盖阶段边界与斜向限速。[设置](docs/xiaoji_cmd/PPO金字塔楼梯训练设置.md) | 2 m/s 实际跟踪与楼梯各档通过率待训练验证。 |
 | 2026-12-09 | 对照 Go2 Mixed 奖励、足端约束、阶高、速度课程，并核对 Imgo2 原路掉头的指令与终点限制。[源码与候选实验](docs/training/ppo_stair_course_review_2026-12-08.md#go2-mixed-奖励对照) | 简化奖励的楼梯效果待同起点对照。 |
 | 2026-12-09 | 本机楼梯指令增加停步和倒退下楼，关闭固定高阶，41 项测试通过。[说明](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-9-日本机楼梯指令修改) | 服务器同步与策略效果待验。 |
 | 2026-12-09 | 核对服务器楼梯任务及正式运行归档；扩大至训练和模型目录，450 份共有文件一致，服务器独有一个未接入楼梯的扰动模块。[对照记录](docs/training/ppo_stair_course_review_2026-12-08.md#12-月-9-日服务器配置核对) | 精确出生占比待逐环境统计。 |

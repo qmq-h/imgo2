@@ -1,0 +1,357 @@
+{
+  "date": "2026-12-09",
+  "commit": "6651b496177da8f1edfe32bdc94552a355271b88",
+  "base_without_heading_hold": "73c8d832e4bdc36654120e31e80dd229aa7bb078",
+  "policy_sha256_16": {
+    "ppo": "329e993a955a2d82",
+    "towing": "a3037d336692bf01"
+  },
+  "scene_compliant": "imgo2_description/mjcf/scene_tow_compliant.xml",
+  "scene_inextensible": "imgo2_description/mjcf/scene_tow_inextensible.xml",
+  "engine": "MuJoCo 3.2.7, physics 0.5 ms, control 5 ms, policy 20 ms, production MujocoMotorPd/MujocoFeedback (motor delay 10 ms, IMU 0 ms)",
+  "robot_start": "default stand pose, feet on floor, 2 s fixed-PD stand, 1 s zero command, then vx schedule",
+  "towing_entry": "deterministic stand (no Passive/GetUp FSM, no GUI, no wall-clock loops)",
+  "heading_gains": {
+    "kp": 1.5,
+    "kd": 0.3,
+    "limit_rad_s": 0.8
+  },
+  "cases": [
+    {
+      "tag": "scene_tow_compliant_m5_h0",
+      "hold": 0,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 5,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 6.94529,
+      "yaw_err_rms_deg": 3.61892,
+      "lateral_max_m": 0.0984034,
+      "distance_m": 5.17565,
+      "final_yaw_deg": 6.94681,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.15545,
+        0.0951798
+      ],
+      "cart_x_end": 3.92563
+    },
+    {
+      "tag": "scene_tow_compliant_m5_h1",
+      "hold": 1,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 5,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 1.03325,
+      "yaw_err_rms_deg": 0.493031,
+      "lateral_max_m": 0.135587,
+      "distance_m": 5.19222,
+      "final_yaw_deg": 0.410968,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.17201,
+        -0.134453
+      ],
+      "cart_x_end": 3.94957
+    },
+    {
+      "tag": "scene_tow_compliant_m10_h0",
+      "hold": 0,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 10,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 7.2525,
+      "yaw_err_rms_deg": 3.97202,
+      "lateral_max_m": 0.13489,
+      "distance_m": 5.18166,
+      "final_yaw_deg": 7.27802,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.16089,
+        0.133683
+      ],
+      "cart_x_end": 3.93571
+    },
+    {
+      "tag": "scene_tow_compliant_m10_h1",
+      "hold": 1,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 10,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 0.955213,
+      "yaw_err_rms_deg": 0.497229,
+      "lateral_max_m": 0.12122,
+      "distance_m": 5.23409,
+      "final_yaw_deg": 0.584136,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.21332,
+        -0.12122
+      ],
+      "cart_x_end": 3.98771
+    },
+    {
+      "tag": "scene_tow_compliant_m15_h0",
+      "hold": 0,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 15,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 6.64049,
+      "yaw_err_rms_deg": 3.22939,
+      "lateral_max_m": 0.0814295,
+      "distance_m": 5.19404,
+      "final_yaw_deg": 6.66303,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.17299,
+        0.0802547
+      ],
+      "cart_x_end": 3.94197
+    },
+    {
+      "tag": "scene_tow_compliant_m15_h1",
+      "hold": 1,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 15,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 1.005,
+      "yaw_err_rms_deg": 0.517728,
+      "lateral_max_m": 0.120401,
+      "distance_m": 5.22683,
+      "final_yaw_deg": 0.595643,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.20578,
+        -0.111485
+      ],
+      "cart_x_end": 3.97978
+    },
+    {
+      "tag": "scene_tow_inextensible_m5_h0",
+      "hold": 0,
+      "scene": "scene_tow_inextensible",
+      "cart_mass_kg": 5,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 8.43554,
+      "yaw_err_rms_deg": 4.38295,
+      "lateral_max_m": 0.169414,
+      "distance_m": 5.14449,
+      "final_yaw_deg": 8.46026,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.12428,
+        0.168714
+      ],
+      "cart_x_end": 3.90518
+    },
+    {
+      "tag": "scene_tow_inextensible_m5_h1",
+      "hold": 1,
+      "scene": "scene_tow_inextensible",
+      "cart_mass_kg": 5,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 0.970501,
+      "yaw_err_rms_deg": 0.491697,
+      "lateral_max_m": 0.132399,
+      "distance_m": 5.18709,
+      "final_yaw_deg": 0.454182,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.16688,
+        -0.130655
+      ],
+      "cart_x_end": 3.94415
+    },
+    {
+      "tag": "scene_tow_inextensible_m10_h0",
+      "hold": 0,
+      "scene": "scene_tow_inextensible",
+      "cart_mass_kg": 10,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 7.23489,
+      "yaw_err_rms_deg": 3.77746,
+      "lateral_max_m": 0.121086,
+      "distance_m": 5.19363,
+      "final_yaw_deg": 7.24207,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.17286,
+        0.118647
+      ],
+      "cart_x_end": 3.94582
+    },
+    {
+      "tag": "scene_tow_inextensible_m10_h1",
+      "hold": 1,
+      "scene": "scene_tow_inextensible",
+      "cart_mass_kg": 10,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 0.905588,
+      "yaw_err_rms_deg": 0.488038,
+      "lateral_max_m": 0.122726,
+      "distance_m": 5.22833,
+      "final_yaw_deg": 0.550801,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.20755,
+        -0.120809
+      ],
+      "cart_x_end": 3.98273
+    },
+    {
+      "tag": "scene_tow_inextensible_m15_h0",
+      "hold": 0,
+      "scene": "scene_tow_inextensible",
+      "cart_mass_kg": 15,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 6.50879,
+      "yaw_err_rms_deg": 3.20473,
+      "lateral_max_m": 0.0758275,
+      "distance_m": 5.1888,
+      "final_yaw_deg": 6.53379,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.16775,
+        0.0749929
+      ],
+      "cart_x_end": 3.9364
+    },
+    {
+      "tag": "scene_tow_inextensible_m15_h1",
+      "hold": 1,
+      "scene": "scene_tow_inextensible",
+      "cart_mass_kg": 15,
+      "vx": 0.5,
+      "rows": 2600,
+      "yaw_err_max_deg": 1.00934,
+      "yaw_err_rms_deg": 0.515832,
+      "lateral_max_m": 0.118479,
+      "distance_m": 5.22536,
+      "final_yaw_deg": 0.542315,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        5.20431,
+        -0.112437
+      ],
+      "cart_x_end": 3.97861
+    },
+    {
+      "tag": "scene_tow_compliant_m10_vx0.3_h0",
+      "hold": 0,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 10,
+      "vx": 0.3,
+      "rows": 2600,
+      "yaw_err_max_deg": 13.5082,
+      "yaw_err_rms_deg": 6.23368,
+      "lateral_max_m": 0.320767,
+      "distance_m": 3.01452,
+      "final_yaw_deg": 13.5232,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        2.99374,
+        0.320767
+      ],
+      "cart_x_end": 1.81551
+    },
+    {
+      "tag": "scene_tow_compliant_m10_vx0.3_h1",
+      "hold": 1,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 10,
+      "vx": 0.3,
+      "rows": 2600,
+      "yaw_err_max_deg": 1.30736,
+      "yaw_err_rms_deg": 0.77335,
+      "lateral_max_m": 0.0710073,
+      "distance_m": 3.08294,
+      "final_yaw_deg": 0.9279,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        3.06216,
+        0.0620482
+      ],
+      "cart_x_end": 1.82713
+    },
+    {
+      "tag": "scene_tow_compliant_m10_vx0.8_h0",
+      "hold": 0,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 10,
+      "vx": 0.8,
+      "rows": 2600,
+      "yaw_err_max_deg": 3.67435,
+      "yaw_err_rms_deg": 1.23461,
+      "lateral_max_m": 0.290502,
+      "distance_m": 7.51994,
+      "final_yaw_deg": -3.5653,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        7.49916,
+        -0.290502
+      ],
+      "cart_x_end": 6.31572
+    },
+    {
+      "tag": "scene_tow_compliant_m10_vx0.8_h1",
+      "hold": 1,
+      "scene": "scene_tow_compliant",
+      "cart_mass_kg": 10,
+      "vx": 0.8,
+      "rows": 2600,
+      "yaw_err_max_deg": 1.06193,
+      "yaw_err_rms_deg": 0.40578,
+      "lateral_max_m": 0.233475,
+      "distance_m": 7.58242,
+      "final_yaw_deg": -0.825846,
+      "wz_saturated": 0,
+      "fell": 0,
+      "failure": "",
+      "base_end": [
+        7.56165,
+        -0.233373
+      ],
+      "cart_x_end": 6.36037
+    }
+  ]
+}
